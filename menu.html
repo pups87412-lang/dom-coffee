@@ -61,11 +61,8 @@
       display: flex; align-items: center; justify-content: space-between; position: relative;
     }
     .logo { display: flex; align-items: center; gap: 16px; text-decoration: none; padding-left: 10px; }
-    .logo-img-wrapper {
-      width: 60px; height: 60px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
-    }
+    .logo-img-wrapper { width: 60px; height: 60px; border-radius: 50%; overflow: hidden; flex-shrink: 0; }
     .logo-img { width: 100%; height: 100%; object-fit: cover; box-shadow: 0 4px 10px rgba(59, 47, 47, 0.15); }
-    .logo-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--espresso); line-height: 1.2; }
 
     .nav-center { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 36px; align-items: center; }
     .nav-center a { font-size: 0.95rem; font-weight: 500; color: var(--text-soft); transition: color 0.3s ease; position: relative; padding-bottom: 4px; }
@@ -73,6 +70,7 @@
     .nav-center a:hover { color: var(--espresso); }
     .nav-center a:hover::after { width: 100%; }
     .nav-center a.active { color: var(--espresso); font-weight: 600; }
+    .nav-center a.active::after { width: 100%; }
 
     .nav-right { display: flex; align-items: center; gap: 12px; }
     .btn-nav { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 24px; border-radius: 50px; font-size: 0.9rem; font-weight: 500; transition: all 0.3s ease; }
@@ -101,30 +99,41 @@
     .overlay { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.4); backdrop-filter: blur(4px); z-index: 140; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
     .overlay.show { opacity: 1; pointer-events: auto; }
 
-    /* ===== МЕНЮ И ФИЛЬТРЫ ===== */
-    .page-header { padding: 60px 24px 20px; text-align: center; position: relative; z-index: 1; }
-    .page-title { font-size: clamp(2rem, 5vw, 3.5rem); color: var(--espresso); margin-bottom: 10px; }
-    .page-sub { color: var(--text-soft); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
-
-    .filter-wrap {
+    /* ===== ПАНЕЛЬ УПРАВЛЕНИЯ (ФИЛЬТРЫ И СОРТИРОВКА) ===== */
+    .controls-bar {
       position: sticky; top: 80px; z-index: 90;
       background: rgba(248, 246, 242, 0.95); backdrop-filter: blur(10px);
-      padding: 15px 0; border-bottom: 1px solid rgba(184, 181, 174, 0.2);
+      padding: 16px 0; border-bottom: 1px solid rgba(184, 181, 174, 0.2);
       margin-bottom: 40px;
     }
-    .filters {
-      display: flex; gap: 12px; overflow-x: auto; padding: 0 24px;
-      max-width: 1300px; margin: 0 auto; scrollbar-width: none;
+    .controls-inner {
+      max-width: 1300px; margin: 0 auto; padding: 0 24px;
+      display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
     }
+    
+    /* Фильтры */
+    .filters { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
     .filters::-webkit-scrollbar { display: none; }
     .filter-btn {
-      white-space: nowrap; padding: 10px 24px; border-radius: 50px;
+      white-space: nowrap; padding: 8px 20px; border-radius: 50px;
       background: var(--white); border: 1px solid rgba(193, 154, 107, 0.3);
       font-size: 0.9rem; font-weight: 500; color: var(--espresso);
       transition: all 0.3s ease;
     }
     .filter-btn:hover { border-color: var(--caramel); }
     .filter-btn.active { background: var(--espresso); color: var(--white); border-color: var(--espresso); }
+
+    /* Сортировка */
+    .sort-wrap { display: flex; align-items: center; gap: 10px; }
+    .sort-select {
+      appearance: none; padding: 8px 36px 8px 16px; border-radius: 50px;
+      background: var(--white); border: 1px solid rgba(193, 154, 107, 0.3);
+      font-family: inherit; font-size: 0.9rem; font-weight: 500; color: var(--espresso);
+      cursor: pointer; outline: none; transition: border-color 0.3s ease;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233B2F2F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat; background-position: right 12px center; background-size: 16px;
+    }
+    .sort-select:hover { border-color: var(--caramel); }
 
     /* ===== СЕТКА ТОВАРОВ ===== */
     .menu-container { max-width: 1300px; margin: 0 auto; padding: 0 24px 80px; position: relative; z-index: 1; }
@@ -171,7 +180,23 @@
     .modal-emoji { font-size: 4rem; margin-bottom: 20px; }
     .modal-title { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--espresso); margin-bottom: 16px; line-height: 1.2; }
     .modal-desc { color: var(--text-soft); font-size: 1rem; margin-bottom: 24px; line-height: 1.6; white-space: pre-wrap; }
-    .modal-price { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--caramel); margin-bottom: 24px; }
+    
+    /* Блок количества и цены */
+    .modal-action-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 20px; flex-wrap: wrap; }
+    .modal-price { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--caramel); }
+    
+    .qty-selector {
+      display: flex; align-items: center; gap: 12px; background: var(--pearl);
+      padding: 6px; border-radius: 50px; border: 1px solid rgba(193, 154, 107, 0.2);
+    }
+    .qty-btn {
+      width: 36px; height: 36px; border-radius: 50%; background: var(--white);
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 600;
+      color: var(--espresso); transition: all 0.2s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .qty-btn:hover { background: var(--espresso); color: var(--white); }
+    .qty-val { font-weight: 600; font-size: 1.1rem; width: 24px; text-align: center; color: var(--espresso); }
+
     .modal-btn {
       width: 100%; padding: 18px; background: var(--espresso); color: var(--white);
       border-radius: 50px; font-size: 1.1rem; font-weight: 600; transition: background 0.3s ease;
@@ -209,16 +234,19 @@
       .cart-btn { display: none; } 
       .auth-btn { padding: 0 16px; height: 34px; font-size: 0.85rem; }
       .logo-img-wrapper { width: 50px; height: 50px; }
-      .logo-title { font-size: 0.95rem; }
+      
+      .controls-inner { flex-direction: column; align-items: stretch; }
+      .sort-wrap { justify-content: space-between; }
+      .sort-select { flex: 1; }
     }
     @media (max-width: 540px) {
       .nav-wrap { padding: 10px 16px; }
       .logo-img-wrapper { width: 45px; height: 45px; }
-      .logo-title { display: none; }
-      .page-header { padding: 40px 16px 20px; }
-      .filter-wrap { top: 65px; }
+      .controls-bar { top: 65px; }
       .product-content { padding: 30px 20px; }
       .modal-title { font-size: 1.6rem; }
+      .modal-action-row { flex-direction: column-reverse; align-items: flex-start; }
+      .qty-selector { width: 100%; justify-content: space-between; }
     }
   </style>
 </head>
@@ -231,14 +259,12 @@
     <div class="nav-wrap">
       <a href="index.html" class="logo">
         <div class="logo-img-wrapper">
-          <!-- Тут тоже поставь logo.png.png, если нужно -->
           <img src="logo.png.png" alt="ДОМ" class="logo-img">
         </div>
-        <div class="logo-title">Кондитерская<br>Галины Роговой</div>
       </a>
 
       <nav class="nav-center">
-        <a href="index.html">О нас</a>
+        <a href="index.html">Философия</a>
         <a href="menu.html" class="active">Меню</a>
         <a href="index.html#contacts">Контакты</a>
       </nav>
@@ -259,33 +285,39 @@
   <!-- МОБИЛЬНОЕ МЕНЮ -->
   <div class="overlay" id="overlay"></div>
   <nav class="mobile-menu" id="mobileMenu">
-    <a href="index.html">О нас</a>
+    <a href="index.html">Философия</a>
     <a href="menu.html" style="color: var(--caramel); font-weight: bold;">Меню</a>
     <a href="index.html#contacts">Контакты</a>
   </nav>
 
-  <!-- ЗАГОЛОВОК -->
-  <div class="page-header">
-    <h1 class="page-title">Наше Меню</h1>
-    <p class="page-sub">Выберите категорию, чтобы найти идеальный десерт или сытный завтрак.</p>
-  </div>
+  <!-- ПАНЕЛЬ УПРАВЛЕНИЯ -->
+  <div class="controls-bar">
+    <div class="controls-inner">
+      <!-- Фильтры по категориям -->
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="all">Всё меню</button>
+        <button class="filter-btn" data-filter="breakfast">Завтраки</button>
+        <button class="filter-btn" data-filter="main">Основное</button>
+        <button class="filter-btn" data-filter="dessert">Десерты</button>
+        <button class="filter-btn" data-filter="cakes">Торты на заказ</button>
+        <button class="filter-btn" data-filter="drinks">Напитки</button>
+      </div>
 
-  <!-- ФИЛЬТРЫ -->
-  <div class="filter-wrap">
-    <div class="filters" id="filters">
-      <button class="filter-btn active" data-filter="all">Всё меню</button>
-      <button class="filter-btn" data-filter="breakfast">Завтраки</button>
-      <button class="filter-btn" data-filter="main">Основное</button>
-      <button class="filter-btn" data-filter="dessert">Десерты</button>
-      <button class="filter-btn" data-filter="cakes">Торты на заказ</button>
-      <button class="filter-btn" data-filter="drinks">Напитки</button>
+      <!-- Сортировка -->
+      <div class="sort-wrap">
+        <select class="sort-select" id="sortSelect">
+          <option value="default">По умолчанию</option>
+          <option value="price-asc">Цена: по возрастанию</option>
+          <option value="price-desc">Цена: по убыванию</option>
+        </select>
+      </div>
     </div>
   </div>
 
   <!-- СЕТКА ТОВАРОВ -->
   <div class="menu-container">
     <div class="grid" id="menuGrid">
-      <!-- Товары будут вставляться через JS -->
+      <!-- Товары вставляются через JS -->
     </div>
   </div>
 
@@ -296,7 +328,17 @@
       <div class="modal-emoji" id="modalEmoji">🍰</div>
       <h2 class="modal-title" id="modalTitle">Название</h2>
       <div class="modal-desc" id="modalDesc">Описание</div>
-      <div class="modal-price" id="modalPrice">0 ₽</div>
+      
+      <div class="modal-action-row">
+        <div class="modal-price" id="modalPrice">0 ₽</div>
+        <!-- Кнопки + и - -->
+        <div class="qty-selector">
+          <button class="qty-btn" id="qtyMinus">−</button>
+          <span class="qty-val" id="qtyVal">1</span>
+          <button class="qty-btn" id="qtyPlus">+</button>
+        </div>
+      </div>
+      
       <button class="modal-btn" id="modalAddBtn">Добавить в корзину</button>
     </div>
   </div>
@@ -382,14 +424,29 @@
       { id: 51, category: 'drinks', emoji: '🍹', title: 'Лимонад', price: 300, desc: 'Мохито 310₽. Манго-маракуйя 320₽. Айс тоник лайм 300₽. Смородина-ежевика 360₽.' }
     ];
 
-    // ===== ОТРИСОВКА КАРТОЧЕК =====
+    // ===== ПЕРЕМЕННЫЕ =====
     const grid = document.getElementById('menuGrid');
     const filters = document.querySelectorAll('.filter-btn');
+    const sortSelect = document.getElementById('sortSelect');
+    
+    let currentCategory = 'all';
+    let currentSort = 'default';
 
-    function renderProducts(category = 'all') {
+    // ===== ОТРИСОВКА И СОРТИРОВКА =====
+    function renderProducts() {
       grid.innerHTML = '';
-      const filtered = category === 'all' ? products : products.filter(p => p.category === category);
       
+      // 1. Фильтрация
+      let filtered = currentCategory === 'all' ? [...products] : products.filter(p => p.category === currentCategory);
+      
+      // 2. Сортировка
+      if (currentSort === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (currentSort === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      }
+
+      // 3. Отрисовка
       filtered.forEach(product => {
         const card = document.createElement('div');
         card.className = 'card';
@@ -402,23 +459,25 @@
             <div class="card-btn">Выбрать</div>
           </div>
         `;
-        // Открытие модалки при клике на карточку
         card.addEventListener('click', () => openModal(product));
         grid.appendChild(card);
       });
     }
 
-    // Фильтрация
+    // Обработчики фильтров и сортировки
     filters.forEach(btn => {
       btn.addEventListener('click', () => {
         filters.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        renderProducts(btn.dataset.filter);
+        currentCategory = btn.dataset.filter;
+        renderProducts();
       });
     });
 
-    // Инициализация
-    renderProducts();
+    sortSelect.addEventListener('change', (e) => {
+      currentSort = e.target.value;
+      renderProducts();
+    });
 
     // ===== МОДАЛЬНОЕ ОКНО =====
     const modal = document.getElementById('productModal');
@@ -428,18 +487,46 @@
     const modalDesc = document.getElementById('modalDesc');
     const modalPrice = document.getElementById('modalPrice');
     const modalAddBtn = document.getElementById('modalAddBtn');
+    const qtyMinus = document.getElementById('qtyMinus');
+    const qtyPlus = document.getElementById('qtyPlus');
+    const qtyVal = document.getElementById('qtyVal');
 
     let currentProduct = null;
+    let currentQty = 1;
 
     function openModal(product) {
       currentProduct = product;
+      currentQty = 1;
+      
       modalEmoji.textContent = product.emoji;
       modalTitle.textContent = product.title;
       modalDesc.textContent = product.desc;
-      modalPrice.textContent = product.price + ' ₽';
+      qtyVal.textContent = currentQty;
+      updateModalPrice();
+      
       modal.classList.add('show');
       document.body.style.overflow = 'hidden';
     }
+
+    function updateModalPrice() {
+      if (!currentProduct) return;
+      const total = currentProduct.price * currentQty;
+      modalPrice.textContent = total + ' ₽';
+    }
+
+    qtyMinus.addEventListener('click', () => {
+      if (currentQty > 1) {
+        currentQty--;
+        qtyVal.textContent = currentQty;
+        updateModalPrice();
+      }
+    });
+
+    qtyPlus.addEventListener('click', () => {
+      currentQty++;
+      qtyVal.textContent = currentQty;
+      updateModalPrice();
+    });
 
     closeModal.addEventListener('click', () => {
       modal.classList.remove('show');
@@ -478,11 +565,11 @@
       container.innerHTML = '';
       let total = 0;
       cart.forEach((item) => {
-        total += item.price;
+        total += item.price * item.qty;
         container.innerHTML += `
           <div class="cart-item">
-            <span class="cart-item-name">${item.name}</span>
-            <span class="cart-item-price">${item.price} ₽</span>
+            <span class="cart-item-name">${item.name} <strong style="color:var(--caramel)">x${item.qty}</strong></span>
+            <span class="cart-item-price">${item.price * item.qty} ₽</span>
           </div>
         `;
       });
@@ -491,7 +578,16 @@
 
     modalAddBtn.addEventListener('click', () => {
       if (!currentProduct) return;
-      cart.push({ name: currentProduct.title, price: currentProduct.price });
+      
+      // Проверяем, есть ли уже такой товар в корзине
+      const existingItem = cart.find(item => item.id === currentProduct.id);
+      
+      if (existingItem) {
+        existingItem.qty += currentQty;
+      } else {
+        cart.push({ id: currentProduct.id, name: currentProduct.title, price: currentProduct.price, qty: currentQty });
+      }
+      
       localStorage.setItem('dom_cart', JSON.stringify(cart));
       updateCartUI();
       
@@ -517,6 +613,8 @@
       document.getElementById('cartModal').classList.remove('show');
     };
 
+    // Инициализация
+    renderProducts();
     updateCartUI();
 
     // ===== БУРГЕР =====
