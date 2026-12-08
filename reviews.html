@@ -41,9 +41,15 @@
 
     .burger { display: none; flex-direction: column; gap: 5px; padding: 8px; z-index: 200; }
     .burger span { width: 24px; height: 2px; background: var(--espresso); border-radius: 2px; transition: 0.3s; }
+    .burger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger.active span:nth-child(2) { opacity: 0; }
+    .burger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* МОБИЛЬНОЕ МЕНЮ */
     .mobile-menu { position: fixed; top: 0; right: -100%; width: 78%; max-width: 340px; height: 100vh; background: var(--pearl); z-index: 150; padding: 90px 32px 32px; transition: right 0.4s; display: flex; flex-direction: column; gap: 8px; }
     .mobile-menu.open { right: 0; }
     .mobile-menu a { font-family: 'Playfair Display', serif; font-size: 1.4rem; padding: 14px 0; border-bottom: 1px solid rgba(193, 154, 107, 0.2); }
+    .mobile-auth-btn { margin-top: 24px; width: 100%; padding: 16px; background: var(--espresso); color: var(--white) !important; border-radius: 50px; font-family: 'Inter', sans-serif; font-size: 1rem !important; font-weight: 600; text-align: center; border: none; justify-content: center; display: block; }
     .overlay { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.4); backdrop-filter: blur(4px); z-index: 140; opacity: 0; pointer-events: none; transition: 0.3s; }
     .overlay.show { opacity: 1; pointer-events: auto; }
 
@@ -52,12 +58,24 @@
     .page-title { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 7vw, 4.5rem); color: var(--espresso); margin-bottom: 16px; letter-spacing: 2px; text-transform: uppercase; }
     .page-sub { color: var(--text-soft); font-size: 1.1rem; max-width: 700px; margin: 0 auto; }
 
-    /* БЛОК СТАТИСТИКИ (КАК В КОФИБАРЕ) */
-    .stats-card { max-width: 800px; margin: 0 auto 40px; background: var(--white); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow); border: 1px solid rgba(193, 154, 107, 0.2); display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 24px; position: relative; z-index: 1; }
-    .stat-item { text-align: center; }
-    .stat-value { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: var(--espresso); line-height: 1; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .stat-value span.star { color: var(--caramel); font-size: 2rem; }
-    .stat-label { color: var(--text-soft); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 500; }
+    /* ===== НОВЫЙ БЛОК СТАТИСТИКИ (КАРТОЧКИ) ===== */
+    .stats-container {
+      max-width: 900px; margin: 0 auto 50px; padding: 0 24px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+      position: relative; z-index: 1;
+    }
+    .stat-card {
+      background: var(--white); border-radius: var(--radius); padding: 32px 20px;
+      box-shadow: var(--shadow); border: 1px solid rgba(193, 154, 107, 0.2);
+      text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .stat-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: var(--caramel); }
+    
+    .stat-icon { font-size: 2rem; margin-bottom: 12px; opacity: 0.8; }
+    .stat-value { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700; color: var(--espresso); line-height: 1; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .stat-value span.star { color: var(--caramel); font-size: 2rem; line-height: 1; }
+    .stat-label { color: var(--text-soft); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
 
     /* ФИЛЬТРЫ И СОРТИРОВКА */
     .controls-bar { position: sticky; top: 80px; z-index: 90; background: rgba(248, 246, 242, 0.95); backdrop-filter: blur(10px); padding: 24px 0; border-bottom: 1px solid rgba(184, 181, 174, 0.15); margin-bottom: 40px; }
@@ -91,7 +109,6 @@
     .review-stars { color: var(--caramel); font-size: 1.2rem; margin-bottom: 16px; letter-spacing: 2px; }
     .review-text { color: var(--text-soft); font-size: 1.05rem; line-height: 1.7; margin-bottom: 16px; }
     
-    /* БЕЙДЖИ ТЕГОВ */
     .review-tags { display: flex; gap: 8px; flex-wrap: wrap; }
     .review-tag { background: var(--pearl); color: var(--text-soft); padding: 4px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: 500; }
 
@@ -99,9 +116,24 @@
     .btn-load-more { padding: 16px 40px; background: var(--white); border: 1px solid var(--silver); border-radius: 50px; font-size: 1rem; font-weight: 500; color: var(--espresso); transition: all 0.3s; }
     .btn-load-more:hover { border-color: var(--caramel); transform: translateY(-2px); box-shadow: var(--shadow); }
 
-    @media (max-width: 1024px) { .nav-center { display: none; } .burger { display: flex; } }
-    @media (max-width: 900px) { .controls-bar { top: 65px; padding: 16px 0; } .sort-wrap { justify-content: stretch; } .custom-select { width: 100%; } .stats-card { flex-direction: column; gap: 20px; } }
-    @media (max-width: 540px) { .nav-wrap { padding: 10px 16px; } .logo-img-wrapper { width: 45px; height: 45px; } .page-title { font-size: 2rem; } .review-card { padding: 24px; } }
+    /* АДАПТИВ */
+    @media (max-width: 1024px) { 
+      .nav-center { display: none; } 
+      .burger { display: flex; } 
+      .auth-btn { display: none; }
+    }
+    @media (max-width: 900px) { 
+      .controls-bar { top: 65px; padding: 16px 0; } 
+      .sort-wrap { justify-content: stretch; } 
+      .custom-select { width: 100%; } 
+      .stats-container { grid-template-columns: 1fr; gap: 16px; } /* Карточки встают друг под друга */
+    }
+    @media (max-width: 540px) { 
+      .nav-wrap { padding: 10px 16px; } 
+      .logo-img-wrapper { width: 45px; height: 45px; } 
+      .page-title { font-size: 2rem; } 
+      .review-card { padding: 24px; } 
+    }
   </style>
 </head>
 <body>
@@ -116,7 +148,7 @@
         <a href="index.html#contacts">Контакты</a>
       </nav>
       <div class="nav-right">
-        <button class="btn-nav" id="authBtn">Вход</button>
+        <button class="btn-nav" id="authBtn">Войти</button>
         <button class="burger" id="burger"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -127,26 +159,28 @@
     <a href="menu.html">Меню</a>
     <a href="reviews.html" style="color: var(--caramel); font-weight: bold;">Отзывы</a>
     <a href="index.html#contacts">Контакты</a>
-    <a href="account.html">Личный кабинет</a>
+    <a href="#" class="mobile-auth-btn" id="mobileAuthBtn">Войти</a>
   </nav>
 
-  <!-- ЗАГОЛОВОК -->
   <div class="page-header">
     <h1 class="page-title">ОТЗЫВЫ ГОСТЕЙ</h1>
     <p class="page-sub">Более 100 отзывов от наших гостей. Спасибо, что выбираете Кофейню ДОМ.</p>
   </div>
 
-  <!-- СТАТИСТИКА -->
-  <div class="stats-card">
-    <div class="stat-item">
+  <!-- НОВЫЙ БЛОК СТАТИСТИКИ -->
+  <div class="stats-container">
+    <div class="stat-card">
+      <div class="stat-icon">⭐</div>
       <div class="stat-value">4.9 <span class="star">★</span></div>
       <div class="stat-label">Средняя оценка</div>
     </div>
-    <div class="stat-item">
+    <div class="stat-card">
+      <div class="stat-icon">💬</div>
       <div class="stat-value">124</div>
       <div class="stat-label">Всего отзывов</div>
     </div>
-    <div class="stat-item">
+    <div class="stat-card">
+      <div class="stat-icon">👍</div>
       <div class="stat-value">98%</div>
       <div class="stat-label">Рекомендуют</div>
     </div>
@@ -159,7 +193,6 @@
         <button class="filter-btn active" data-filter="all">Все</button>
         <button class="filter-btn" data-filter="5">5 ★</button>
         <button class="filter-btn" data-filter="4">4 ★</button>
-        <button class="filter-btn" data-filter="3">3 ★</button>
       </div>
       
       <div class="sort-wrap">
@@ -184,7 +217,6 @@
     <button class="btn-load-more" id="loadMoreBtn">Показать еще</button>
   </div>
 
-  <!-- Firebase (Для кнопки входа) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
     import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
@@ -192,27 +224,26 @@
     const app = initializeApp(firebaseConfig); const auth = getAuth(app); const provider = new GoogleAuthProvider();
 
     const authBtn = document.getElementById('authBtn');
-    authBtn.addEventListener('click', () => { 
-      if (auth.currentUser) {
-        window.location.href = 'account.html'; 
-      } else {
-        signInWithPopup(auth, provider).catch(console.error);
-      }
-    });
+    const mobileAuthBtn = document.getElementById('mobileAuthBtn');
+
+    function handleLogin(e) {
+      if (e) e.preventDefault();
+      if (auth.currentUser) window.location.href = 'account.html';
+      else signInWithPopup(auth, provider).catch(console.error);
+    }
+
+    authBtn.addEventListener('click', handleLogin);
+    mobileAuthBtn.addEventListener('click', handleLogin);
+
     onAuthStateChanged(auth, (user) => { 
-      if (user) {
-        authBtn.textContent = "Личный кабинет";
-      } else {
-        authBtn.textContent = "Вход";
-      }
+      if (user) { authBtn.textContent = "Личный кабинет"; mobileAuthBtn.textContent = "Личный кабинет"; } 
+      else { authBtn.textContent = "Войти"; mobileAuthBtn.textContent = "Войти"; }
     });
   </script>
 
   <script>
-    // ГЕНЕРАЦИЯ ОТЗЫВОВ
     const names = ['Анна С.', 'Михаил', 'Екатерина В.', 'Ольга', 'Дмитрий', 'Светлана', 'Алексей', 'Мария', 'Иван', 'Наталья', 'Сергей', 'Юлия'];
     const tagsList = ['Постоянный гость', 'Работал за ноутбуком', 'Заказывал торт', 'Был с семьей', 'Пробовал десерты', 'Пил кофе с собой'];
-    
     const texts5 = [
       'Заказывали "Торт БОМБА" на день рождения дочки. Это было невероятно! Мало того, что очень вкусно, так еще и эффектное появление с бенгальской свечой. Все гости были в шоке. Спасибо Галине за masterpiece!',
       'Хожу сюда на завтраки. Драники с лососем и яйцом пашот — это лучшее, что я пробовал в Барнауле. Порции сытные, подача красивая. Очень уютное место.',
@@ -222,58 +253,32 @@
       'Самые вкусные сырники в городе! И бабл-ти тут отличный. Приходим всей семьей каждые выходные, персонал всегда приветливый.'
     ];
     const texts4 = ['Очень вкусные десерты, но в выходные бывает многолюдно. Советую бронировать столик заранее.', 'Торт на заказ был великолепен, но пришлось ждать чуть дольше. В остальном — 10 из 10.', 'Вкусный кофе и круассаны. Единственное, хотелось бы больше парковочных мест рядом.'];
-    const texts3 = ['Обычно все отлично, но в этот раз кофе был чуть теплым. Думаю, это случайность.', 'Бенто-торт вкусный, но крем оказался не таким, как я ожидала.'];
 
     let generatedReviews = [];
     for (let i = 1; i <= 124; i++) {
-      const is5 = i % 10 !== 0 && i % 7 !== 0;
-      const is4 = !is5 && i % 7 === 0;
-      let rating, textArray;
-      if (is5) { rating = 5; textArray = texts5; }
-      else if (is4) { rating = 4; textArray = texts4; }
-      else { rating = 3; textArray = texts3; }
-
-      const date = new Date();
-      date.setDate(date.getDate() - i);
-      
-      // Выбираем случайный бейдж
+      const is5 = i % 4 !== 0; let rating, textArray;
+      if (is5) { rating = 5; textArray = texts5; } else { rating = 4; textArray = texts4; }
+      const date = new Date(); date.setDate(date.getDate() - i);
       const randomTag = tagsList[Math.floor(Math.random() * tagsList.length)];
-
-      generatedReviews.push({
-        id: i,
-        author: names[i % names.length],
-        rating: rating,
-        text: textArray[i % textArray.length],
-        date: date,
-        dateString: date.toLocaleDateString('ru-RU'),
-        tag: randomTag
-      });
+      generatedReviews.push({ id: i, author: names[i % names.length], rating: rating, text: textArray[i % textArray.length], date: date, dateString: date.toLocaleDateString('ru-RU'), tag: randomTag });
     }
 
-    const container = document.getElementById('reviewsContainer');
-    const filters = document.querySelectorAll('.filter-btn');
+    const container = document.getElementById('reviewsContainer'); const filters = document.querySelectorAll('.filter-btn');
     let currentFilter = 'all'; let currentSort = 'newest'; let visibleCount = 12;
 
     function renderReviews() {
       container.innerHTML = '';
       let filtered = [...generatedReviews];
       if (currentFilter !== 'all') filtered = filtered.filter(r => r.rating === parseInt(currentFilter));
-      if (currentSort === 'newest') filtered.sort((a, b) => b.date - a.date);
-      else filtered.sort((a, b) => a.date - b.date);
+      if (currentSort === 'newest') filtered.sort((a, b) => b.date - a.date); else filtered.sort((a, b) => a.date - b.date);
 
       const toRender = filtered.slice(0, visibleCount);
       toRender.forEach((review, index) => {
-        const card = document.createElement('div');
-        card.className = 'review-card';
-        card.style.animationDelay = `${(index % 12) * 0.05}s`;
-        let stars = '';
-        for (let s = 0; s < 5; s++) stars += s < review.rating ? '★' : '☆';
+        const card = document.createElement('div'); card.className = 'review-card'; card.style.animationDelay = `${(index % 12) * 0.05}s`;
+        let stars = ''; for (let s = 0; s < 5; s++) stars += s < review.rating ? '★' : '☆';
 
         card.innerHTML = `
-          <div class="review-header">
-            <div class="review-author">${review.author}</div>
-            <div class="review-date">${review.dateString}</div>
-          </div>
+          <div class="review-header"><div class="review-author">${review.author}</div><div class="review-date">${review.dateString}</div></div>
           <div class="review-stars">${stars}</div>
           <div class="review-text">${review.text}</div>
           <div class="review-tags"><div class="review-tag">${review.tag}</div></div>
@@ -282,13 +287,11 @@
       });
 
       const loadMoreBtn = document.getElementById('loadMoreBtn');
-      if (visibleCount >= filtered.length) loadMoreBtn.style.display = 'none';
-      else loadMoreBtn.style.display = 'inline-block';
+      if (visibleCount >= filtered.length) loadMoreBtn.style.display = 'none'; else loadMoreBtn.style.display = 'inline-block';
     }
 
     filters.forEach(btn => { btn.addEventListener('click', () => { filters.forEach(b => b.classList.remove('active')); btn.classList.add('active'); currentFilter = btn.dataset.filter; visibleCount = 12; renderReviews(); }); });
     
-    // Кастомный селект
     const customSelect = document.getElementById('customSelect'); const selectTrigger = document.getElementById('selectTrigger'); const selectLabel = document.getElementById('selectLabel'); const options = document.querySelectorAll('.custom-option');
     selectTrigger.addEventListener('click', (e) => { e.stopPropagation(); customSelect.classList.toggle('open'); });
     options.forEach(opt => { opt.addEventListener('click', () => { options.forEach(o => o.classList.remove('selected')); opt.classList.add('selected'); selectLabel.textContent = opt.textContent; currentSort = opt.dataset.value; customSelect.classList.remove('open'); visibleCount = 12; renderReviews(); }); });
@@ -297,7 +300,6 @@
     document.getElementById('loadMoreBtn').addEventListener('click', () => { visibleCount += 12; renderReviews(); });
     renderReviews();
 
-    // Бургер
     const burger = document.getElementById('burger'); const mobileMenu = document.getElementById('mobileMenu'); const overlay = document.getElementById('overlay');
     burger.addEventListener('click', () => { const isOpen = mobileMenu.classList.contains('open'); burger.classList.toggle('active', !isOpen); mobileMenu.classList.toggle('open', !isOpen); overlay.classList.toggle('show', !isOpen); });
     overlay.addEventListener('click', () => { burger.classList.remove('active'); mobileMenu.classList.remove('open'); overlay.classList.remove('show'); });
