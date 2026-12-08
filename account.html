@@ -3,75 +3,131 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
-  <title>Личный кабинет — ДОМ</title>
+  <title>ЛИЧНЫЙ КАБИНЕТ — ДОМ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
-    /* ===== БАЗА (как везде) ===== */
+    /* ===== БАЗА ===== */
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root {
-      --pearl: #F8F6F2; --silver-light: #E8E6E1; --silver: #B8B5AE; --silver-dark: #9A968E;
-      --espresso: #3B2F2F; --caramel: #C19A6B; --text-soft: #7A7670; --white: #FFFFFF;
-      --shadow: 0 8px 32px rgba(59, 47, 47, 0.06); --radius: 24px;
+    :root { 
+      --pearl: #F8F6F2; --silver-light: #E8E6E1; --silver: #B8B5AE; --silver-dark: #9A968E; 
+      --espresso: #3B2F2F; --caramel: #C19A6B; --text-soft: #7A7670; --white: #FFFFFF; 
+      --shadow: 0 8px 32px rgba(59, 47, 47, 0.06); --shadow-hover: 0 16px 48px rgba(59, 47, 47, 0.12); 
+      --radius: 24px; 
     }
-    body { font-family: 'Inter', sans-serif; background: var(--pearl); color: var(--espresso); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-    h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 600; }
+    body { font-family: 'Inter', sans-serif; background: var(--pearl); color: var(--espresso); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 600; line-height: 1.15; }
     a { text-decoration: none; color: inherit; }
     button { font-family: inherit; cursor: pointer; border: none; background: none; }
-    
-    .liquid-silver {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background: radial-gradient(ellipse 80% 60% at 20% 10%, rgba(184, 181, 174, 0.18), transparent 60%), radial-gradient(ellipse 70% 50% at 80% 30%, rgba(232, 230, 225, 0.35), transparent 60%);
-      animation: silverFlow 22s ease-in-out infinite alternate;
-    }
-    @keyframes silverFlow { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.04); opacity: 0.85; } }
+    img { max-width: 100%; display: block; }
 
-    /* Шапка */
-    header { position: sticky; top: 0; z-index: 100; background: rgba(248, 246, 242, 0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(184, 181, 174, 0.25); }
+    /* ===== ЖИДКОЕ СЕРЕБРО (ФОН) ===== */
+    .liquid-silver { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 100% 80% at 20% 10%, rgba(184, 181, 174, 0.28), transparent 60%), radial-gradient(ellipse 90% 70% at 80% 30%, rgba(232, 230, 225, 0.45), transparent 60%), radial-gradient(ellipse 80% 90% at 50% 90%, rgba(184, 181, 174, 0.22), transparent 60%); animation: silverFlow 11s infinite alternate; }
+    @keyframes silverFlow { 0% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.1) translate(-3%, 2%); opacity: 1; } 100% { transform: scale(1.05) translate(3%, -2%); opacity: 0.85; } }
+
+    /* ===== ШАПКА ===== */
+    header { position: fixed; top: 0; width: 100%; z-index: 100; background: rgba(248, 246, 242, 0.4); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(184, 181, 174, 0.25); }
     .nav-wrap { max-width: 1300px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; position: relative; }
     .logo { display: flex; align-items: center; padding-left: 10px; }
-    .logo-img-wrapper { width: 60px; height: 60px; border-radius: 50%; overflow: hidden; }
-    .logo-img { width: 100%; height: 100%; object-fit: cover; box-shadow: 0 4px 10px rgba(59, 47, 47, 0.15); }
+    .logo-img-wrapper { width: 60px; height: 60px; border-radius: 50%; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: transform 0.3s; }
+    .logo-img-wrapper:hover { transform: scale(1.05); }
+    .logo-img { width: 100%; height: 100%; object-fit: cover; }
     
-    .nav-center { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 36px; }
-    .nav-center a { font-size: 0.95rem; font-weight: 500; color: var(--text-soft); transition: color 0.3s; }
-    .nav-center a:hover, .nav-center a.active { color: var(--espresso); }
+    .nav-center { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 36px; align-items: center; }
+    .nav-center a { font-size: 0.95rem; font-weight: 500; color: var(--text-soft); transition: color 0.3s; position: relative; padding-bottom: 4px; }
+    .nav-center a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--caramel); transition: width 0.3s; }
+    .nav-center a:hover { color: var(--espresso); }
+    .nav-center a:hover::after { width: 100%; }
     
     .nav-right { display: flex; align-items: center; gap: 12px; }
-    .btn-nav { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 24px; border-radius: 50px; font-size: 0.9rem; font-weight: 500; transition: all 0.3s; background: var(--espresso); color: var(--white); }
-    .btn-nav:hover { transform: translateY(-2px); background: #2A2121; }
-
-    /* Мобильное меню */
+    .btn-nav { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 24px; border-radius: 50px; font-size: 0.9rem; font-weight: 500; transition: all 0.3s; }
+    .auth-btn { background: var(--espresso); color: var(--white); box-shadow: 0 4px 12px rgba(59,47,47,0.2); }
+    .auth-btn:hover { transform: translateY(-2px); background: #2A2121; }
+    
     .burger { display: none; flex-direction: column; gap: 5px; padding: 8px; z-index: 200; }
     .burger span { width: 24px; height: 2px; background: var(--espresso); border-radius: 2px; transition: 0.3s; }
-    .mobile-menu { position: fixed; top: 0; right: -100%; width: 78%; max-width: 340px; height: 100vh; background: var(--pearl); z-index: 150; padding: 90px 32px 32px; transition: right 0.4s; display: flex; flex-direction: column; gap: 8px; }
+    .burger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger.active span:nth-child(2) { opacity: 0; }
+    .burger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu { position: fixed; top: 0; right: -100%; width: 78%; max-width: 340px; height: 100vh; background: var(--pearl); z-index: 150; padding: 90px 32px 32px; transition: right 0.45s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; gap: 8px; }
     .mobile-menu.open { right: 0; }
     .mobile-menu a { font-family: 'Playfair Display', serif; font-size: 1.4rem; padding: 14px 0; border-bottom: 1px solid rgba(193, 154, 107, 0.2); }
-    .overlay { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.4); backdrop-filter: blur(4px); z-index: 140; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+    .mobile-auth-btn { margin-top: 24px; width: 100%; padding: 16px; background: var(--espresso); color: var(--white) !important; border-radius: 50px; font-family: 'Inter', sans-serif; font-size: 1rem !important; font-weight: 600; text-align: center; border: none; justify-content: center; display: block; }
+    .overlay { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.4); backdrop-filter: blur(4px); z-index: 140; opacity: 0; pointer-events: none; transition: 0.3s; }
     .overlay.show { opacity: 1; pointer-events: auto; }
 
-    /* Контент */
-    .page-content { max-width: 800px; margin: 80px auto; padding: 0 24px; position: relative; z-index: 1; }
-    .profile-card { background: var(--white); border-radius: var(--radius); padding: 60px 40px; box-shadow: var(--shadow); text-align: center; border: 1px solid rgba(193, 154, 107, 0.2); }
-    
-    .avatar { width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 20px; background: var(--pearl); display: flex; align-items: center; justify-content: center; font-size: 3rem; border: 2px solid var(--caramel); }
-    .user-name { font-size: 2rem; margin-bottom: 8px; color: var(--espresso); }
-    .user-email { color: var(--text-soft); margin-bottom: 32px; font-size: 1rem; }
-    
-    .login-box { text-align: center; }
-    .login-box h2 { font-size: 2rem; margin-bottom: 16px; }
-    .login-box p { color: var(--text-soft); margin-bottom: 32px; }
-    
-    .btn-google { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 32px; background: var(--white); border: 1px solid var(--silver); border-radius: 50px; font-size: 1.1rem; font-weight: 600; color: var(--espresso); transition: all 0.3s; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-    .btn-google:hover { border-color: var(--caramel); transform: translateY(-2px); box-shadow: var(--shadow); }
-    
-    .orders-section { margin-top: 40px; background: var(--white); border-radius: var(--radius); padding: 40px; box-shadow: var(--shadow); border: 1px solid rgba(193, 154, 107, 0.2); display: none; text-align: left; }
-    .orders-section h3 { font-size: 1.5rem; margin-bottom: 20px; border-bottom: 1px solid rgba(193, 154, 107, 0.2); padding-bottom: 10px; }
-    .empty-orders { color: var(--text-soft); text-align: center; padding: 20px 0; }
+    /* ===== КОНТЕНТ ===== */
+    .account-section { position: relative; z-index: 1; max-width: 900px; margin: 120px auto 80px; padding: 0 24px; display: flex; flex-direction: column; gap: 30px; }
 
-    @media (max-width: 1024px) { .nav-center { display: none; } .burger { display: flex; } }
-    @media (max-width: 540px) { .nav-wrap { padding: 10px 16px; } .logo-img-wrapper { width: 45px; height: 45px; } .profile-card { padding: 40px 20px; } }
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Карточка профиля */
+    .profile-card { background: var(--white); border-radius: 32px; padding: 60px 40px; box-shadow: 0 20px 60px rgba(59,47,47,0.08); border: 1px solid rgba(255,255,255,0.8); text-align: center; position: relative; overflow: hidden; }
+    .profile-card::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(232, 230, 225, 0.4) 0%, transparent 60%); animation: rotateGlow 15s linear infinite; z-index: 0; }
+    @keyframes rotateGlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    
+    .profile-content { position: relative; z-index: 1; }
+    
+    .avatar-container { width: 120px; height: 120px; margin: 0 auto 24px; border-radius: 50%; padding: 4px; background: linear-gradient(135deg, var(--caramel), var(--silver-dark)); box-shadow: 0 10px 25px rgba(193, 154, 107, 0.3); transition: transform 0.4s; }
+    .avatar-container:hover { transform: scale(1.05) rotate(5deg); }
+    .avatar-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid var(--white); background: var(--pearl); display: flex; align-items: center; justify-content: center; font-size: 3rem; font-weight: 700; font-family: 'Playfair Display', serif; color: var(--caramel); }
+    
+    .user-name { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--espresso); margin-bottom: 8px; line-height: 1.1; }
+    .user-email { color: var(--text-soft); font-size: 1.05rem; margin-bottom: 24px; }
+    
+    .btn-logout { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 32px; background: var(--pearl); color: var(--espresso); border-radius: 50px; font-weight: 600; font-size: 1rem; border: 1px solid rgba(193,154,107,0.2); transition: all 0.3s; }
+    .btn-logout:hover { background: #EB5757; color: var(--white); border-color: #EB5757; box-shadow: 0 10px 20px rgba(235, 87, 87, 0.2); transform: translateY(-2px); }
+
+    /* Блок заполнения данных */
+    .data-card { background: var(--white); border-radius: 32px; padding: 40px; box-shadow: 0 10px 40px rgba(59,47,47,0.05); border: 1px solid rgba(193,154,107,0.15); }
+    .data-card h3 { font-size: 1.5rem; color: var(--espresso); margin-bottom: 24px; border-bottom: 1px solid rgba(184,181,174,0.2); padding-bottom: 16px; }
+    
+    .form-row { margin-bottom: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .form-row label { font-size: 0.9rem; font-weight: 500; color: var(--text-soft); }
+    .form-input { width: 100%; padding: 16px 20px; border-radius: 16px; border: 1px solid rgba(193, 154, 107, 0.3); font-family: inherit; font-size: 1rem; color: var(--espresso); background: var(--pearl); outline: none; transition: all 0.3s; }
+    .form-input:focus { border-color: var(--caramel); background: var(--white); box-shadow: 0 0 0 4px rgba(193, 154, 107, 0.1); }
+    .form-input:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-save { width: 100%; padding: 16px; background: var(--espresso); color: var(--white); border-radius: 50px; font-weight: 600; font-size: 1rem; transition: all 0.3s; margin-top: 10px; display: flex; justify-content: center; align-items: center; gap: 10px; }
+    .btn-save:hover { background: #2A2121; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(59,47,47,0.2); }
+    .btn-save.saved { background: #27AE60; }
+    .btn-save.saved:hover { background: #219653; }
+
+    /* История заказов */
+    .orders-card { background: var(--white); border-radius: 32px; padding: 40px; box-shadow: 0 10px 40px rgba(59,47,47,0.05); border: 1px solid rgba(193,154,107,0.15); }
+    .orders-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; border-bottom: 1px solid rgba(184,181,174,0.2); padding-bottom: 20px; }
+    .orders-header h3 { font-size: 1.5rem; color: var(--espresso); }
+    
+    .empty-state { text-align: center; padding: 40px 20px; }
+    .empty-icon { font-size: 4rem; margin-bottom: 16px; opacity: 0.5; animation: floatEmpty 3s ease-in-out infinite; }
+    @keyframes floatEmpty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .empty-state p { color: var(--text-soft); font-size: 1.1rem; margin-bottom: 24px; }
+
+    /* Модалка успеха */
+    .success-modal { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.4); backdrop-filter: blur(8px); z-index: 600; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+    .success-modal.show { opacity: 1; pointer-events: auto; }
+    .success-box { background: var(--white); border-radius: 24px; padding: 32px; width: 90%; max-width: 360px; text-align: center; transform: scale(0.9); transition: transform 0.4s; }
+    .success-modal.show .success-box { transform: scale(1); }
+    .success-icon { font-size: 4rem; margin-bottom: 16px; color: #27AE60; animation: popIn 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+    @keyframes popIn { 0% { transform: scale(0); } 80% { transform: scale(1.2); } 100% { transform: scale(1); } }
+    .success-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--espresso); margin-bottom: 8px; }
+    .success-desc { color: var(--text-soft); font-size: 0.95rem; margin-bottom: 24px; }
+
+    /* Адаптив */
+    @media (max-width: 1024px) { 
+      .nav-center { display: none; } 
+      .burger { display: flex; } 
+      .nav-right .auth-btn { display: none; }
+    }
+    @media (max-width: 540px) { 
+      .nav-wrap { padding: 10px 16px; } 
+      .logo-img-wrapper { width: 45px; height: 45px; } 
+      .profile-card, .data-card, .orders-card { padding: 30px 20px; border-radius: 24px; }
+      .user-name { font-size: 2rem; }
+    }
   </style>
 </head>
 <body>
@@ -81,12 +137,12 @@
     <div class="nav-wrap">
       <a href="index.html" class="logo"><div class="logo-img-wrapper"><img src="logo.png.png" alt="ДОМ" class="logo-img"></div></a>
       <nav class="nav-center">
-        <a href="index.html">Философия</a>
         <a href="menu.html">Меню</a>
+        <a href="reviews.html">Отзывы</a>
         <a href="index.html#contacts">Контакты</a>
       </nav>
       <div class="nav-right">
-        <button class="btn-nav" onclick="window.location.href='menu.html'">В меню</button>
+        <button class="btn-nav auth-btn" onclick="window.location.href='menu.html'">В меню</button>
         <button class="burger" id="burger"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -94,111 +150,146 @@
 
   <div class="overlay" id="overlay"></div>
   <nav class="mobile-menu" id="mobileMenu">
-    <a href="index.html">Философия</a>
     <a href="menu.html">Меню</a>
+    <a href="reviews.html">Отзывы</a>
     <a href="index.html#contacts">Контакты</a>
-    <a href="account.html" style="color: var(--caramel); font-weight: bold;">Личный кабинет</a>
+    <a href="#" class="mobile-auth-btn" onclick="window.location.href='menu.html'">В меню</a>
   </nav>
 
-  <div class="page-content">
-    <div class="profile-card">
-      <!-- Блок ДО ВХОДА -->
-      <div id="loginBox" class="login-box">
-        <h2>Личный кабинет</h2>
-        <p>Войдите, чтобы видеть историю заказов и статус доставки.</p>
-        <button class="btn-google" id="googleLoginBtn">
-          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="G" style="width: 24px;">
-          Войти через Google
-        </button>
-      </div>
-
-      <!-- Блок ПОСЛЕ ВХОДА -->
-      <div id="userProfile" style="display: none;">
-        <img id="userAvatar" class="avatar" src="" alt="Аватар" style="object-fit: cover;">
-        <h2 id="userName" class="user-name">Имя</h2>
-        <p id="userEmail" class="user-email">email@example.com</p>
-        <button class="btn-google" id="logoutBtn" style="border-color: #E8E6E1; color: #7A7670;">Выйти из аккаунта</button>
+  <!-- ГЛАВНАЯ СЕКЦИЯ ЛИЧНОГО КАБИНЕТА -->
+  <div class="account-section">
+    
+    <!-- КАРТОЧКА ПРОФИЛЯ -->
+    <div class="profile-card reveal">
+      <div class="profile-content">
+        <div class="avatar-container">
+          <div class="avatar-img" id="userAvatar">Г</div>
+        </div>
+        <h1 class="user-name" id="userName">Загрузка...</h1>
+        <p class="user-email" id="userEmail">Загрузка...</p>
+        <button class="btn-logout" id="logoutBtn">Выйти из аккаунта</button>
       </div>
     </div>
 
-    <!-- История заказов -->
-    <div id="ordersSection" class="orders-section">
-      <h3>История заказов</h3>
-      <div id="ordersList" class="empty-orders">
-        У вас пока нет заказов. <a href="menu.html" style="color: var(--caramel); font-weight: 600;">Перейти в меню</a>
+    <!-- БЛОК ЛИЧНЫХ ДАННЫХ -->
+    <div class="data-card reveal">
+      <h3>Личные данные</h3>
+      
+      <div class="form-row">
+        <label>Ваше имя</label>
+        <input type="text" class="form-input" id="profileNameInput" placeholder="Введите имя" disabled>
       </div>
+      
+      <div class="form-row">
+        <label>Электронная почта</label>
+        <input type="email" class="form-input" id="profileEmailInput" disabled>
+      </div>
+      
+      <div class="form-row">
+        <label>Номер телефона</label>
+        <input type="tel" class="form-input" id="profilePhoneInput" placeholder="+7 (999) 999-99-99">
+      </div>
+
+      <button class="btn-save" id="saveBtn">
+        <span>Сохранить данные</span>
+      </button>
+    </div>
+
+    <!-- ИСТОРИЯ ЗАКАЗОВ -->
+    <div class="orders-card reveal">
+      <div class="orders-header">
+        <h3>История заказов</h3>
+      </div>
+      <div class="empty-state">
+        <div class="empty-icon">🍰</div>
+        <p>У вас пока нет заказов.</p>
+        <a href="menu.html" class="btn-primary" style="padding: 12px 32px; border-radius: 50px; background: var(--espresso); color: var(--white); font-weight: 600;">Перейти в меню</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- МОДАЛКА УСПЕХА -->
+  <div class="success-modal" id="successModal">
+    <div class="success-box">
+      <div class="success-icon">✅</div>
+      <h2 class="success-title">Данные сохранены!</h2>
+      <p class="success-desc">Теперь они автоматически подставятся при оформлении заказа.</p>
+      <button class="btn-save" onclick="document.getElementById('successModal').classList.remove('show')" style="margin-top: 0;">Отлично</button>
     </div>
   </div>
 
+  <!-- FIREBASE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-    import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyDcI0MxExksdIi6oz5BvDaHn5Exim-AgEI",
-      authDomain: "dom-coffee.firebaseapp.com",
-      projectId: "dom-coffee",
-      storageBucket: "dom-coffee.firebasestorage.app",
-      messagingSenderId: "323210559263",
-      appId: "1:323210559263:web:b0605e6e409db00debba2a"
-    };
+    const firebaseConfig = { apiKey: "AIzaSyDcI0MxExksdIi6oz5BvDaHn5Exim-AgEI", authDomain: "dom-coffee.firebaseapp.com", projectId: "dom-coffee", storageBucket: "dom-coffee.firebasestorage.app", messagingSenderId: "323210559263", appId: "1:323210559263:web:b0605e6e409db00debba2a" };
+    const app = initializeApp(firebaseConfig); const auth = getAuth(app);
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const provider = new GoogleAuthProvider();
-
-    const loginBox = document.getElementById('loginBox');
-    const userProfile = document.getElementById('userProfile');
-    const ordersSection = document.getElementById('ordersSection');
-    const googleLoginBtn = document.getElementById('googleLoginBtn');
     const logoutBtn = document.getElementById('logoutBtn');
+    logoutBtn.addEventListener('click', () => { signOut(auth).then(() => { window.location.href = 'index.html'; }); });
 
-    // Вход через Google
-    googleLoginBtn.addEventListener('click', () => {
-      signInWithPopup(auth, provider).catch(console.error);
-    });
-
-    // Выход
-    logoutBtn.addEventListener('click', () => {
-      signOut(auth);
-    });
-
-    // Отслеживание статуса
     onAuthStateChanged(auth, (user) => {
       if (user) {
-        // Пользователь вошел
-        loginBox.style.display = 'none';
-        userProfile.style.display = 'block';
-        ordersSection.style.display = 'block';
-        
         document.getElementById('userName').textContent = user.displayName || 'Гость';
         document.getElementById('userEmail').textContent = user.email;
-        document.getElementById('userAvatar').src = user.photoURL || 'https://via.placeholder.com/100?text=User';
+        
+        if (user.photoURL) {
+          document.getElementById('userAvatar').innerHTML = `<img src="${user.photoURL}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">`;
+        } else {
+          document.getElementById('userAvatar').textContent = (user.displayName ? user.displayName[0] : 'Г').toUpperCase();
+        }
+
+        document.getElementById('profileNameInput').value = user.displayName || '';
+        document.getElementById('profileEmailInput').value = user.email || '';
       } else {
-        // Пользователь вышел
-        loginBox.style.display = 'block';
-        userProfile.style.display = 'none';
-        ordersSection.style.display = 'none';
+        window.location.href = 'index.html';
       }
     });
+  </script>
 
-    // Бургер-меню
-    const burger = document.getElementById('burger');
-    const mobileMenu = document.getElementById('mobileMenu');
-    const overlay = document.getElementById('overlay');
-    
-    burger.addEventListener('click', () => {
-      const isOpen = mobileMenu.classList.contains('open');
-      burger.classList.toggle('active', !isOpen);
-      mobileMenu.classList.toggle('open', !isOpen);
-      overlay.classList.toggle('show', !isOpen);
+  <!-- СКРИПТЫ КАБИНЕТА -->
+  <script>
+    // Маска телефона
+    const phoneInput = document.getElementById('profilePhoneInput');
+    phoneInput.addEventListener('input', function (e) {
+      let x = e.target.value.replace(/\D/g, '').match(/(\d{0,1})(\d{0,3})(\d{0,3})(\d{0,2})(\d{0,2})/);
+      if (!x[2]) { e.target.value = x[1] ? '+7 (' : ''; } 
+      else { e.target.value = '+7 (' + x[2] + (x[3] ? ') ' + x[3] : '') + (x[4] ? '-' + x[4] : '') + (x[5] ? '-' + x[5] : ''); }
     });
-    
-    overlay.addEventListener('click', () => {
-      burger.classList.remove('active');
-      mobileMenu.classList.remove('open');
-      overlay.classList.remove('show');
+
+    // Загрузка сохраненного телефона
+    const savedPhone = localStorage.getItem('dom_profile_phone');
+    if (savedPhone) phoneInput.value = savedPhone;
+
+    // Сохранение данных
+    const saveBtn = document.getElementById('saveBtn');
+    saveBtn.addEventListener('click', () => {
+      const phone = phoneInput.value.trim();
+      localStorage.setItem('dom_profile_phone', phone);
+
+      saveBtn.classList.add('saved');
+      saveBtn.innerHTML = '<span>Сохранено ✓</span>';
+      
+      document.getElementById('successModal').classList.add('show');
+
+      setTimeout(() => {
+        saveBtn.classList.remove('saved');
+        saveBtn.innerHTML = '<span>Сохранить данные</span>';
+      }, 3000);
     });
+
+    // Анимации появления
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Бургер
+    const burger = document.getElementById('burger'); const mobileMenu = document.getElementById('mobileMenu'); const overlay = document.getElementById('overlay');
+    burger.addEventListener('click', () => { const isOpen = mobileMenu.classList.contains('open'); burger.classList.toggle('active', !isOpen); mobileMenu.classList.toggle('open', !isOpen); overlay.classList.toggle('show', !isOpen); });
+    overlay.addEventListener('click', () => { burger.classList.remove('active'); mobileMenu.classList.remove('open'); overlay.classList.remove('show'); });
   </script>
 </body>
 </html>
