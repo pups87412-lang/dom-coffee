@@ -16,11 +16,11 @@
     a { text-decoration: none; color: inherit; }
     button { font-family: inherit; cursor: pointer; border: none; background: none; }
     
-    /* ===== СЕРЕБРО ===== */
+    /* СЕРЕБРО */
     .liquid-silver { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 100% 80% at 20% 10%, rgba(184, 181, 174, 0.28), transparent 60%), radial-gradient(ellipse 90% 70% at 80% 30%, rgba(232, 230, 225, 0.45), transparent 60%), radial-gradient(ellipse 80% 90% at 50% 90%, rgba(184, 181, 174, 0.22), transparent 60%); animation: silverFlow 11s infinite alternate; }
     @keyframes silverFlow { 0% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.1) translate(-3%, 2%); opacity: 1; } 100% { transform: scale(1.05) translate(3%, -2%); opacity: 0.85; } }
 
-    /* ===== ШАПКА ===== */
+    /* ШАПКА */
     header { position: sticky; top: 0; z-index: 100; background: rgba(248, 246, 242, 0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(184, 181, 174, 0.25); }
     .nav-wrap { max-width: 1300px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; position: relative; }
     .logo { display: flex; align-items: center; padding-left: 10px; }
@@ -47,12 +47,19 @@
     .overlay { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.4); backdrop-filter: blur(4px); z-index: 140; opacity: 0; pointer-events: none; transition: 0.3s; }
     .overlay.show { opacity: 1; pointer-events: auto; }
 
-    /* ===== БОЛЬШОЙ ЗАГОЛОВОК ===== */
+    /* БОЛЬШОЙ ЗАГОЛОВОК */
     .page-header { padding: 80px 24px 40px; text-align: center; position: relative; z-index: 1; }
-    .page-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 5rem); color: var(--espresso); margin-bottom: 16px; letter-spacing: 2px; text-transform: uppercase; }
-    .page-sub { color: var(--text-soft); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+    .page-title { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 7vw, 4.5rem); color: var(--espresso); margin-bottom: 16px; letter-spacing: 2px; text-transform: uppercase; }
+    .page-sub { color: var(--text-soft); font-size: 1.1rem; max-width: 700px; margin: 0 auto; }
 
-    /* ===== ФИЛЬТРЫ И СОРТИРОВКА ===== */
+    /* БЛОК СТАТИСТИКИ (КАК В КОФИБАРЕ) */
+    .stats-card { max-width: 800px; margin: 0 auto 40px; background: var(--white); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow); border: 1px solid rgba(193, 154, 107, 0.2); display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 24px; position: relative; z-index: 1; }
+    .stat-item { text-align: center; }
+    .stat-value { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: var(--espresso); line-height: 1; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .stat-value span.star { color: var(--caramel); font-size: 2rem; }
+    .stat-label { color: var(--text-soft); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 500; }
+
+    /* ФИЛЬТРЫ И СОРТИРОВКА */
     .controls-bar { position: sticky; top: 80px; z-index: 90; background: rgba(248, 246, 242, 0.95); backdrop-filter: blur(10px); padding: 24px 0; border-bottom: 1px solid rgba(184, 181, 174, 0.15); margin-bottom: 40px; }
     .controls-inner { max-width: 900px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 20px; }
     .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 12px; }
@@ -72,34 +79,34 @@
     .custom-option:hover { background: var(--pearl); color: var(--espresso); }
     .custom-option.selected { color: var(--espresso); font-weight: 600; background: rgba(193, 154, 107, 0.1); }
 
-    /* ===== СЕТКА ОТЗЫВОВ ===== */
+    /* СЕТКА ОТЗЫВОВ */
     .reviews-container { max-width: 900px; margin: 0 auto 80px; padding: 0 24px; display: flex; flex-direction: column; gap: 24px; position: relative; z-index: 1; }
-    
-    /* Анимация карточек */
-    .review-card { background: var(--white); border-radius: var(--radius); padding: 40px; box-shadow: var(--shadow); border: 1px solid rgba(193, 154, 107, 0.2); opacity: 0; transform: translateY(30px); animation: cardAppear 0.6s forwards; transition: transform 0.3s, box-shadow 0.3s; }
+    .review-card { background: var(--white); border-radius: var(--radius); padding: 40px; box-shadow: var(--shadow); border: 1px solid rgba(193, 154, 107, 0.2); opacity: 0; transform: translateY(30px); animation: cardAppear 0.6s forwards; transition: transform 0.3s, box-shadow 0.3s; position: relative; }
     @keyframes cardAppear { to { opacity: 1; transform: translateY(0); } }
     .review-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
     
-    .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+    .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
     .review-author { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--espresso); }
     .review-date { color: var(--silver-dark); font-size: 0.9rem; }
     .review-stars { color: var(--caramel); font-size: 1.2rem; margin-bottom: 16px; letter-spacing: 2px; }
-    .review-text { color: var(--text-soft); font-size: 1.05rem; line-height: 1.7; }
+    .review-text { color: var(--text-soft); font-size: 1.05rem; line-height: 1.7; margin-bottom: 16px; }
+    
+    /* БЕЙДЖИ ТЕГОВ */
+    .review-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .review-tag { background: var(--pearl); color: var(--text-soft); padding: 4px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: 500; }
 
-    /* Кнопка "Показать еще" */
     .load-more-wrap { text-align: center; margin-top: 40px; position: relative; z-index: 1; }
     .btn-load-more { padding: 16px 40px; background: var(--white); border: 1px solid var(--silver); border-radius: 50px; font-size: 1rem; font-weight: 500; color: var(--espresso); transition: all 0.3s; }
     .btn-load-more:hover { border-color: var(--caramel); transform: translateY(-2px); box-shadow: var(--shadow); }
 
     @media (max-width: 1024px) { .nav-center { display: none; } .burger { display: flex; } }
-    @media (max-width: 900px) { .controls-bar { top: 65px; padding: 16px 0; } .sort-wrap { justify-content: stretch; } .custom-select { width: 100%; } }
-    @media (max-width: 540px) { .nav-wrap { padding: 10px 16px; } .logo-img-wrapper { width: 45px; height: 45px; } .page-title { font-size: 2.5rem; } .review-card { padding: 24px; } }
+    @media (max-width: 900px) { .controls-bar { top: 65px; padding: 16px 0; } .sort-wrap { justify-content: stretch; } .custom-select { width: 100%; } .stats-card { flex-direction: column; gap: 20px; } }
+    @media (max-width: 540px) { .nav-wrap { padding: 10px 16px; } .logo-img-wrapper { width: 45px; height: 45px; } .page-title { font-size: 2rem; } .review-card { padding: 24px; } }
   </style>
 </head>
 <body>
   <div class="liquid-silver"></div>
 
-  <!-- ШАПКА -->
   <header>
     <div class="nav-wrap">
       <a href="index.html" class="logo"><div class="logo-img-wrapper"><img src="logo.png.png" alt="ДОМ" class="logo-img"></div></a>
@@ -109,7 +116,7 @@
         <a href="index.html#contacts">Контакты</a>
       </nav>
       <div class="nav-right">
-        <button class="btn-nav" onclick="window.location.href='account.html'">Аккаунт</button>
+        <button class="btn-nav" id="authBtn">Вход</button>
         <button class="burger" id="burger"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -125,8 +132,24 @@
 
   <!-- ЗАГОЛОВОК -->
   <div class="page-header">
-    <h1 class="page-title">ОТЗЫВЫ</h1>
-    <p class="page-sub">Более 100 отзывов от наших любимых гостей.</p>
+    <h1 class="page-title">ОТЗЫВЫ ГОСТЕЙ</h1>
+    <p class="page-sub">Более 100 отзывов от наших гостей. Спасибо, что выбираете Кофейню ДОМ.</p>
+  </div>
+
+  <!-- СТАТИСТИКА -->
+  <div class="stats-card">
+    <div class="stat-item">
+      <div class="stat-value">4.9 <span class="star">★</span></div>
+      <div class="stat-label">Средняя оценка</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">124</div>
+      <div class="stat-label">Всего отзывов</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">98%</div>
+      <div class="stat-label">Рекомендуют</div>
+    </div>
   </div>
 
   <!-- ПАНЕЛЬ УПРАВЛЕНИЯ -->
@@ -155,17 +178,41 @@
   </div>
 
   <!-- СЕТКА ОТЗЫВОВ -->
-  <div class="reviews-container" id="reviewsContainer">
-    <!-- Заполняется через JS -->
-  </div>
+  <div class="reviews-container" id="reviewsContainer"></div>
   
   <div class="load-more-wrap">
     <button class="btn-load-more" id="loadMoreBtn">Показать еще</button>
   </div>
 
+  <!-- Firebase (Для кнопки входа) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+    import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+    const firebaseConfig = { apiKey: "AIzaSyDcI0MxExksdIi6oz5BvDaHn5Exim-AgEI", authDomain: "dom-coffee.firebaseapp.com", projectId: "dom-coffee", storageBucket: "dom-coffee.firebasestorage.app", messagingSenderId: "323210559263", appId: "1:323210559263:web:b0605e6e409db00debba2a" };
+    const app = initializeApp(firebaseConfig); const auth = getAuth(app); const provider = new GoogleAuthProvider();
+
+    const authBtn = document.getElementById('authBtn');
+    authBtn.addEventListener('click', () => { 
+      if (auth.currentUser) {
+        window.location.href = 'account.html'; 
+      } else {
+        signInWithPopup(auth, provider).catch(console.error);
+      }
+    });
+    onAuthStateChanged(auth, (user) => { 
+      if (user) {
+        authBtn.textContent = "Личный кабинет";
+      } else {
+        authBtn.textContent = "Вход";
+      }
+    });
+  </script>
+
   <script>
-    // ===== ГЕНЕРАЦИЯ 120+ ОТЗЫВОВ =====
+    // ГЕНЕРАЦИЯ ОТЗЫВОВ
     const names = ['Анна С.', 'Михаил', 'Екатерина В.', 'Ольга', 'Дмитрий', 'Светлана', 'Алексей', 'Мария', 'Иван', 'Наталья', 'Сергей', 'Юлия'];
+    const tagsList = ['Постоянный гость', 'Работал за ноутбуком', 'Заказывал торт', 'Был с семьей', 'Пробовал десерты', 'Пил кофе с собой'];
+    
     const texts5 = [
       'Заказывали "Торт БОМБА" на день рождения дочки. Это было невероятно! Мало того, что очень вкусно, так еще и эффектное появление с бенгальской свечой. Все гости были в шоке. Спасибо Галине за masterpiece!',
       'Хожу сюда на завтраки. Драники с лососем и яйцом пашот — это лучшее, что я пробовал в Барнауле. Порции сытные, подача красивая. Очень уютное место.',
@@ -174,81 +221,53 @@
       'Прекрасная кондитерская! Атмосфера невероятная, запах выпечки сводит с ума. Пробовали пасту карбонара и медовик — все на высшем уровне.',
       'Самые вкусные сырники в городе! И бабл-ти тут отличный. Приходим всей семьей каждые выходные, персонал всегда приветливый.'
     ];
-    const texts4 = [
-      'Очень вкусные десерты, но в выходные бывает многолюдно. Советую бронировать столик заранее.',
-      'Торт на заказ был великолепен, но пришлось ждать чуть дольше, чем договаривались (на 20 минут). В остальном — 10 из 10.',
-      'Вкусный кофе и круассаны. Единственное, хотелось бы больше парковочных мест рядом.',
-      'Заказ был вкусный, но начинка Сникерс мне показалась слишком сладкой (на любителя). Оформление на 5+.'
-    ];
-    const texts3 = [
-      'Обычно все отлично, но в этот раз кофе был чуть теплым. Думаю, это случайность, вернусь еще раз.',
-      'Бенто-торт вкусный, но крем оказался не таким, как я ожидала. Надеюсь, в следующий раз будет лучше.'
-    ];
+    const texts4 = ['Очень вкусные десерты, но в выходные бывает многолюдно. Советую бронировать столик заранее.', 'Торт на заказ был великолепен, но пришлось ждать чуть дольше. В остальном — 10 из 10.', 'Вкусный кофе и круассаны. Единственное, хотелось бы больше парковочных мест рядом.'];
+    const texts3 = ['Обычно все отлично, но в этот раз кофе был чуть теплым. Думаю, это случайность.', 'Бенто-торт вкусный, но крем оказался не таким, как я ожидала.'];
 
     let generatedReviews = [];
-    
-    // Создаем базу из 120 отзывов
-    for (let i = 1; i <= 120; i++) {
-      const is5 = i % 10 !== 0 && i % 7 !== 0; // Примерно 80% отзывов на 5 звезд
+    for (let i = 1; i <= 124; i++) {
+      const is5 = i % 10 !== 0 && i % 7 !== 0;
       const is4 = !is5 && i % 7 === 0;
-      const is3 = !is5 && !is4;
-      
       let rating, textArray;
       if (is5) { rating = 5; textArray = texts5; }
       else if (is4) { rating = 4; textArray = texts4; }
       else { rating = 3; textArray = texts3; }
 
-      // Генерируем дату (последние 120 дней)
       const date = new Date();
       date.setDate(date.getDate() - i);
       
+      // Выбираем случайный бейдж
+      const randomTag = tagsList[Math.floor(Math.random() * tagsList.length)];
+
       generatedReviews.push({
         id: i,
         author: names[i % names.length],
         rating: rating,
         text: textArray[i % textArray.length],
         date: date,
-        dateString: date.toLocaleDateString('ru-RU')
+        dateString: date.toLocaleDateString('ru-RU'),
+        tag: randomTag
       });
     }
 
-    // Переменные для фильтрации
     const container = document.getElementById('reviewsContainer');
     const filters = document.querySelectorAll('.filter-btn');
-    let currentFilter = 'all';
-    let currentSort = 'newest';
-    let visibleCount = 12; // Показываем по 12 штук
+    let currentFilter = 'all'; let currentSort = 'newest'; let visibleCount = 12;
 
-    // ===== ОТРИСОВКА =====
     function renderReviews() {
       container.innerHTML = '';
-      
       let filtered = [...generatedReviews];
-      
-      // Фильтрация
-      if (currentFilter !== 'all') {
-        filtered = filtered.filter(r => r.rating === parseInt(currentFilter));
-      }
-      
-      // Сортировка
-      if (currentSort === 'newest') {
-        filtered.sort((a, b) => b.date - a.date);
-      } else {
-        filtered.sort((a, b) => a.date - b.date);
-      }
+      if (currentFilter !== 'all') filtered = filtered.filter(r => r.rating === parseInt(currentFilter));
+      if (currentSort === 'newest') filtered.sort((a, b) => b.date - a.date);
+      else filtered.sort((a, b) => a.date - b.date);
 
-      // Лимит вывода
       const toRender = filtered.slice(0, visibleCount);
-
       toRender.forEach((review, index) => {
         const card = document.createElement('div');
         card.className = 'review-card';
-        card.style.animationDelay = `${(index % 12) * 0.05}s`; // Каскадная анимация
-        
+        card.style.animationDelay = `${(index % 12) * 0.05}s`;
         let stars = '';
-        for (let s = 0; s < 5; s++) {
-          stars += s < review.rating ? '★' : '☆';
-        }
+        for (let s = 0; s < 5; s++) stars += s < review.rating ? '★' : '☆';
 
         card.innerHTML = `
           <div class="review-header">
@@ -257,64 +276,25 @@
           </div>
           <div class="review-stars">${stars}</div>
           <div class="review-text">${review.text}</div>
+          <div class="review-tags"><div class="review-tag">${review.tag}</div></div>
         `;
         container.appendChild(card);
       });
 
-      // Показ/скрытие кнопки "Показать еще"
       const loadMoreBtn = document.getElementById('loadMoreBtn');
-      if (visibleCount >= filtered.length) {
-        loadMoreBtn.style.display = 'none';
-      } else {
-        loadMoreBtn.style.display = 'inline-block';
-      }
+      if (visibleCount >= filtered.length) loadMoreBtn.style.display = 'none';
+      else loadMoreBtn.style.display = 'inline-block';
     }
 
-    // Обработчик фильтров
-    filters.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filters.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentFilter = btn.dataset.filter;
-        visibleCount = 12; // Сбрасываем счетчик
-        renderReviews();
-      });
-    });
-
+    filters.forEach(btn => { btn.addEventListener('click', () => { filters.forEach(b => b.classList.remove('active')); btn.classList.add('active'); currentFilter = btn.dataset.filter; visibleCount = 12; renderReviews(); }); });
+    
     // Кастомный селект
-    const customSelect = document.getElementById('customSelect');
-    const selectTrigger = document.getElementById('selectTrigger');
-    const selectLabel = document.getElementById('selectLabel');
-    const options = document.querySelectorAll('.custom-option');
+    const customSelect = document.getElementById('customSelect'); const selectTrigger = document.getElementById('selectTrigger'); const selectLabel = document.getElementById('selectLabel'); const options = document.querySelectorAll('.custom-option');
+    selectTrigger.addEventListener('click', (e) => { e.stopPropagation(); customSelect.classList.toggle('open'); });
+    options.forEach(opt => { opt.addEventListener('click', () => { options.forEach(o => o.classList.remove('selected')); opt.classList.add('selected'); selectLabel.textContent = opt.textContent; currentSort = opt.dataset.value; customSelect.classList.remove('open'); visibleCount = 12; renderReviews(); }); });
+    document.addEventListener('click', (e) => { if (!customSelect.contains(e.target)) customSelect.classList.remove('open'); });
 
-    selectTrigger.addEventListener('click', (e) => {
-      e.stopPropagation();
-      customSelect.classList.toggle('open');
-    });
-
-    options.forEach(opt => {
-      opt.addEventListener('click', () => {
-        options.forEach(o => o.classList.remove('selected'));
-        opt.classList.add('selected');
-        selectLabel.textContent = opt.textContent;
-        currentSort = opt.dataset.value;
-        customSelect.classList.remove('open');
-        visibleCount = 12;
-        renderReviews();
-      });
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!customSelect.contains(e.target)) customSelect.classList.remove('open');
-    });
-
-    // Кнопка "Показать еще"
-    document.getElementById('loadMoreBtn').addEventListener('click', () => {
-      visibleCount += 12;
-      renderReviews();
-    });
-
-    // Инициализация
+    document.getElementById('loadMoreBtn').addEventListener('click', () => { visibleCount += 12; renderReviews(); });
     renderReviews();
 
     // Бургер
