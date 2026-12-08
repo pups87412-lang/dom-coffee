@@ -6,7 +6,6 @@
   <title>ДОМ — кофейня-кондитерская в Барнауле</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Шрифт Cormorant Garamond для вензеля -->
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     /* ===== БАЗА ===== */
@@ -38,7 +37,7 @@
     button { font-family: inherit; cursor: pointer; border: none; background: none; }
     img { max-width: 100%; display: block; }
 
-    /* ===== ЖИДКОЕ СЕРЕБРО (ФОН) ===== */
+    /* ===== ЖИДКОЕ СЕРЕБРО ===== */
     .liquid-silver {
       position: fixed;
       inset: 0;
@@ -69,57 +68,48 @@
     .nav-wrap {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 12px 24px;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      position: relative;
     }
 
-    /* ===== ЛОГОТИП (ТОЛЬКО ВЕНЗЕЛЬ) ===== */
+    /* ===== ЛОГОТИП (СВЕРХУ ВНИЗ) ===== */
     .logo {
       display: flex;
-      align-items: center;
-      text-decoration: none;
-    }
-    
-    .monogram {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 2.8rem;
-      font-weight: 700;
-      color: var(--espresso);
-      position: relative;
-      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      line-height: 1;
-      letter-spacing: -4px; /* Прижимаем буквы друг к другу */
+      text-decoration: none;
+      padding-left: 10px;
     }
-    
-    /* Эффект переплетения: Д поверх О, М поверх О */
-    .monogram .m-d { 
-      position: relative; 
-      z-index: 3; 
-      transform: translateY(-2px); 
+    .monogram-vertical {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--espresso);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 0.75;
+      font-size: 1.8rem;
     }
-    .monogram .m-o { 
-      position: relative; 
-      z-index: 1; 
-      margin: 0 -4px; 
-      font-size: 2.2rem; 
-      transform: translateY(4px); 
-    }
-    .monogram .m-m { 
-      position: relative; 
-      z-index: 2; 
-      transform: translateY(2px);
-    }
+    .monogram-vertical .m-d { position: relative; z-index: 3; transform: translateX(3px); }
+    .monogram-vertical .m-o { position: relative; z-index: 1; font-size: 1.4rem; transform: translateX(-2px); }
+    .monogram-vertical .m-m { position: relative; z-index: 2; transform: translateX(4px); }
 
     /* ===== ЦЕНТРАЛЬНОЕ МЕНЮ ===== */
-    .nav-center { display: flex; gap: 32px; align-items: center; }
+    .nav-center {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
     .nav-center a {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 500;
       color: var(--text-soft);
       transition: color 0.3s ease;
@@ -138,67 +128,57 @@
     .nav-center a:hover::after { width: 100%; }
 
     /* ===== ПРАВАЯ ЧАСТЬ (КНОПКИ) ===== */
-    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
     
-    /* Общие стили для кнопок (делаем их абсолютно одинаковыми) */
     .btn-nav {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 42px; /* Одинаковая высота */
-      width: 130px; /* Одинаковая ширина */
+      height: 36px;
       padding: 0 16px;
       border-radius: 50px;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-weight: 500;
       line-height: 1;
       transition: all 0.3s ease;
     }
     
-    /* Кнопка Аккаунт (темная) */
     .auth-btn {
       background: var(--espresso);
       color: var(--white);
-      box-shadow: 0 4px 12px rgba(59, 47, 47, 0.2);
+      box-shadow: 0 2px 8px rgba(59, 47, 47, 0.15);
     }
     .auth-btn:hover { 
       transform: translateY(-2px); 
-      box-shadow: 0 8px 20px rgba(59, 47, 47, 0.3); 
+      box-shadow: 0 4px 12px rgba(59, 47, 47, 0.25); 
       background: #2A2121; 
     }
 
-    /* Кнопка Корзина (светлая, с рамкой) */
     .cart-btn {
       background: var(--white);
-      border: 1px solid rgba(193, 154, 107, 0.4);
+      border: 1px solid rgba(193, 154, 107, 0.3);
       color: var(--espresso);
-      gap: 6px; /* Отступ между текстом и цифрой */
+      gap: 6px;
     }
     .cart-btn:hover { 
       transform: translateY(-2px); 
       border-color: var(--caramel); 
       box-shadow: var(--shadow); 
     }
+    
     .cart-count {
-      background: var(--caramel);
-      color: var(--white);
-      font-size: 0.75rem;
+      color: var(--caramel);
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
       font-weight: 700;
-      min-width: 20px;
-      height: 20px;
-      border-radius: 50px;
-      display: flex; 
-      align-items: center; 
-      justify-content: center;
-      padding: 0 6px;
+      line-height: 1;
     }
 
-    /* Бургер */
-    .burger { display: none; flex-direction: column; gap: 5px; padding: 8px; z-index: 200; }
-    .burger span { width: 26px; height: 2.5px; background: var(--espresso); border-radius: 2px; transition: all 0.35s ease; }
-    .burger.active span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .burger { display: none; flex-direction: column; gap: 4px; padding: 6px; z-index: 200; }
+    .burger span { width: 22px; height: 2px; background: var(--espresso); border-radius: 2px; transition: all 0.35s ease; }
+    .burger.active span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
     .burger.active span:nth-child(2) { opacity: 0; }
-    .burger.active span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+    .burger.active span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
     /* ===== МОБИЛЬНОЕ МЕНЮ ===== */
     .mobile-menu {
@@ -232,7 +212,7 @@
     }
     .overlay.show { opacity: 1; pointer-events: auto; }
 
-    /* ===== ОСТАЛЬНОЙ ДИЗАЙН ===== */
+    /* ===== HERO ===== */
     .hero {
       position: relative; z-index: 1;
       max-width: 1200px; margin: 0 auto;
@@ -277,11 +257,13 @@
     }
     .btn-secondary:hover { transform: translateY(-3px); border-color: var(--caramel); box-shadow: var(--shadow); }
 
+    /* ===== СЕКЦИИ ===== */
     section { position: relative; z-index: 1; }
     .section-inner { max-width: 1200px; margin: 0 auto; padding: 80px 24px; }
     .section-title { text-align: center; margin-bottom: 12px; font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--espresso); }
     .section-sub { text-align: center; color: var(--text-soft); max-width: 560px; margin: 0 auto 52px; font-size: 1rem; }
 
+    /* ===== МЕНЮ ===== */
     .preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
     .dish-card {
       background: var(--white); border-radius: var(--radius);
@@ -309,6 +291,7 @@
     }
     .add-to-cart:hover { background: var(--caramel); color: var(--white); }
 
+    /* ===== ГАЛЕРЕЯ ===== */
     .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .gallery-item {
       aspect-ratio: 1 / 1; border-radius: var(--radius);
@@ -320,6 +303,7 @@
     }
     .gallery-item:hover { transform: scale(1.03); box-shadow: var(--shadow-hover); }
 
+    /* ===== ЛАЙТБОКС ===== */
     .lightbox {
       position: fixed; inset: 0; background: rgba(59, 47, 47, 0.6);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -342,6 +326,7 @@
     }
     .lightbox-close:hover { background: rgba(255, 255, 255, 0.3); transform: rotate(90deg); }
 
+    /* ===== КОРЗИНА ===== */
     .cart-modal {
       position: fixed; inset: 0; background: rgba(59, 47, 47, 0.5);
       backdrop-filter: blur(8px); z-index: 250;
@@ -375,6 +360,7 @@
     }
     .btn-checkout:hover { transform: translateY(-2px); background: #B08858; }
 
+    /* ===== ПОДВАЛ ===== */
     footer {
       position: relative; z-index: 1; background: var(--white);
       padding: 56px 24px 36px; text-align: center;
@@ -388,23 +374,30 @@
       border-radius: 50px; font-size: 0.78rem; color: var(--espresso); font-weight: 500;
     }
 
+    /* ===== АНИМАЦИИ ===== */
     .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
+    /* ===== МОБИЛЬНАЯ ВЕРСИЯ ===== */
     @media (max-width: 900px) {
       .nav-center { display: none; }
       .burger { display: flex; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      
+      /* На телефоне оставляем только вход и бургер, корзину прячем */
+      .cart-btn { display: none; }
+      
+      /* Кнопка входа становится аккуратной */
+      .auth-btn {
+        padding: 0 14px;
+        height: 34px;
+        font-size: 0.8rem;
+      }
     }
     @media (max-width: 540px) {
       .nav-wrap { padding: 10px 16px; }
-      .monogram { font-size: 2.4rem; }
-      .monogram .m-o { font-size: 1.9rem; margin: 0 -3px; }
-      
-      /* На мобильных делаем кнопки чуть меньше, но одинаковыми */
-      .btn-nav { width: 100px; height: 38px; font-size: 0.8rem; }
-      .cart-btn .cart-text { display: none; } /* Прячем слово Корзина, оставляем только цифру */
-      .cart-btn { gap: 0; }
+      .monogram-vertical { font-size: 1.5rem; }
+      .monogram-vertical .m-o { font-size: 1.2rem; }
       
       .hero { padding: 70px 16px 50px; }
       .section-inner { padding: 56px 16px; }
@@ -422,9 +415,9 @@
   <header>
     <div class="nav-wrap">
       
-      <!-- ЛОГОТИП (ТОЛЬКО ВЕНЗЕЛЬ) -->
+      <!-- ИДЕАЛЬНЫЙ ЛОГОТИП -->
       <a href="#" class="logo">
-        <div class="monogram">
+        <div class="monogram-vertical">
           <span class="m-d">Д</span>
           <span class="m-o">О</span>
           <span class="m-m">М</span>
@@ -433,13 +426,12 @@
 
       <nav class="nav-center">
         <a href="#preview">Популярное</a>
-        <a href="menu.html">Всё меню</a>
+        <a href="menu.html">Меню</a>
         <a href="#gallery">Галерея</a>
         <a href="account.html">Личный кабинет</a>
       </nav>
 
       <div class="nav-right">
-        <!-- Кнопки теперь одинакового размера -->
         <button class="btn-nav auth-btn" id="authBtn">Вход</button>
         
         <button class="btn-nav cart-btn" id="cartOpen">
@@ -458,7 +450,7 @@
   <div class="overlay" id="overlay"></div>
   <nav class="mobile-menu" id="mobileMenu">
     <a href="#preview">Популярное</a>
-    <a href="menu.html">Всё меню</a>
+    <a href="menu.html">Меню</a>
     <a href="#gallery">Галерея</a>
     <a href="account.html">Личный кабинет</a>
     <a href="#" id="mobileAuthBtn" style="color: var(--caramel);">Вход</a>
@@ -525,7 +517,7 @@
   <!-- ПОДВАЛ -->
   <footer>
     <div class="logo">
-      <div class="monogram">
+      <div class="monogram-vertical">
         <span class="m-d">Д</span>
         <span class="m-o">О</span>
         <span class="m-m">М</span>
@@ -612,13 +604,15 @@
       localStorage.setItem('dom_cart', JSON.stringify(cart));
       updateCartUI();
       const cartBtn = document.querySelector('.cart-btn');
-      cartBtn.style.transform = 'scale(1.05)';
-      setTimeout(() => cartBtn.style.transform = 'scale(1)', 200);
+      if(cartBtn) {
+          cartBtn.style.transform = 'scale(1.05)';
+          setTimeout(() => cartBtn.style.transform = 'scale(1)', 200);
+      }
     };
 
     function updateCartUI() {
       const countEl = document.getElementById('cartCount');
-      countEl.textContent = cart.length;
+      if(countEl) countEl.textContent = cart.length;
       
       const container = document.getElementById('cartItemsContainer');
       const totalEl = document.getElementById('cartTotal');
@@ -690,7 +684,12 @@
     });
     
     lightboxClose.addEventListener('click', () => lightbox.classList.remove('show'));
-    document.getElementById('cartOpen').addEventListener('click', () => document.getElementById('cartModal').classList.add('show'));
+    
+    const cartOpenBtn = document.getElementById('cartOpen');
+    if (cartOpenBtn) {
+        cartOpenBtn.addEventListener('click', () => document.getElementById('cartModal').classList.add('show'));
+    }
+    
     document.getElementById('cartModal').addEventListener('click', (e) => {
       if (e.target.id === 'cartModal') e.target.classList.remove('show');
     });
