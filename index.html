@@ -53,11 +53,10 @@
     /* МОБИЛЬНОЕ МЕНЮ */
     .mobile-menu { position: fixed; top: 0; right: -100%; width: 78%; max-width: 340px; height: 100vh; background: var(--pearl); z-index: 150; padding: 90px 32px 32px; transition: right 0.45s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; gap: 8px; }
     .mobile-menu.open { right: 0; }
-    .mobile-menu a { font-family: 'Playfair Display', serif; font-size: 1.4rem; padding: 14px 0; border-bottom: 1px solid rgba(193, 154, 107, 0.2); color: var(--espresso); transition: color 0.3s; }
-    .mobile-menu a:hover { color: var(--caramel); }
+    .mobile-menu a { font-family: 'Playfair Display', serif; font-size: 1.4rem; padding: 14px 0; border-bottom: 1px solid rgba(193, 154, 107, 0.2); color: var(--espresso); }
     
-    /* Кнопка входа в мобильном меню */
-    .mobile-auth-btn { margin-top: 24px; width: 100%; padding: 16px; background: var(--espresso); color: var(--white) !important; border-radius: 50px; font-family: 'Inter', sans-serif; font-size: 1rem !important; font-weight: 600; text-align: center; border: none; justify-content: center; }
+    /* Кнопка входа в бургере */
+    .mobile-auth-btn { margin-top: 24px; width: 100%; padding: 16px; background: var(--espresso); color: var(--white) !important; border-radius: 50px; font-family: 'Inter', sans-serif; font-size: 1rem !important; font-weight: 600; text-align: center; border: none; justify-content: center; display: block; }
 
     .overlay { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.4); backdrop-filter: blur(4px); z-index: 140; opacity: 0; pointer-events: none; transition: 0.3s; }
     .overlay.show { opacity: 1; pointer-events: auto; }
@@ -145,7 +144,7 @@
     @media (max-width: 1024px) { 
       .nav-center { display: none; } 
       .burger { display: flex; } 
-      .nav-right .auth-btn { display: none; } /* Скрываем кнопку в шапке на мобильных */
+      .nav-right .auth-btn { display: none; } /* Скрываем кнопку в шапке */
     }
     @media (max-width: 900px) { 
       .hero { flex-direction: column; text-align: center; padding: 50px 24px; } 
@@ -168,13 +167,11 @@
   <header>
     <div class="nav-wrap">
       <a href="#" class="logo"><div class="logo-img-wrapper"><img src="logo.png.png" alt="ДОМ" class="logo-img"></div></a>
-      
       <nav class="nav-center">
         <a href="menu.html">Меню</a>
         <a href="reviews.html">Отзывы</a>
         <a href="#contacts">Контакты</a>
       </nav>
-      
       <div class="nav-right">
         <button class="btn-nav auth-btn" id="authBtn">Войти</button>
         <button class="burger" id="burger"><span></span><span></span><span></span></button>
@@ -182,13 +179,11 @@
     </div>
   </header>
 
-  <!-- МОБИЛЬНОЕ МЕНЮ С КНОПКОЙ ВХОДА -->
   <div class="overlay" id="overlay"></div>
   <nav class="mobile-menu" id="mobileMenu">
     <a href="menu.html">Меню</a>
     <a href="reviews.html">Отзывы</a>
     <a href="#contacts">Контакты</a>
-    <!-- Кнопка входа/кабинета теперь тут -->
     <a href="#" class="mobile-auth-btn" id="mobileAuthBtn">Войти</a>
   </nav>
 
@@ -242,11 +237,9 @@
     <div class="section-inner reveal">
       <h2 class="section-title">Мы работаем</h2>
       <p class="section-sub">Ждём вас каждый день.</p>
-      
       <div style="text-align: center;">
         <div id="workStatus" class="status-badge"></div>
       </div>
-
       <div class="info-grid">
         <div class="info-card"><div class="info-icon">🕒</div><h4>Пн–Пт</h4><p>08:00 — 21:00</p></div>
         <div class="info-card"><div class="info-icon">🕒</div><h4>Сб–Вс</h4><p>09:00 — 21:00</p></div>
