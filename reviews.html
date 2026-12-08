@@ -8,15 +8,34 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
+    /* ===== БАЗА ===== */
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root { --pearl: #F8F6F2; --silver-light: #E8E6E1; --silver: #B8B5AE; --silver-dark: #9A968E; --espresso: #3B2F2F; --caramel: #C19A6B; --text-soft: #7A7670; --white: #FFFFFF; --shadow: 0 8px 32px rgba(59, 47, 47, 0.06); --radius: 24px; }
+    :root { 
+      --pearl: #F8F6F2; --silver-light: #E8E6E1; --silver: #B8B5AE; --silver-dark: #9A968E; 
+      --espresso: #3B2F2F; --caramel: #C19A6B; --text-soft: #7A7670; --white: #FFFFFF; 
+      --shadow: 0 8px 32px rgba(59, 47, 47, 0.06); --radius: 24px; 
+    }
     body { font-family: 'Inter', sans-serif; background: var(--pearl); color: var(--espresso); line-height: 1.6; -webkit-font-smoothing: antialiased; }
     h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 600; }
-    a { text-decoration: none; color: inherit; } button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
     
-    .liquid-silver { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 80% 60% at 20% 10%, rgba(184, 181, 174, 0.18), transparent 60%), radial-gradient(ellipse 70% 50% at 80% 30%, rgba(232, 230, 225, 0.35), transparent 60%); animation: silverFlow 22s ease-in-out infinite alternate; }
-    @keyframes silverFlow { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.04); opacity: 0.85; } }
+    /* ===== ЖИДКОЕ СЕРЕБРО (УСКОРЕННОЕ И КРУПНОЕ) ===== */
+    .liquid-silver {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 100% 80% at 20% 10%, rgba(184, 181, 174, 0.28), transparent 60%),
+        radial-gradient(ellipse 90% 70% at 80% 30%, rgba(232, 230, 225, 0.45), transparent 60%),
+        radial-gradient(ellipse 80% 90% at 50% 90%, rgba(184, 181, 174, 0.22), transparent 60%);
+      animation: silverFlow 11s ease-in-out infinite alternate;
+    }
+    @keyframes silverFlow {
+      0% { transform: scale(1) translate(0, 0); opacity: 0.8; }
+      50% { transform: scale(1.1) translate(-3%, 2%); opacity: 1; }
+      100% { transform: scale(1.05) translate(3%, -2%); opacity: 0.85; }
+    }
 
+    /* ===== ШАПКА ===== */
     header { position: sticky; top: 0; z-index: 100; background: rgba(248, 246, 242, 0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(184, 181, 174, 0.25); }
     .nav-wrap { max-width: 1300px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; position: relative; }
     .logo { display: flex; align-items: center; padding-left: 10px; }
@@ -41,11 +60,12 @@
     .overlay { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.4); backdrop-filter: blur(4px); z-index: 140; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
     .overlay.show { opacity: 1; pointer-events: auto; }
 
-    /* БОЛЬШОЙ ЗАГОЛОВОК */
+    /* ===== БОЛЬШОЙ ЗАГОЛОВОК ===== */
     .page-header { padding: 80px 24px 40px; text-align: center; position: relative; z-index: 1; }
     .page-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 5rem); color: var(--espresso); margin-bottom: 16px; letter-spacing: 2px; text-transform: uppercase; }
     .page-sub { color: var(--text-soft); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
 
+    /* ===== ОТЗЫВЫ ===== */
     .reviews-container { max-width: 900px; margin: 0 auto 80px; padding: 0 24px; display: flex; flex-direction: column; gap: 24px; position: relative; z-index: 1; }
     .review-card { background: var(--white); border-radius: var(--radius); padding: 40px; box-shadow: var(--shadow); border: 1px solid rgba(193, 154, 107, 0.2); }
     .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
@@ -84,12 +104,13 @@
     <a href="account.html">Личный кабинет</a>
   </nav>
 
-  <!-- БОЛЬШОЙ ЗАГОЛОВОК -->
+  <!-- ЗАГОЛОВОК -->
   <div class="page-header">
     <h1 class="page-title">ОТЗЫВЫ</h1>
     <p class="page-sub">Мы гордимся тем, что делаем, и счастливы, когда вы делитесь впечатлениями.</p>
   </div>
 
+  <!-- СЕТКА ОТЗЫВОВ -->
   <div class="reviews-container">
     <div class="review-card">
       <div class="review-header"><div class="review-author">Анна С.</div><div class="review-date">12 октября 2026</div></div>
@@ -105,6 +126,11 @@
       <div class="review-header"><div class="review-author">Екатерина В.</div><div class="review-date">28 сентября 2026</div></div>
       <div class="review-stars">★★★★★</div>
       <div class="review-text">Попробовала дубайский шоколад. Это просто гастрономический экстаз! Очень круто, что есть возможность заказать плитку заранее. Девочки-менеджеры всегда вежливые, помогают с выбором. Рекомендую всем сладкоежкам!</div>
+    </div>
+    <div class="review-card">
+      <div class="review-header"><div class="review-author">Ольга</div><div class="review-date">15 сентября 2026</div></div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Брала бенто-торт на годовщину. Сделали за 15 минут, пока я ждала! Очень удобно, что можно выбрать любую начинку. Дизайн получился именно такой, как я просила. Обязательно вернусь еще.</div>
     </div>
   </div>
 
