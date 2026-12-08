@@ -15,7 +15,7 @@
       --silver-light: #E8E6E1;
       --silver: #B8B5AE;
       --silver-dark: #9A968E;
-      --espresso: #3B2F2F; /* Темный кофейный для фона лого */
+      --espresso: #3B2F2F;
       --caramel: #C19A6B;
       --text-soft: #7A7670;
       --white: #FFFFFF;
@@ -84,24 +84,24 @@
       padding-left: 10px; 
     }
     
-    /* Вот та самая темная подложка под белый логотип */
+    /* Убрали темный фон, оставили просто картинку */
     .logo-img-wrapper {
       width: 60px;
       height: 60px;
-      border-radius: 50%;
-      background: var(--espresso);
+      border-radius: 50%; /* Делает картинку круглой */
+      overflow: hidden;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(59, 47, 47, 0.25);
-      overflow: hidden;
-      flex-shrink: 0;
     }
     
     .logo-img {
-      width: 80%;
-      height: 80%;
-      object-fit: contain;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* Легкая тень, чтобы логотип выделялся на светлом фоне */
+      box-shadow: 0 4px 10px rgba(59, 47, 47, 0.15); 
     }
 
     .logo-text-block {
@@ -117,14 +117,6 @@
       letter-spacing: 0.5px;
       line-height: 1.2;
       margin-bottom: 2px;
-    }
-    .logo-subtitle {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--caramel);
-      font-weight: 600;
-      line-height: 1;
     }
 
     /* ===== ЦЕНТРАЛЬНОЕ МЕНЮ ===== */
@@ -439,7 +431,6 @@
       .auth-btn { padding: 0 16px; height: 34px; font-size: 0.85rem; }
       .logo-img-wrapper { width: 50px; height: 50px; }
       .logo-title { font-size: 0.95rem; }
-      .logo-subtitle { font-size: 0.6rem; }
     }
     @media (max-width: 540px) {
       .nav-wrap { padding: 10px 16px; }
@@ -459,11 +450,10 @@
   <header>
     <div class="nav-wrap">
       
-      <!-- ЛОГОТИП С ТЕМНОЙ ПОДЛОЖКОЙ -->
+      <!-- ЛОГОТИП БЕЗ ФОНА -->
       <a href="#" class="logo">
         <div class="logo-img-wrapper">
-          <!-- УБЕДИСЬ, ЧТО ФАЙЛ НАЗЫВАЕТСЯ logo.png -->
-          <img src="logo.png.png" alt="ДОМ" class="logo-img">
+          <img src="logo.png" alt="ДОМ" class="logo-img">
         </div>
         <div class="logo-text-block">
           <div class="logo-title">Кондитерская<br>Галины Роговой</div>
@@ -641,7 +631,7 @@
   <!-- ПОДВАЛ -->
   <footer>
     <div class="logo-img-wrapper" style="margin: 0 auto 16px; width: 50px; height: 50px;">
-     <img src="logo.png.png" alt="ДОМ" class="logo-img">
+      <img src="logo.png" alt="ДОМ" class="logo-img">
     </div>
     <p style="font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--espresso); font-weight: 600; margin-bottom: 4px;">ДОМ</p>
     <p style="color: var(--caramel); font-weight: 500; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px;">Кондитерская Галины Роговой</p>
