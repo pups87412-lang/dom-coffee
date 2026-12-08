@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+  <title>ОТЗЫВЫ — ДОМ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --pearl: #F8F6F2; --silver-light: #E8E6E1; --silver: #B8B5AE; --silver-dark: #9A968E; --espresso: #3B2F2F; --caramel: #C19A6B; --text-soft: #7A7670; --white: #FFFFFF; --shadow: 0 8px 32px rgba(59, 47, 47, 0.06); --radius: 24px; }
+    body { font-family: 'Inter', sans-serif; background: var(--pearl); color: var(--espresso); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 600; }
+    a { text-decoration: none; color: inherit; } button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    
+    .liquid-silver { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 80% 60% at 20% 10%, rgba(184, 181, 174, 0.18), transparent 60%), radial-gradient(ellipse 70% 50% at 80% 30%, rgba(232, 230, 225, 0.35), transparent 60%); animation: silverFlow 22s ease-in-out infinite alternate; }
+    @keyframes silverFlow { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.04); opacity: 0.85; } }
+
+    header { position: sticky; top: 0; z-index: 100; background: rgba(248, 246, 242, 0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(184, 181, 174, 0.25); }
+    .nav-wrap { max-width: 1300px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; position: relative; }
+    .logo { display: flex; align-items: center; padding-left: 10px; }
+    .logo-img-wrapper { width: 60px; height: 60px; border-radius: 50%; overflow: hidden; }
+    .logo-img { width: 100%; height: 100%; object-fit: cover; box-shadow: 0 4px 10px rgba(59, 47, 47, 0.15); }
+    
+    .nav-center { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 36px; }
+    .nav-center a { font-size: 0.95rem; font-weight: 500; color: var(--text-soft); transition: color 0.3s; position: relative; padding-bottom: 4px; }
+    .nav-center a:hover { color: var(--espresso); }
+    .nav-center a.active { color: var(--espresso); font-weight: 600; }
+    .nav-center a.active::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--caramel); }
+    
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .btn-nav { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 24px; border-radius: 50px; font-size: 0.9rem; font-weight: 500; background: var(--espresso); color: var(--white); transition: all 0.3s; }
+    .btn-nav:hover { transform: translateY(-2px); background: #2A2121; }
+
+    .burger { display: none; flex-direction: column; gap: 5px; padding: 8px; z-index: 200; }
+    .burger span { width: 24px; height: 2px; background: var(--espresso); border-radius: 2px; transition: 0.3s; }
+    .mobile-menu { position: fixed; top: 0; right: -100%; width: 78%; max-width: 340px; height: 100vh; background: var(--pearl); z-index: 150; padding: 90px 32px 32px; transition: right 0.4s; display: flex; flex-direction: column; gap: 8px; }
+    .mobile-menu.open { right: 0; }
+    .mobile-menu a { font-family: 'Playfair Display', serif; font-size: 1.4rem; padding: 14px 0; border-bottom: 1px solid rgba(193, 154, 107, 0.2); }
+    .overlay { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.4); backdrop-filter: blur(4px); z-index: 140; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+    .overlay.show { opacity: 1; pointer-events: auto; }
+
+    /* БОЛЬШОЙ ЗАГОЛОВОК */
+    .page-header { padding: 80px 24px 40px; text-align: center; position: relative; z-index: 1; }
+    .page-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 5rem); color: var(--espresso); margin-bottom: 16px; letter-spacing: 2px; text-transform: uppercase; }
+    .page-sub { color: var(--text-soft); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+    .reviews-container { max-width: 900px; margin: 0 auto 80px; padding: 0 24px; display: flex; flex-direction: column; gap: 24px; position: relative; z-index: 1; }
+    .review-card { background: var(--white); border-radius: var(--radius); padding: 40px; box-shadow: var(--shadow); border: 1px solid rgba(193, 154, 107, 0.2); }
+    .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .review-author { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--espresso); }
+    .review-date { color: var(--silver-dark); font-size: 0.9rem; }
+    .review-stars { color: var(--caramel); font-size: 1.2rem; margin-bottom: 16px; letter-spacing: 2px; }
+    .review-text { color: var(--text-soft); font-size: 1.05rem; line-height: 1.7; }
+
+    @media (max-width: 1024px) { .nav-center { display: none; } .burger { display: flex; } }
+    @media (max-width: 540px) { .nav-wrap { padding: 10px 16px; } .logo-img-wrapper { width: 45px; height: 45px; } .review-card { padding: 24px; } .page-title { font-size: 2.5rem; } }
+  </style>
+</head>
+<body>
+  <div class="liquid-silver"></div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="logo"><div class="logo-img-wrapper"><img src="logo.png.png" alt="ДОМ" class="logo-img"></div></a>
+      <nav class="nav-center">
+        <a href="menu.html">Меню</a>
+        <a href="reviews.html" class="active">Отзывы</a>
+        <a href="index.html#contacts">Контакты</a>
+      </nav>
+      <div class="nav-right">
+        <button class="btn-nav" onclick="window.location.href='account.html'">Аккаунт</button>
+        <button class="burger" id="burger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="overlay" id="overlay"></div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="menu.html">Меню</a>
+    <a href="reviews.html" style="color: var(--caramel); font-weight: bold;">Отзывы</a>
+    <a href="index.html#contacts">Контакты</a>
+    <a href="account.html">Личный кабинет</a>
+  </nav>
+
+  <!-- БОЛЬШОЙ ЗАГОЛОВОК -->
+  <div class="page-header">
+    <h1 class="page-title">ОТЗЫВЫ</h1>
+    <p class="page-sub">Мы гордимся тем, что делаем, и счастливы, когда вы делитесь впечатлениями.</p>
+  </div>
+
+  <div class="reviews-container">
+    <div class="review-card">
+      <div class="review-header"><div class="review-author">Анна С.</div><div class="review-date">12 октября 2026</div></div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Заказывали "Торт БОМБА" на день рождения дочки. Это было невероятно! Мало того, что очень вкусно (начинка Сникерс — просто восторг), так еще и эффектное появление с бенгальской свечой и молоточком. Все гости были в шоке. Спасибо Галине за masterpiece!</div>
+    </div>
+    <div class="review-card">
+      <div class="review-header"><div class="review-author">Михаил</div><div class="review-date">5 октября 2026</div></div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Хожу сюда на завтраки. Драники с лососем и яйцом пашот — это лучшее, что я пробовал в Барнауле. Порции сытные, подача красивая. И бабл-ти тут отличный. Очень уютное место.</div>
+    </div>
+    <div class="review-card">
+      <div class="review-header"><div class="review-author">Екатерина В.</div><div class="review-date">28 сентября 2026</div></div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Попробовала дубайский шоколад. Это просто гастрономический экстаз! Очень круто, что есть возможность заказать плитку заранее. Девочки-менеджеры всегда вежливые, помогают с выбором. Рекомендую всем сладкоежкам!</div>
+    </div>
+  </div>
+
+  <script>
+    const burger = document.getElementById('burger'); const mobileMenu = document.getElementById('mobileMenu'); const overlay = document.getElementById('overlay');
+    burger.addEventListener('click', () => { const isOpen = mobileMenu.classList.contains('open'); burger.classList.toggle('active', !isOpen); mobileMenu.classList.toggle('open', !isOpen); overlay.classList.toggle('show', !isOpen); });
+    overlay.addEventListener('click', () => { burger.classList.remove('active'); mobileMenu.classList.remove('open'); overlay.classList.remove('show'); });
+  </script>
+</body>
+</html>
