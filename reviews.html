@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
-    /* ===== БАЗА ===== */
     * { margin: 0; padding: 0; box-sizing: border-box; }
     :root { --pearl: #F8F6F2; --silver-light: #E8E6E1; --silver: #B8B5AE; --silver-dark: #9A968E; --espresso: #3B2F2F; --caramel: #C19A6B; --text-soft: #7A7670; --white: #FFFFFF; --shadow: 0 8px 32px rgba(59, 47, 47, 0.06); --shadow-hover: 0 16px 48px rgba(59, 47, 47, 0.12); --radius: 24px; }
     body { font-family: 'Inter', sans-serif; background: var(--pearl); color: var(--espresso); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
@@ -16,11 +15,9 @@
     a { text-decoration: none; color: inherit; }
     button { font-family: inherit; cursor: pointer; border: none; background: none; }
     
-    /* СЕРЕБРО */
     .liquid-silver { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 100% 80% at 20% 10%, rgba(184, 181, 174, 0.28), transparent 60%), radial-gradient(ellipse 90% 70% at 80% 30%, rgba(232, 230, 225, 0.45), transparent 60%), radial-gradient(ellipse 80% 90% at 50% 90%, rgba(184, 181, 174, 0.22), transparent 60%); animation: silverFlow 11s infinite alternate; }
     @keyframes silverFlow { 0% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.1) translate(-3%, 2%); opacity: 1; } 100% { transform: scale(1.05) translate(3%, -2%); opacity: 0.85; } }
 
-    /* ШАПКА */
     header { position: sticky; top: 0; z-index: 100; background: rgba(248, 246, 242, 0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(184, 181, 174, 0.25); }
     .nav-wrap { max-width: 1300px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; position: relative; }
     .logo { display: flex; align-items: center; padding-left: 10px; }
@@ -45,7 +42,6 @@
     .burger.active span:nth-child(2) { opacity: 0; }
     .burger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-    /* МОБИЛЬНОЕ МЕНЮ */
     .mobile-menu { position: fixed; top: 0; right: -100%; width: 78%; max-width: 340px; height: 100vh; background: var(--pearl); z-index: 150; padding: 90px 32px 32px; transition: right 0.4s; display: flex; flex-direction: column; gap: 8px; }
     .mobile-menu.open { right: 0; }
     .mobile-menu a { font-family: 'Playfair Display', serif; font-size: 1.4rem; padding: 14px 0; border-bottom: 1px solid rgba(193, 154, 107, 0.2); }
@@ -53,31 +49,18 @@
     .overlay { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.4); backdrop-filter: blur(4px); z-index: 140; opacity: 0; pointer-events: none; transition: 0.3s; }
     .overlay.show { opacity: 1; pointer-events: auto; }
 
-    /* БОЛЬШОЙ ЗАГОЛОВОК */
     .page-header { padding: 80px 24px 40px; text-align: center; position: relative; z-index: 1; }
     .page-title { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 7vw, 4.5rem); color: var(--espresso); margin-bottom: 16px; letter-spacing: 2px; text-transform: uppercase; }
     .page-sub { color: var(--text-soft); font-size: 1.1rem; max-width: 700px; margin: 0 auto; }
 
-    /* ===== НОВЫЙ БЛОК СТАТИСТИКИ (КАРТОЧКИ) ===== */
-    .stats-container {
-      max-width: 900px; margin: 0 auto 50px; padding: 0 24px;
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
-      position: relative; z-index: 1;
-    }
-    .stat-card {
-      background: var(--white); border-radius: var(--radius); padding: 32px 20px;
-      box-shadow: var(--shadow); border: 1px solid rgba(193, 154, 107, 0.2);
-      text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
+    .stats-container { max-width: 900px; margin: 0 auto 50px; padding: 0 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; position: relative; z-index: 1; }
+    .stat-card { background: var(--white); border-radius: var(--radius); padding: 32px 20px; box-shadow: var(--shadow); border: 1px solid rgba(193, 154, 107, 0.2); text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: transform 0.3s, box-shadow 0.3s; }
     .stat-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: var(--caramel); }
-    
     .stat-icon { font-size: 2rem; margin-bottom: 12px; opacity: 0.8; }
     .stat-value { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700; color: var(--espresso); line-height: 1; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 6px; }
     .stat-value span.star { color: var(--caramel); font-size: 2rem; line-height: 1; }
     .stat-label { color: var(--text-soft); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
 
-    /* ФИЛЬТРЫ И СОРТИРОВКА */
     .controls-bar { position: sticky; top: 80px; z-index: 90; background: rgba(248, 246, 242, 0.95); backdrop-filter: blur(10px); padding: 24px 0; border-bottom: 1px solid rgba(184, 181, 174, 0.15); margin-bottom: 40px; }
     .controls-inner { max-width: 900px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 20px; }
     .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 12px; }
@@ -97,7 +80,6 @@
     .custom-option:hover { background: var(--pearl); color: var(--espresso); }
     .custom-option.selected { color: var(--espresso); font-weight: 600; background: rgba(193, 154, 107, 0.1); }
 
-    /* СЕТКА ОТЗЫВОВ */
     .reviews-container { max-width: 900px; margin: 0 auto 80px; padding: 0 24px; display: flex; flex-direction: column; gap: 24px; position: relative; z-index: 1; }
     .review-card { background: var(--white); border-radius: var(--radius); padding: 40px; box-shadow: var(--shadow); border: 1px solid rgba(193, 154, 107, 0.2); opacity: 0; transform: translateY(30px); animation: cardAppear 0.6s forwards; transition: transform 0.3s, box-shadow 0.3s; position: relative; }
     @keyframes cardAppear { to { opacity: 1; transform: translateY(0); } }
@@ -116,24 +98,9 @@
     .btn-load-more { padding: 16px 40px; background: var(--white); border: 1px solid var(--silver); border-radius: 50px; font-size: 1rem; font-weight: 500; color: var(--espresso); transition: all 0.3s; }
     .btn-load-more:hover { border-color: var(--caramel); transform: translateY(-2px); box-shadow: var(--shadow); }
 
-    /* АДАПТИВ */
-    @media (max-width: 1024px) { 
-      .nav-center { display: none; } 
-      .burger { display: flex; } 
-      .auth-btn { display: none; }
-    }
-    @media (max-width: 900px) { 
-      .controls-bar { top: 65px; padding: 16px 0; } 
-      .sort-wrap { justify-content: stretch; } 
-      .custom-select { width: 100%; } 
-      .stats-container { grid-template-columns: 1fr; gap: 16px; } /* Карточки встают друг под друга */
-    }
-    @media (max-width: 540px) { 
-      .nav-wrap { padding: 10px 16px; } 
-      .logo-img-wrapper { width: 45px; height: 45px; } 
-      .page-title { font-size: 2rem; } 
-      .review-card { padding: 24px; } 
-    }
+    @media (max-width: 1024px) { .nav-center { display: none; } .burger { display: flex; } .auth-btn { display: none; } }
+    @media (max-width: 900px) { .controls-bar { top: 65px; padding: 16px 0; } .sort-wrap { justify-content: stretch; } .custom-select { width: 100%; } .stats-container { grid-template-columns: 1fr; gap: 16px; } }
+    @media (max-width: 540px) { .nav-wrap { padding: 10px 16px; } .logo-img-wrapper { width: 45px; height: 45px; } .page-title { font-size: 2rem; } .review-card { padding: 24px; } }
   </style>
 </head>
 <body>
@@ -167,7 +134,6 @@
     <p class="page-sub">Более 100 отзывов от наших гостей. Спасибо, что выбираете Кофейню ДОМ.</p>
   </div>
 
-  <!-- НОВЫЙ БЛОК СТАТИСТИКИ -->
   <div class="stats-container">
     <div class="stat-card">
       <div class="stat-icon">⭐</div>
@@ -186,7 +152,6 @@
     </div>
   </div>
 
-  <!-- ПАНЕЛЬ УПРАВЛЕНИЯ -->
   <div class="controls-bar">
     <div class="controls-inner">
       <div class="filters" id="filters">
@@ -210,7 +175,6 @@
     </div>
   </div>
 
-  <!-- СЕТКА ОТЗЫВОВ -->
   <div class="reviews-container" id="reviewsContainer"></div>
   
   <div class="load-more-wrap">
@@ -231,7 +195,6 @@
       if (auth.currentUser) window.location.href = 'account.html';
       else signInWithPopup(auth, provider).catch(console.error);
     }
-
     authBtn.addEventListener('click', handleLogin);
     mobileAuthBtn.addEventListener('click', handleLogin);
 
