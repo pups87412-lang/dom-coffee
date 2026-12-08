@@ -71,46 +71,43 @@
       padding: 14px 24px;
       display: flex;
       align-items: center;
-      justify-content: space-between; /* Логотип слева, кнопки справа */
+      justify-content: space-between; 
       position: relative;
     }
 
-    /* ===== ЛОГОТИП ===== */
+    /* ===== ИДЕАЛЬНЫЙ ЛОГОТИП (КАК НА ФОТО) ===== */
     .logo {
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      padding-left: 10px;
-      height: 40px; /* Фиксируем высоту, чтобы не прыгал */
+      padding-left: 10px; 
     }
     
-    .monogram-vertical {
+    .monogram-horizontal {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-weight: 700;
       color: var(--espresso);
+      font-size: 2.2rem; /* Размер как раз под шапку */
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      line-height: 0.65; /* Идеальная плотность букв */
-      font-size: 1.5rem; 
+      line-height: 1;
+      letter-spacing: -4px; /* Плотно прижимаем буквы */
     }
     
-    /* Выравниваем буквы, чтобы они не съезжали */
-    .monogram-vertical .m-d { position: relative; z-index: 3; transform: translateX(2px); }
-    .monogram-vertical .m-o { position: relative; z-index: 1; font-size: 1.2rem; transform: translateX(-1px); }
-    .monogram-vertical .m-m { position: relative; z-index: 2; transform: translateX(3px); }
+    /* Красиво переплетаем */
+    .monogram-horizontal .m-d { position: relative; z-index: 3; transform: translateY(-2px); }
+    .monogram-horizontal .m-o { position: relative; z-index: 1; margin: 0 -3px; font-size: 1.8rem; transform: translateY(4px); }
+    .monogram-horizontal .m-m { position: relative; z-index: 2; }
 
-    /* ===== ЦЕНТРАЛЬНОЕ МЕНЮ ===== */
+    /* ===== ЦЕНТРАЛЬНОЕ МЕНЮ (ОСТАЛОСЬ ТОЛЬКО МЕНЮ) ===== */
     .nav-center {
       position: absolute;
       left: 50%;
-      transform: translateX(-50%); /* Идеальный центр */
+      transform: translateX(-50%);
       display: flex;
-      gap: 40px;
+      gap: 32px;
       align-items: center;
     }
     .nav-center a {
@@ -135,12 +132,11 @@
     /* ===== ПРАВАЯ ЧАСТЬ (КНОПКИ) ===== */
     .nav-right { display: flex; align-items: center; gap: 12px; }
     
-    /* Общие стили для кнопок: ровные, средние */
     .btn-nav {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 40px; /* Одинаковая средняя высота */
+      height: 40px;
       padding: 0 24px;
       border-radius: 50px;
       font-size: 0.9rem;
@@ -149,7 +145,6 @@
       transition: all 0.3s ease;
     }
     
-    /* Кнопка Вход/Аккаунт */
     .auth-btn {
       background: var(--espresso);
       color: var(--white);
@@ -161,12 +156,11 @@
       background: #2A2121; 
     }
 
-    /* Кнопка Корзина */
     .cart-btn {
       background: var(--white);
       border: 1px solid rgba(193, 154, 107, 0.4);
       color: var(--espresso);
-      gap: 8px;
+      gap: 6px;
     }
     .cart-btn:hover { 
       transform: translateY(-2px); 
@@ -174,27 +168,56 @@
       box-shadow: var(--shadow); 
     }
     
-    /* Цифра в корзине */
     .cart-count {
-      display: none; /* По умолчанию скрыта */
-      color: var(--espresso); /* Черная (кофейная) */
+      display: none; 
+      color: var(--espresso); 
       font-family: 'Playfair Display', serif;
       font-size: 1.1rem;
       font-weight: 700;
       line-height: 1;
     }
-    .cart-count.visible {
-      display: inline-block; /* Появляется, когда есть товары */
-    }
+    .cart-count.visible { display: inline-block; }
 
     /* Бургер */
-    .burger { display: none; flex-direction: column; gap: 4px; padding: 6px; z-index: 200; }
+    .burger { display: none; flex-direction: column; gap: 5px; padding: 8px; z-index: 200; }
     .burger span { width: 24px; height: 2px; background: var(--espresso); border-radius: 2px; transition: all 0.35s ease; }
-    .burger.active span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .burger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
     .burger.active span:nth-child(2) { opacity: 0; }
-    .burger.active span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    .burger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-    /* ===== ОСТАЛЬНОЙ ДИЗАЙН (остался без изменений) ===== */
+    /* ===== МОБИЛЬНОЕ МЕНЮ ===== */
+    .mobile-menu {
+      position: fixed;
+      top: 0; right: -100%;
+      width: 78%; max-width: 340px; height: 100vh;
+      background: var(--pearl);
+      box-shadow: -10px 0 40px rgba(59, 47, 47, 0.12);
+      z-index: 150;
+      padding: 90px 32px 32px;
+      transition: right 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .mobile-menu.open { right: 0; }
+    .mobile-menu a {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(193, 154, 107, 0.2);
+      color: var(--espresso);
+      transition: color 0.3s ease, padding-left 0.3s ease;
+    }
+    .mobile-menu a:hover { color: var(--caramel); padding-left: 8px; }
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(59, 47, 47, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 140;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .overlay.show { opacity: 1; pointer-events: auto; }
+
+    /* ===== ОСТАЛЬНОЙ ДИЗАЙН ===== */
     .hero {
       position: relative; z-index: 1;
       max-width: 1200px; margin: 0 auto;
@@ -353,17 +376,16 @@
     .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* ===== МОБИЛЬНАЯ ВЕРСИЯ ===== */
     @media (max-width: 900px) {
       .nav-center { display: none; }
       .burger { display: flex; }
-      .cart-btn { display: none; } /* Убираем корзину на телефоне */
+      .cart-btn { display: none; } 
       .auth-btn { padding: 0 16px; height: 34px; font-size: 0.85rem; }
     }
     @media (max-width: 540px) {
       .nav-wrap { padding: 10px 16px; }
-      .monogram-vertical { font-size: 1.2rem; }
-      .monogram-vertical .m-o { font-size: 1rem; }
+      .monogram-horizontal { font-size: 1.8rem; }
+      .monogram-horizontal .m-o { font-size: 1.4rem; }
       .hero { padding: 70px 16px 50px; }
       .section-inner { padding: 56px 16px; }
       .gallery-grid { grid-template-columns: 1fr; }
@@ -380,18 +402,17 @@
   <header>
     <div class="nav-wrap">
       
-      <!-- ЛОГОТИП -->
+      <!-- КРАСИВЫЙ ЛОГОТИП В ОДНУ СТРОКУ -->
       <a href="#" class="logo">
-        <div class="monogram-vertical">
+        <div class="monogram-horizontal">
           <span class="m-d">Д</span>
           <span class="m-o">О</span>
           <span class="m-m">М</span>
         </div>
       </a>
 
-      <!-- ЦЕНТРАЛЬНОЕ МЕНЮ (Оставил только 2 пункта) -->
+      <!-- НАВИГАЦИЯ (ТОЛЬКО МЕНЮ) -->
       <nav class="nav-center">
-        <a href="#preview">Популярное</a>
         <a href="menu.html">Меню</a>
       </nav>
 
@@ -400,7 +421,7 @@
         
         <button class="btn-nav cart-btn" id="cartOpen">
           <span class="cart-text">Корзина</span>
-          <span class="cart-count" id="cartCount"></span> <!-- Пусто по умолчанию -->
+          <span class="cart-count" id="cartCount"></span>
         </button>
         
         <button class="burger" id="burger" aria-label="Меню">
@@ -410,12 +431,10 @@
     </div>
   </header>
 
-  <!-- МОБИЛЬНОЕ МЕНЮ -->
+  <!-- МОБИЛЬНОЕ МЕНЮ (ТОЛЬКО МЕНЮ) -->
   <div class="overlay" id="overlay"></div>
   <nav class="mobile-menu" id="mobileMenu">
-    <a href="#preview">Популярное</a>
     <a href="menu.html">Меню</a>
-    <!-- Остальные пункты вернем позже -->
   </nav>
 
   <!-- HERO -->
@@ -426,37 +445,6 @@
     <div class="hero-actions">
       <a href="menu.html" class="btn-primary">Сделать заказ</a>
       <a href="#gallery" class="btn-secondary">Посмотреть фото</a>
-    </div>
-  </section>
-
-  <!-- ПРЕВЬЮ МЕНЮ -->
-  <section id="preview">
-    <div class="section-inner">
-      <h2 class="section-title reveal">Популярное</h2>
-      <p class="section-sub reveal">То, что заказывают чаще всего.</p>
-      <div class="preview-grid">
-        <div class="dish-card reveal">
-          <div class="dish-emoji">🥐</div>
-          <h4>Круассан с миндалём</h4>
-          <p>Хрустящий, с нежной миндальной начинкой.</p>
-          <div class="dish-price">220 ₽</div>
-          <button class="add-to-cart" onclick="addToCart('Круассан с миндалём', 220)">В корзину</button>
-        </div>
-        <div class="dish-card reveal">
-          <div class="dish-emoji">🍰</div>
-          <h4>Медовик</h4>
-          <p>Классический, с нежным кремом.</p>
-          <div class="dish-price">280 ₽</div>
-          <button class="add-to-cart" onclick="addToCart('Медовик', 280)">В корзину</button>
-        </div>
-        <div class="dish-card reveal">
-          <div class="dish-emoji">☕</div>
-          <h4>Флэт Уайт</h4>
-          <p>Двойной эспрессо и мягкое молоко.</p>
-          <div class="dish-price">190 ₽</div>
-          <button class="add-to-cart" onclick="addToCart('Флэт Уайт', 190)">В корзину</button>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -479,7 +467,7 @@
   <!-- ПОДВАЛ -->
   <footer>
     <div class="logo">
-      <div class="monogram-vertical">
+      <div class="monogram-horizontal">
         <span class="m-d">Д</span>
         <span class="m-o">О</span>
         <span class="m-m">М</span>
@@ -490,13 +478,12 @@
     <div class="demo-badge">Демо-версия · Firebase подключен</div>
   </footer>
 
-  <!-- ЛАЙТБОКС -->
+  <!-- МОДАЛКИ (ЛАЙТБОКС И КОРЗИНА) -->
   <div class="lightbox" id="lightbox">
     <button class="lightbox-close" id="lightboxClose">✕</button>
     <div class="lightbox-content" id="lightboxContent">🥐</div>
   </div>
 
-  <!-- МОДАЛКА КОРЗИНЫ -->
   <div class="cart-modal" id="cartModal">
     <div class="cart-panel">
       <h3>Ваша корзина</h3>
@@ -553,7 +540,6 @@
       cart.push({ name, price });
       localStorage.setItem('dom_cart', JSON.stringify(cart));
       updateCartUI();
-      
       const cartBtn = document.querySelector('.cart-btn');
       if(cartBtn) {
           cartBtn.style.transform = 'scale(1.05)';
@@ -566,13 +552,12 @@
       const container = document.getElementById('cartItemsContainer');
       const totalEl = document.getElementById('cartTotal');
       
-      // Логика появления цифры
       if (cart.length > 0) {
         countEl.textContent = cart.length;
-        countEl.classList.add('visible'); // Показываем цифру
+        countEl.classList.add('visible');
       } else {
         countEl.textContent = '';
-        countEl.classList.remove('visible'); // Прячем цифру
+        countEl.classList.remove('visible');
       }
       
       if (cart.length === 0) {
@@ -609,7 +594,7 @@
       document.getElementById('cartModal').classList.remove('show');
     };
 
-    updateCartUI(); // Инициализация при загрузке
+    updateCartUI();
 
     const burger = document.getElementById('burger');
     const mobileMenu = document.getElementById('mobileMenu');
