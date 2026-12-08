@@ -8,20 +8,39 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
-    /* Тут те же стили базы, что и на главной */
+    /* ===== БАЗА ===== */
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root { --pearl: #F8F6F2; --silver-light: #E8E6E1; --silver: #B8B5AE; --silver-dark: #9A968E; --espresso: #3B2F2F; --caramel: #C19A6B; --text-soft: #7A7670; --white: #FFFFFF; --shadow: 0 8px 32px rgba(59, 47, 47, 0.06); --shadow-hover: 0 16px 48px rgba(59, 47, 47, 0.12); --radius: 20px; }
+    :root {
+      --pearl: #F8F6F2; --silver-light: #E8E6E1; --silver: #B8B5AE; --silver-dark: #9A968E;
+      --espresso: #3B2F2F; --caramel: #C19A6B; --text-soft: #7A7670; --white: #FFFFFF;
+      --shadow: 0 8px 32px rgba(59, 47, 47, 0.06); --shadow-hover: 0 16px 48px rgba(59, 47, 47, 0.12); --radius: 20px;
+    }
     body { font-family: 'Inter', sans-serif; background: var(--pearl); color: var(--espresso); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
     h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 600; line-height: 1.15; }
-    a { text-decoration: none; color: inherit; } button { font-family: inherit; cursor: pointer; border: none; background: none; } img { max-width: 100%; display: block; }
-    
-    .liquid-silver { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 80% 60% at 20% 10%, rgba(184, 181, 174, 0.18), transparent 60%), radial-gradient(ellipse 70% 50% at 80% 30%, rgba(232, 230, 225, 0.35), transparent 60%); animation: silverFlow 22s ease-in-out infinite alternate; }
-    @keyframes silverFlow { 0% { transform: scale(1) translate(0, 0); opacity: 0.8; } 100% { transform: scale(1.04) translate(1.5%, -1%); opacity: 0.85; } }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    img { max-width: 100%; display: block; }
 
+    /* ===== ЖИДКОЕ СЕРЕБРО (УСКОРЕННОЕ И КРУПНОЕ) ===== */
+    .liquid-silver {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 100% 80% at 20% 10%, rgba(184, 181, 174, 0.28), transparent 60%),
+        radial-gradient(ellipse 90% 70% at 80% 30%, rgba(232, 230, 225, 0.45), transparent 60%),
+        radial-gradient(ellipse 80% 90% at 50% 90%, rgba(184, 181, 174, 0.22), transparent 60%);
+      animation: silverFlow 11s ease-in-out infinite alternate;
+    }
+    @keyframes silverFlow {
+      0% { transform: scale(1) translate(0, 0); opacity: 0.8; }
+      50% { transform: scale(1.1) translate(-3%, 2%); opacity: 1; }
+      100% { transform: scale(1.05) translate(3%, -2%); opacity: 0.85; }
+    }
+
+    /* ===== ШАПКА ===== */
     header { position: sticky; top: 0; z-index: 100; background: rgba(248, 246, 242, 0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(184, 181, 174, 0.25); }
     .nav-wrap { max-width: 1300px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; position: relative; }
-    .logo { display: flex; align-items: center; gap: 16px; text-decoration: none; padding-left: 10px; }
-    .logo-img-wrapper { width: 60px; height: 60px; border-radius: 50%; overflow: hidden; flex-shrink: 0; }
+    .logo { display: flex; align-items: center; padding-left: 10px; }
+    .logo-img-wrapper { width: 60px; height: 60px; border-radius: 50%; overflow: hidden; }
     .logo-img { width: 100%; height: 100%; object-fit: cover; box-shadow: 0 4px 10px rgba(59, 47, 47, 0.15); }
     
     .nav-center { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 36px; align-items: center; }
@@ -34,60 +53,56 @@
     
     .nav-right { display: flex; align-items: center; gap: 12px; }
     .btn-nav { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 24px; border-radius: 50px; font-size: 0.9rem; font-weight: 500; transition: all 0.3s ease; }
-    .auth-btn { background: var(--espresso); color: var(--white); box-shadow: 0 4px 12px rgba(59, 47, 47, 0.15); }
+    .auth-btn { background: var(--espresso); color: var(--white); }
     .auth-btn:hover { transform: translateY(-2px); background: #2A2121; }
     .cart-btn { background: var(--white); border: 1px solid rgba(193, 154, 107, 0.4); color: var(--espresso); gap: 6px; }
-    .cart-btn:hover { transform: translateY(-2px); border-color: var(--caramel); box-shadow: var(--shadow); }
+    .cart-btn:hover { transform: translateY(-2px); border-color: var(--caramel); }
     .cart-count { display: none; color: var(--espresso); font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; }
     .cart-count.visible { display: inline-block; }
-    
+
     .burger { display: none; flex-direction: column; gap: 5px; padding: 8px; z-index: 200; }
-    .burger span { width: 24px; height: 2px; background: var(--espresso); border-radius: 2px; transition: all 0.35s ease; }
-    .burger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .burger.active span:nth-child(2) { opacity: 0; }
-    .burger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-    
-    .mobile-menu { position: fixed; top: 0; right: -100%; width: 78%; max-width: 340px; height: 100vh; background: var(--pearl); box-shadow: -10px 0 40px rgba(59, 47, 47, 0.12); z-index: 150; padding: 90px 32px 32px; transition: right 0.45s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; gap: 8px; }
+    .burger span { width: 24px; height: 2px; background: var(--espresso); border-radius: 2px; transition: 0.3s; }
+    .mobile-menu { position: fixed; top: 0; right: -100%; width: 78%; max-width: 340px; height: 100vh; background: var(--pearl); z-index: 150; padding: 90px 32px 32px; transition: right 0.4s; display: flex; flex-direction: column; gap: 8px; }
     .mobile-menu.open { right: 0; }
-    .mobile-menu a { font-family: 'Playfair Display', serif; font-size: 1.4rem; padding: 14px 0; border-bottom: 1px solid rgba(193, 154, 107, 0.2); color: var(--espresso); }
-    .overlay { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.4); backdrop-filter: blur(4px); z-index: 140; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+    .mobile-menu a { font-family: 'Playfair Display', serif; font-size: 1.4rem; padding: 14px 0; border-bottom: 1px solid rgba(193, 154, 107, 0.2); }
+    .overlay { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.4); backdrop-filter: blur(4px); z-index: 140; opacity: 0; pointer-events: none; transition: 0.3s; }
     .overlay.show { opacity: 1; pointer-events: auto; }
 
-    /* ГЛАВНЫЙ ЗАГОЛОВОК */
+    /* ===== ЗАГОЛОВОК ===== */
     .page-header { padding: 80px 24px 40px; text-align: center; position: relative; z-index: 1; }
     .page-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 5rem); color: var(--espresso); margin-bottom: 16px; letter-spacing: 2px; text-transform: uppercase; }
     .page-sub { color: var(--text-soft); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
 
-    /* ФИЛЬТРЫ (Сетка) */
+    /* ===== ФИЛЬТРЫ ===== */
     .controls-bar { position: sticky; top: 80px; z-index: 90; background: rgba(248, 246, 242, 0.95); backdrop-filter: blur(10px); padding: 24px 0; border-bottom: 1px solid rgba(184, 181, 174, 0.15); margin-bottom: 40px; }
     .controls-inner { max-width: 1300px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 20px; }
     .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
-    .filter-btn { padding: 12px 16px; border-radius: 50px; background: var(--white); border: 1px solid rgba(193, 154, 107, 0.2); font-size: 0.9rem; font-weight: 500; color: var(--espresso); transition: all 0.3s ease; text-align: center; }
+    .filter-btn { padding: 12px 16px; border-radius: 50px; background: var(--white); border: 1px solid rgba(193, 154, 107, 0.2); font-size: 0.9rem; font-weight: 500; color: var(--espresso); transition: all 0.3s; text-align: center; }
     .filter-btn:hover { border-color: var(--caramel); }
     .filter-btn.active { background: var(--espresso); color: var(--white); border-color: var(--espresso); box-shadow: 0 4px 12px rgba(59, 47, 47, 0.2); }
     .sort-wrap { display: flex; justify-content: flex-end; }
-    .sort-select { appearance: none; padding: 12px 40px 12px 20px; border-radius: 50px; background: var(--white); border: 1px solid rgba(193, 154, 107, 0.2); font-family: inherit; font-size: 0.9rem; font-weight: 500; color: var(--espresso); cursor: pointer; outline: none; transition: border-color 0.3s ease; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233B2F2F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 16px center; background-size: 16px; min-width: 220px; }
+    .sort-select { appearance: none; padding: 12px 40px 12px 20px; border-radius: 50px; background: var(--white); border: 1px solid rgba(193, 154, 107, 0.2); font-family: inherit; font-size: 0.9rem; font-weight: 500; color: var(--espresso); cursor: pointer; outline: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233B2F2F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 16px center; background-size: 16px; min-width: 220px; }
     .sort-select:hover { border-color: var(--caramel); }
 
-    /* СЕТКА */
+    /* ===== СЕТКА ===== */
     .menu-container { max-width: 1300px; margin: 0 auto; padding: 0 24px 80px; position: relative; z-index: 1; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
-    .card { background: var(--white); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); border: 1px solid rgba(193, 154, 107, 0.15); transition: transform 0.4s ease, box-shadow 0.4s ease; display: flex; flex-direction: column; cursor: pointer; }
+    .card { background: var(--white); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); border: 1px solid rgba(193, 154, 107, 0.15); transition: transform 0.4s, box-shadow 0.4s; display: flex; flex-direction: column; cursor: pointer; }
     .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
     .card-emoji { font-size: 3rem; margin-bottom: 16px; }
     .card-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; color: var(--espresso); }
     .card-desc { color: var(--text-soft); font-size: 0.9rem; flex: 1; margin-bottom: 20px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .card-bottom { display: flex; justify-content: space-between; align-items: center; }
     .card-price { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600; color: var(--caramel); }
-    .card-btn { background: var(--pearl); padding: 8px 16px; border-radius: 50px; font-weight: 600; font-size: 0.85rem; color: var(--espresso); transition: background 0.3s ease; }
+    .card-btn { background: var(--pearl); padding: 8px 16px; border-radius: 50px; font-weight: 600; font-size: 0.85rem; color: var(--espresso); transition: background 0.3s; }
     .card:hover .card-btn { background: var(--espresso); color: var(--white); }
 
-    /* МОДАЛКА */
-    .product-modal { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.6); backdrop-filter: blur(10px); z-index: 300; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; padding: 20px; }
+    /* ===== МОДАЛКА ТОВАРА ===== */
+    .product-modal { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.6); backdrop-filter: blur(10px); z-index: 300; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s; padding: 20px; }
     .product-modal.show { opacity: 1; pointer-events: auto; }
     .product-content { background: var(--white); border-radius: 28px; padding: 40px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; transform: scale(0.9); transition: transform 0.4s; position: relative; }
     .product-modal.show .product-content { transform: scale(1); }
-    .close-modal { position: absolute; top: 20px; right: 20px; width: 36px; height: 36px; border-radius: 50%; background: var(--pearl); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--espresso); cursor: pointer; transition: background 0.3s ease; }
+    .close-modal { position: absolute; top: 20px; right: 20px; width: 36px; height: 36px; border-radius: 50%; background: var(--pearl); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--espresso); cursor: pointer; transition: background 0.3s; }
     .close-modal:hover { background: var(--silver-light); }
     .modal-emoji { font-size: 4rem; margin-bottom: 20px; }
     .modal-title { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--espresso); margin-bottom: 16px; }
@@ -95,33 +110,61 @@
     .modal-action-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 20px; flex-wrap: wrap; }
     .modal-price { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--caramel); }
     .qty-selector { display: flex; align-items: center; gap: 12px; background: var(--pearl); padding: 6px; border-radius: 50px; border: 1px solid rgba(193, 154, 107, 0.2); }
-    .qty-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--white); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 600; color: var(--espresso); transition: all 0.2s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .qty-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--white); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 600; color: var(--espresso); transition: all 0.2s; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
     .qty-btn:hover { background: var(--espresso); color: var(--white); }
     .qty-val { font-weight: 600; font-size: 1.1rem; width: 24px; text-align: center; color: var(--espresso); }
-    .modal-btn { width: 100%; padding: 18px; background: var(--espresso); color: var(--white); border-radius: 50px; font-size: 1.1rem; font-weight: 600; transition: background 0.3s ease; }
+    .modal-btn { width: 100%; padding: 18px; background: var(--espresso); color: var(--white); border-radius: 50px; font-size: 1.1rem; font-weight: 600; transition: background 0.3s; }
     .modal-btn:hover { background: #2A2121; }
 
-    /* КОРЗИНА */
-    .cart-modal { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.5); backdrop-filter: blur(8px); z-index: 350; display: flex; align-items: flex-end; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+    /* ===== КОРЗИНА И ОФОРМЛЕНИЕ ===== */
+    .cart-modal { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.5); backdrop-filter: blur(8px); z-index: 350; display: flex; align-items: flex-end; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s; }
     .cart-modal.show { opacity: 1; pointer-events: auto; }
-    .cart-panel { background: var(--white); width: 100%; max-width: 520px; border-radius: 28px 28px 0 0; padding: 32px 28px 40px; transform: translateY(100%); transition: transform 0.45s; max-height: 80vh; overflow-y: auto; }
+    .cart-panel { background: var(--white); width: 100%; max-width: 520px; border-radius: 28px 28px 0 0; padding: 32px 28px 40px; transform: translateY(100%); transition: transform 0.45s; max-height: 90vh; overflow-y: auto; }
     .cart-modal.show .cart-panel { transform: translateY(0); }
     .cart-panel h3 { font-size: 1.5rem; margin-bottom: 20px; color: var(--espresso); }
     .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid rgba(193, 154, 107, 0.2); }
     .cart-item-name { font-weight: 500; font-size: 0.95rem; color: var(--espresso); }
     .cart-item-price { color: var(--text-soft); font-weight: 600; }
     .cart-total { display: flex; justify-content: space-between; font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600; margin: 20px 0 24px; color: var(--espresso); }
-    .btn-checkout { width: 100%; padding: 16px; background: var(--caramel); color: var(--white); border-radius: 50px; font-size: 1rem; font-weight: 500; transition: background 0.3s ease; }
+    
+    /* Форма оформления */
+    .checkout-form { display: none; margin-top: 20px; }
+    .checkout-form.active { display: block; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 8px; color: var(--espresso); }
+    .form-control { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(193, 154, 107, 0.3); font-family: inherit; font-size: 1rem; background: var(--pearl); outline: none; transition: border-color 0.3s; }
+    .form-control:focus { border-color: var(--espresso); }
+    .payment-methods { display: flex; gap: 12px; margin-top: 8px; }
+    .payment-btn { flex: 1; padding: 12px; border-radius: 12px; border: 1px solid rgba(193, 154, 107, 0.3); background: var(--white); text-align: center; cursor: pointer; font-weight: 500; transition: all 0.3s; font-size: 0.9rem; }
+    .payment-btn.active { border-color: var(--espresso); background: rgba(59, 47, 47, 0.05); color: var(--espresso); }
+    
+    .btn-checkout { width: 100%; padding: 18px; background: var(--caramel); color: var(--white); border-radius: 50px; font-size: 1.1rem; font-weight: 600; transition: background 0.3s; margin-top: 10px; }
     .btn-checkout:hover { background: #B08858; }
 
+    /* ЧЕК ОПЛАТЫ */
+    .receipt-modal { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.7); backdrop-filter: blur(12px); z-index: 400; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+    .receipt-modal.show { opacity: 1; pointer-events: auto; }
+    .receipt-content { background: var(--white); border-radius: 24px; padding: 40px; max-width: 400px; width: 90%; text-align: center; transform: scale(0.9); transition: transform 0.4s; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+    .receipt-modal.show .receipt-content { transform: scale(1); }
+    .receipt-icon { font-size: 4rem; margin-bottom: 16px; }
+    .receipt-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--espresso); margin-bottom: 8px; }
+    .receipt-desc { color: var(--text-soft); font-size: 1rem; margin-bottom: 24px; }
+    .receipt-details { background: var(--pearl); border-radius: 12px; padding: 16px; text-align: left; margin-bottom: 24px; }
+    .receipt-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem; color: var(--espresso); }
+    .receipt-row:last-child { margin-bottom: 0; font-weight: 600; border-top: 1px dashed rgba(193, 154, 107, 0.5); padding-top: 8px; margin-top: 8px; }
+    .btn-close-receipt { width: 100%; padding: 14px; background: var(--espresso); color: var(--white); border-radius: 50px; font-weight: 600; transition: background 0.3s; }
+    .btn-close-receipt:hover { background: #2A2121; }
+
+    /* ===== АДАПТИВ ===== */
     @media (max-width: 1024px) { .nav-center { display: none; } .burger { display: flex; } }
-    @media (max-width: 900px) { .cart-btn { display: none; } .auth-btn { padding: 0 16px; height: 34px; font-size: 0.85rem; } .logo-img-wrapper { width: 50px; height: 50px; } .controls-bar { top: 65px; padding: 16px 0; } .sort-wrap { justify-content: stretch; } .sort-select { width: 100%; min-width: unset; } }
-    @media (max-width: 540px) { .nav-wrap { padding: 10px 16px; } .logo-img-wrapper { width: 45px; height: 45px; } .page-title { font-size: 2.5rem; } .product-content { padding: 30px 20px; } .modal-action-row { flex-direction: column-reverse; align-items: flex-start; } .qty-selector { width: 100%; justify-content: space-between; } }
+    @media (max-width: 900px) { .auth-btn { padding: 0 16px; height: 34px; font-size: 0.85rem; } .logo-img-wrapper { width: 50px; height: 50px; } .controls-bar { top: 65px; padding: 16px 0; } .sort-select { width: 100%; min-width: unset; } }
+    @media (max-width: 540px) { .nav-wrap { padding: 10px 16px; } .logo-img-wrapper { width: 45px; height: 45px; } .page-title { font-size: 2.5rem; } .product-content, .receipt-content { padding: 30px 20px; } .modal-action-row { flex-direction: column-reverse; align-items: flex-start; } .qty-selector { width: 100%; justify-content: space-between; } .payment-methods { flex-direction: column; } }
   </style>
 </head>
 <body>
   <div class="liquid-silver"></div>
 
+  <!-- ШАПКА -->
   <header>
     <div class="nav-wrap">
       <a href="index.html" class="logo"><div class="logo-img-wrapper"><img src="logo.png.png" alt="ДОМ" class="logo-img"></div></a>
@@ -138,6 +181,7 @@
     </div>
   </header>
 
+  <!-- МОБИЛЬНОЕ МЕНЮ -->
   <div class="overlay" id="overlay"></div>
   <nav class="mobile-menu" id="mobileMenu">
     <a href="menu.html" style="color: var(--caramel); font-weight: bold;">Меню</a>
@@ -146,12 +190,13 @@
     <a href="account.html">Личный кабинет</a>
   </nav>
 
-  <!-- БОЛЬШОЙ ЗАГОЛОВОК -->
+  <!-- ЗАГОЛОВОК -->
   <div class="page-header">
     <h1 class="page-title">МЕНЮ</h1>
     <p class="page-sub">Выберите категорию, чтобы найти идеальный десерт или сытный завтрак.</p>
   </div>
 
+  <!-- ФИЛЬТРЫ -->
   <div class="controls-bar">
     <div class="controls-inner">
       <div class="filters" id="filters">
@@ -172,10 +217,12 @@
     </div>
   </div>
 
+  <!-- СЕТКА ТОВАРОВ -->
   <div class="menu-container">
     <div class="grid" id="menuGrid"></div>
   </div>
 
+  <!-- МОДАЛЬНОЕ ОКНО ТОВАРА -->
   <div class="product-modal" id="productModal">
     <div class="product-content">
       <button class="close-modal" id="closeModal">✕</button>
@@ -194,17 +241,64 @@
     </div>
   </div>
 
+  <!-- КОРЗИНА С ОФОРМЛЕНИЕМ -->
   <div class="cart-modal" id="cartModal">
     <div class="cart-panel">
       <h3>Ваша корзина</h3>
-      <div id="cartItemsContainer"><p style="color: var(--text-soft); text-align: center; margin: 20px 0;">Корзина пуста</p></div>
-      <div class="cart-total"><span>Итого:</span><span id="cartTotal">0 ₽</span></div>
-      <button class="btn-checkout" onclick="checkout()">Оформить заказ</button>
+      
+      <div id="cartItemsContainer">
+        <p style="color: var(--text-soft); text-align: center; margin: 20px 0;">Корзина пуста</p>
+      </div>
+      
+      <div class="cart-total" id="cartTotalContainer" style="display: none;">
+        <span>Итого:</span>
+        <span id="cartTotal">0 ₽</span>
+      </div>
+
+      <button class="btn-checkout" id="toCheckoutBtn" style="display: none;" onclick="showCheckoutForm()">Перейти к оформлению</button>
+
+      <!-- Форма оформления -->
+      <div class="checkout-form" id="checkoutForm">
+        <div class="form-group">
+          <label>Ваше имя</label>
+          <input type="text" class="form-control" id="checkoutName" placeholder="Как к вам обращаться?">
+        </div>
+        <div class="form-group">
+          <label>Телефон</label>
+          <input type="tel" class="form-control" id="checkoutPhone" placeholder="+7 (___) ___-__-__">
+        </div>
+        <div class="form-group">
+          <label>Способ оплаты</label>
+          <div class="payment-methods">
+            <div class="payment-btn active" onclick="selectPayment(this, 'Картой онлайн')">💳 Картой онлайн</div>
+            <div class="payment-btn" onclick="selectPayment(this, 'При получении')">💵 При получении</div>
+          </div>
+        </div>
+        <button class="btn-checkout" onclick="processPayment()">Оплатить <span id="paymentAmount">0</span> ₽</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЧЕК ОБ ОПЛАТЕ -->
+  <div class="receipt-modal" id="receiptModal">
+    <div class="receipt-content">
+      <div class="receipt-icon">✅</div>
+      <h2 class="receipt-title">Оплачено!</h2>
+      <p class="receipt-desc">Спасибо за заказ. Мы свяжемся с вами для подтверждения.</p>
+      
+      <div class="receipt-details">
+        <div class="receipt-row"><span>Номер заказа:</span> <span id="receiptOrderNum">#0000</span></div>
+        <div class="receipt-row"><span>Дата:</span> <span id="receiptDate">01.01.2026</span></div>
+        <div class="receipt-row"><span>Способ оплаты:</span> <span id="receiptPayment">Картой</span></div>
+        <div class="receipt-row"><span>Сумма:</span> <span id="receiptTotal">0 ₽</span></div>
+      </div>
+      
+      <button class="btn-close-receipt" onclick="closeReceipt()">Отлично</button>
     </div>
   </div>
 
   <script>
-    // ТУТ ВСТАВЬ МАССИВ ПРОДУКТОВ (он остался таким же, как в предыдущем сообщении)
+    // ===== ДАННЫЕ =====
     const products = [
       { id: 1, category: 'breakfast', emoji: '🍳', title: 'Завтрак сытный старт', price: 490, desc: 'Идеальное начало дня. Сытный и сбалансированный завтрак, который зарядит вас энергией надолго.' },
       { id: 2, category: 'breakfast', emoji: '🥣', title: 'Каша овсяная с бананом и карамелью', price: 210, desc: 'Тёплая овсяная каша на молоке с нежным сливочным вкусом. Кусочки банана добавляют сладость, а карамель придаёт блюду изысканный аромат.' },
@@ -290,18 +384,89 @@
     modal.addEventListener('click', (e) => { if (e.target === modal) { modal.classList.remove('show'); document.body.style.overflow = ''; } });
 
     let cart = JSON.parse(localStorage.getItem('dom_cart')) || [];
+    let selectedPaymentMethod = 'Картой онлайн';
+
     function updateCartUI() {
-      const countEl = document.getElementById('cartCount'); const container = document.getElementById('cartItemsContainer'); const totalEl = document.getElementById('cartTotal');
+      const countEl = document.getElementById('cartCount'); const container = document.getElementById('cartItemsContainer'); const totalEl = document.getElementById('cartTotal'); const totalContainer = document.getElementById('cartTotalContainer'); const toCheckoutBtn = document.getElementById('toCheckoutBtn'); const checkoutForm = document.getElementById('checkoutForm');
+      
       if (cart.length > 0) { countEl.textContent = cart.length; countEl.classList.add('visible'); } else { countEl.textContent = ''; countEl.classList.remove('visible'); }
-      if (cart.length === 0) { container.innerHTML = '<p style="color: var(--text-soft); text-align: center; margin: 20px 0;">Корзина пуста</p>'; totalEl.textContent = '0 ₽'; return; }
+      
+      if (cart.length === 0) { 
+        container.innerHTML = '<p style="color: var(--text-soft); text-align: center; margin: 20px 0;">Корзина пуста</p>'; 
+        totalContainer.style.display = 'none';
+        toCheckoutBtn.style.display = 'none';
+        checkoutForm.classList.remove('active');
+        totalEl.textContent = '0 ₽'; 
+        return; 
+      }
+      
       container.innerHTML = ''; let total = 0;
       cart.forEach((item) => { total += item.price * item.qty; container.innerHTML += `<div class="cart-item"><span class="cart-item-name">${item.name} <strong style="color:var(--caramel)">x${item.qty}</strong></span><span class="cart-item-price">${item.price * item.qty} ₽</span></div>`; });
       totalEl.textContent = total + ' ₽';
+      
+      if (checkoutForm.classList.contains('active')) {
+        totalContainer.style.display = 'flex';
+        toCheckoutBtn.style.display = 'none';
+        document.getElementById('paymentAmount').textContent = total;
+      } else {
+        totalContainer.style.display = 'flex';
+        toCheckoutBtn.style.display = 'block';
+      }
     }
-    modalAddBtn.addEventListener('click', () => { if (!currentProduct) return; const existingItem = cart.find(item => item.id === currentProduct.id); if (existingItem) { existingItem.qty += currentQty; } else { cart.push({ id: currentProduct.id, name: currentProduct.title, price: currentProduct.price, qty: currentQty }); } localStorage.setItem('dom_cart', JSON.stringify(cart)); updateCartUI(); modal.classList.remove('show'); document.getElementById('cartModal').classList.add('show'); });
+
+    modalAddBtn.addEventListener('click', () => { 
+      if (!currentProduct) return; 
+      const existingItem = cart.find(item => item.id === currentProduct.id); 
+      if (existingItem) { existingItem.qty += currentQty; } else { cart.push({ id: currentProduct.id, name: currentProduct.title, price: currentProduct.price, qty: currentQty }); } 
+      localStorage.setItem('dom_cart', JSON.stringify(cart)); 
+      updateCartUI(); 
+      modal.classList.remove('show'); 
+      document.getElementById('cartModal').classList.add('show'); 
+      document.getElementById('checkoutForm').classList.remove('active');
+      document.getElementById('toCheckoutBtn').style.display = 'block';
+    });
+
     document.getElementById('cartOpen').addEventListener('click', () => { document.getElementById('cartModal').classList.add('show'); });
-    document.getElementById('cartModal').addEventListener('click', (e) => { if (e.target.id === 'cartModal') e.target.classList.remove('show'); });
-    window.checkout = function() { if (cart.length === 0) { alert("Корзина пуста!"); return; } alert("Заказ оформлен! (Демо-режим)."); cart = []; localStorage.removeItem('dom_cart'); updateCartUI(); document.getElementById('cartModal').classList.remove('show'); };
+    document.getElementById('cartModal').addEventListener('click', (e) => { if (e.target.id === 'cartModal') { e.target.classList.remove('show'); document.getElementById('checkoutForm').classList.remove('active'); } });
+
+    window.showCheckoutForm = function() {
+      document.getElementById('toCheckoutBtn').style.display = 'none';
+      document.getElementById('checkoutForm').classList.add('active');
+      updateCartUI();
+    }
+
+    window.selectPayment = function(btn, method) {
+      document.querySelectorAll('.payment-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedPaymentMethod = method;
+    }
+
+    window.processPayment = function() {
+      const name = document.getElementById('checkoutName').value.trim();
+      const phone = document.getElementById('checkoutPhone').value.trim();
+      if (!name || !phone) { alert("Пожалуйста, заполните имя и телефон."); return; }
+      
+      const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      
+      document.getElementById('receiptOrderNum').textContent = '#' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('receiptDate').textContent = new Date().toLocaleDateString('ru-RU');
+      document.getElementById('receiptPayment').textContent = selectedPaymentMethod;
+      document.getElementById('receiptTotal').textContent = total + ' ₽';
+      
+      document.getElementById('cartModal').classList.remove('show');
+      document.getElementById('receiptModal').classList.add('show');
+      
+      cart = [];
+      localStorage.removeItem('dom_cart');
+      updateCartUI();
+    }
+
+    window.closeReceipt = function() {
+      document.getElementById('receiptModal').classList.remove('show');
+      document.getElementById('checkoutName').value = '';
+      document.getElementById('checkoutPhone').value = '';
+    }
+
     renderProducts(); updateCartUI();
 
     const burger = document.getElementById('burger'); const mobileMenu = document.getElementById('mobileMenu'); const overlay = document.getElementById('overlay');
