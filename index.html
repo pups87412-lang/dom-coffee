@@ -132,8 +132,21 @@
     footer p { color: var(--text-soft); font-size: 0.9rem; margin-bottom: 6px; }
 
     @media (max-width: 1024px) { .nav-center { display: none; } .burger { display: flex; } }
-    @media (max-width: 900px) { .hero { flex-direction: column; text-align: center; padding: 50px 24px; } .hero-content { display: flex; flex-direction: column; align-items: center; } .logo-img-wrapper { width: 50px; height: 50px; } .barista-card { padding: 32px; text-align: center; justify-content: center; } .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 540px) { .nav-wrap { padding: 10px 16px; } .logo-img-wrapper { width: 45px; height: 45px; } .btn-primary, .btn-secondary { width: 100%; } .gallery-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { 
+      .auth-btn { padding: 0 14px; height: 34px; font-size: 0.8rem; }
+      .hero { flex-direction: column; text-align: center; padding: 50px 24px; } 
+      .hero-content { display: flex; flex-direction: column; align-items: center; } 
+      .logo-img-wrapper { width: 50px; height: 50px; } 
+      .barista-card { padding: 32px; text-align: center; justify-content: center; } 
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); } 
+    }
+    @media (max-width: 540px) { 
+      .nav-wrap { padding: 10px 16px; } 
+      .logo-img-wrapper { width: 45px; height: 45px; } 
+      .btn-primary, .btn-secondary { width: 100%; } 
+      .gallery-grid { grid-template-columns: 1fr; } 
+      .auth-btn { padding: 0 10px; font-size: 0.75rem; }
+    }
   </style>
 </head>
 <body>
@@ -148,7 +161,7 @@
         <a href="#contacts">Контакты</a>
       </nav>
       <div class="nav-right">
-        <button class="btn-nav auth-btn" id="authBtn">Вход</button>
+        <button class="btn-nav auth-btn" id="authBtn">Войти</button>
         <button class="burger" id="burger"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -162,7 +175,6 @@
     <a href="account.html">Личный кабинет</a>
   </nav>
 
-  <!-- HERO -->
   <section class="hero reveal">
     <div class="hero-content">
       <div class="hero-badge">Премиальная кондитерская Галины Роговой</div>
@@ -181,7 +193,6 @@
     </div>
   </section>
 
-  <!-- ФИЛОСОФИЯ (расписана подробно) -->
   <section id="philosophy">
     <div class="section-inner reveal">
       <h2 class="section-title">Наша философия</h2>
@@ -195,7 +206,6 @@
     </div>
   </section>
 
-  <!-- АТМОСФЕРА -->
   <section id="atmosphere">
     <div class="section-inner reveal">
       <h2 class="section-title">Наша атмосфера</h2>
@@ -211,7 +221,6 @@
     </div>
   </section>
 
-  <!-- МЫ РАБОТАЕМ -->
   <section id="work">
     <div class="section-inner reveal">
       <h2 class="section-title">Мы работаем</h2>
@@ -222,42 +231,22 @@
       </div>
 
       <div class="info-grid">
-        <div class="info-card">
-          <div class="info-icon">🕒</div>
-          <h4>Пн–Пт</h4>
-          <p>08:00 — 21:00</p>
-        </div>
-        <div class="info-card">
-          <div class="info-icon">🕒</div>
-          <h4>Сб–Вс</h4>
-          <p>09:00 — 21:00</p>
-        </div>
-        <div class="info-card">
-          <div class="info-icon">📍</div>
-          <h4>Адрес</h4>
-          <p>ул. Энтузиастов, 59</p>
-        </div>
-        <div class="info-card">
-          <div class="info-icon">📞</div>
-          <h4>Телефон</h4>
-          <p>+7 (913) 221-89-80</p>
-        </div>
+        <div class="info-card"><div class="info-icon">🕒</div><h4>Пн–Пт</h4><p>08:00 — 21:00</p></div>
+        <div class="info-card"><div class="info-icon">🕒</div><h4>Сб–Вс</h4><p>09:00 — 21:00</p></div>
+        <div class="info-card"><div class="info-icon">📍</div><h4>Адрес</h4><p>ул. Энтузиастов, 59</p></div>
+        <div class="info-card"><div class="info-icon">📞</div><h4>Телефон</h4><p>+7 (913) 221-89-80</p></div>
       </div>
     </div>
   </section>
 
-  <!-- БАРИСТА ДНЯ -->
   <section id="barista">
     <div class="section-inner reveal">
       <h2 class="section-title">Бариста дня</h2>
       <p class="section-sub">Знакомьтесь с теми, кто делает ваш кофе особенным.</p>
-      <div class="barista-card" id="baristaCard">
-        <!-- Заполняется через JS -->
-      </div>
+      <div class="barista-card" id="baristaCard"></div>
     </div>
   </section>
 
-  <!-- FAQ -->
   <section>
     <div class="section-inner reveal">
       <h2 class="section-title">Частые вопросы</h2>
@@ -279,7 +268,6 @@
     </div>
   </section>
 
-  <!-- КОНТАКТЫ -->
   <section id="contacts">
     <div class="section-inner reveal">
       <div class="contacts-block">
@@ -309,29 +297,13 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
     import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-
     const firebaseConfig = { apiKey: "AIzaSyDcI0MxExksdIi6oz5BvDaHn5Exim-AgEI", authDomain: "dom-coffee.firebaseapp.com", projectId: "dom-coffee", storageBucket: "dom-coffee.firebasestorage.app", messagingSenderId: "323210559263", appId: "1:323210559263:web:b0605e6e409db00debba2a" };
     const app = initializeApp(firebaseConfig); const auth = getAuth(app); const provider = new GoogleAuthProvider();
 
-    // УМНАЯ КНОПКА ВХОДА
     const authBtn = document.getElementById('authBtn');
-    authBtn.addEventListener('click', () => { 
-      if (auth.currentUser) {
-        window.location.href = 'account.html'; 
-      } else {
-        signInWithPopup(auth, provider).catch(console.error);
-      }
-    });
+    authBtn.addEventListener('click', () => { if (auth.currentUser) window.location.href = 'account.html'; else signInWithPopup(auth, provider).catch(console.error); });
+    onAuthStateChanged(auth, (user) => { if (user) authBtn.textContent = "Личный кабинет"; else authBtn.textContent = "Войти"; });
 
-    onAuthStateChanged(auth, (user) => { 
-      if (user) {
-        authBtn.textContent = "Личный кабинет";
-      } else {
-        authBtn.textContent = "Вход";
-      }
-    });
-
-    // БАРИСТА ДНЯ
     const baristas = [
       { name: 'Алексей', emoji: '👨‍🍳', desc: 'Более 5 лет опыта. Готовит лучший латте в Барнауле и знает всё о зёрнах.' },
       { name: 'Мария', emoji: '👩‍🍳', desc: 'Наш главный кондитер. Создает торты, которые становятся центром любого праздника.' },
@@ -357,62 +329,35 @@
       `;
     }
 
-    // СТАТУС РАБОТЫ (по времени Барнаула)
     function updateWorkStatus() {
       const statusEl = document.getElementById('workStatus');
       const now = new Date();
-      // Переводим в Барнаул (UTC+7)
       const barnaulTime = new Date(now.getTime() + (7 * 60 * 60 * 1000) - (now.getTimezoneOffset() * 60 * 1000));
-      const day = barnaulTime.getDay(); // 0-вс, 6-сб
+      const day = barnaulTime.getDay();
       const hour = barnaulTime.getHours();
       const minute = barnaulTime.getMinutes();
       const timeInMinutes = hour * 60 + minute;
 
-      let isOpen = false;
-      let openTime, closeTime;
+      let isOpen = false; let openTime, closeTime;
+      if (day === 0 || day === 6) { openTime = 9 * 60; closeTime = 21 * 60; } 
+      else { openTime = 8 * 60; closeTime = 21 * 60; }
+      if (timeInMinutes >= openTime && timeInMinutes < closeTime) { isOpen = true; }
 
-      if (day === 0 || day === 6) { // Сб-Вс
-        openTime = 9 * 60; // 09:00
-        closeTime = 21 * 60; // 21:00
-      } else { // Пн-Пт
-        openTime = 8 * 60; // 08:00
-        closeTime = 21 * 60; // 21:00
-      }
-
-      if (timeInMinutes >= openTime && timeInMinutes < closeTime) {
-        isOpen = true;
-      }
-
-      if (isOpen) {
-        statusEl.className = 'status-badge status-open';
-        statusEl.innerHTML = '<span class="status-dot"></span> Открыто сейчас';
-      } else {
-        statusEl.className = 'status-badge status-closed';
-        statusEl.innerHTML = '<span class="status-dot"></span> Закрыто сейчас';
-      }
+      if (isOpen) { statusEl.className = 'status-badge status-open'; statusEl.innerHTML = '<span class="status-dot"></span> Открыто сейчас'; } 
+      else { statusEl.className = 'status-badge status-closed'; statusEl.innerHTML = '<span class="status-dot"></span> Закрыто сейчас'; }
     }
     updateWorkStatus();
-    setInterval(updateWorkStatus, 60000); // Обновляем каждую минуту
+    setInterval(updateWorkStatus, 60000);
 
-    // FAQ
     document.querySelectorAll('.faq-question').forEach(item => {
-      item.addEventListener('click', () => {
-        const parent = item.parentElement;
-        parent.classList.toggle('active');
-      });
+      item.addEventListener('click', () => { item.parentElement.classList.toggle('active'); });
     });
 
-    // АНИМАЦИИ ПОЯВЛЕНИЯ (SCROLL REVEAL)
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // Бургер
     const burger = document.getElementById('burger'); const mobileMenu = document.getElementById('mobileMenu'); const overlay = document.getElementById('overlay');
     burger.addEventListener('click', () => { const isOpen = mobileMenu.classList.contains('open'); burger.classList.toggle('active', !isOpen); mobileMenu.classList.toggle('open', !isOpen); overlay.classList.toggle('show', !isOpen); document.body.style.overflow = !isOpen ? 'hidden' : ''; });
     overlay.addEventListener('click', () => { burger.classList.remove('active'); mobileMenu.classList.remove('open'); overlay.classList.remove('show'); document.body.style.overflow = ''; });
