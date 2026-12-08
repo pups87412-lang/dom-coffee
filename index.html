@@ -6,7 +6,7 @@
   <title>ДОМ — кофейня-кондитерская в Барнауле</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Добавили шрифт Cormorant Garamond для вензеля -->
+  <!-- Шрифт Cormorant Garamond для вензеля -->
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     /* ===== БАЗА ===== */
@@ -16,14 +16,13 @@
       --silver-light: #E8E6E1;
       --silver: #B8B5AE;
       --silver-dark: #9A968E;
-      --espresso: #3B2F2F; /* Глубокий кофейный вместо черного */
-      --caramel: #C19A6B;  /* Нежный карамельный акцент */
+      --espresso: #3B2F2F;
+      --caramel: #C19A6B;
       --text-soft: #7A7670;
       --white: #FFFFFF;
-      --shadow: 0 8px 32px rgba(59, 47, 47, 0.08);
-      --shadow-hover: 0 16px 48px rgba(59, 47, 47, 0.15);
+      --shadow: 0 8px 32px rgba(59, 47, 47, 0.06);
+      --shadow-hover: 0 16px 48px rgba(59, 47, 47, 0.12);
       --radius: 20px;
-      --radius-sm: 12px;
     }
     html { scroll-behavior: smooth; }
     body {
@@ -39,7 +38,7 @@
     button { font-family: inherit; cursor: pointer; border: none; background: none; }
     img { max-width: 100%; display: block; }
 
-    /* ===== ЖИДКОЕ СЕРЕБРО ===== */
+    /* ===== ЖИДКОЕ СЕРЕБРО (ФОН) ===== */
     .liquid-silver {
       position: fixed;
       inset: 0;
@@ -62,7 +61,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(248, 246, 242, 0.85);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(184, 181, 174, 0.25);
@@ -70,72 +69,55 @@
     .nav-wrap {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
     }
 
-    /* ===== НОВЫЙ ВЕНЗЕЛЬНЫЙ ЛОГОТИП (БЕЗ РАМОК) ===== */
+    /* ===== ЛОГОТИП (ТОЛЬКО ВЕНЗЕЛЬ) ===== */
     .logo {
       display: flex;
       align-items: center;
-      gap: 12px;
       text-decoration: none;
-      padding: 6px 16px 6px 8px;
-      border-radius: 12px;
-      /* Красивый нежный фон под логотипом */
-      background: linear-gradient(135deg, #FFFFFF 0%, #F5EFE6 50%, #EAE0D5 100%);
-      box-shadow: 0 4px 15px rgba(193, 154, 107, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.8);
     }
     
-    .monogram-text {
+    .monogram {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 2.4rem;
+      font-size: 2.8rem;
       font-weight: 700;
-      color: var(--espresso); /* Кофейный цвет */
+      color: var(--espresso);
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       line-height: 1;
-      letter-spacing: -3px; /* Плотно прижимаем буквы друг к другу для переплетения */
-      text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+      letter-spacing: -4px; /* Прижимаем буквы друг к другу */
     }
     
-    /* Делаем переплетение (одна буква поверх другой) */
-    .monogram-text .letter-d { position: relative; z-index: 3; transform: translateY(-2px); }
-    .monogram-text .letter-o { position: relative; z-index: 1; margin: 0 -8px; font-size: 2rem; transform: translateY(4px); }
-    .monogram-text .letter-m { position: relative; z-index: 2; }
-
-    .logo-text-block {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+    /* Эффект переплетения: Д поверх О, М поверх О */
+    .monogram .m-d { 
+      position: relative; 
+      z-index: 3; 
+      transform: translateY(-2px); 
     }
-    .logo-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      letter-spacing: 3px;
-      color: var(--espresso);
-      line-height: 1;
-      margin-bottom: 4px;
+    .monogram .m-o { 
+      position: relative; 
+      z-index: 1; 
+      margin: 0 -4px; 
+      font-size: 2.2rem; 
+      transform: translateY(4px); 
     }
-    .logo-subtitle {
-      font-size: 0.55rem;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--caramel);
-      font-weight: 600;
-      line-height: 1;
+    .monogram .m-m { 
+      position: relative; 
+      z-index: 2; 
+      transform: translateY(2px);
     }
 
     /* ===== ЦЕНТРАЛЬНОЕ МЕНЮ ===== */
-    .nav-center { display: flex; gap: 36px; align-items: center; }
+    .nav-center { display: flex; gap: 32px; align-items: center; }
     .nav-center a {
       font-size: 0.95rem;
       font-weight: 500;
@@ -156,40 +138,58 @@
     .nav-center a:hover::after { width: 100%; }
 
     /* ===== ПРАВАЯ ЧАСТЬ (КНОПКИ) ===== */
-    .nav-right { display: flex; align-items: center; gap: 16px; }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
     
-    .auth-btn {
-      padding: 10px 24px;
-      background: var(--espresso);
-      color: var(--white);
+    /* Общие стили для кнопок (делаем их абсолютно одинаковыми) */
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 42px; /* Одинаковая высота */
+      width: 130px; /* Одинаковая ширина */
+      padding: 0 16px;
       border-radius: 50px;
       font-size: 0.9rem;
       font-weight: 500;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      box-shadow: 0 4px 12px rgba(59, 47, 47, 0.2);
-      display: flex; align-items: center; justify-content: center; line-height: 1;
+      line-height: 1;
+      transition: all 0.3s ease;
     }
-    .auth-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(59, 47, 47, 0.3); background: #2A2121; }
+    
+    /* Кнопка Аккаунт (темная) */
+    .auth-btn {
+      background: var(--espresso);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(59, 47, 47, 0.2);
+    }
+    .auth-btn:hover { 
+      transform: translateY(-2px); 
+      box-shadow: 0 8px 20px rgba(59, 47, 47, 0.3); 
+      background: #2A2121; 
+    }
 
+    /* Кнопка Корзина (светлая, с рамкой) */
     .cart-btn {
-      position: relative;
-      padding: 10px 20px;
-      border-radius: 50px;
       background: var(--white);
       border: 1px solid rgba(193, 154, 107, 0.4);
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      font-size: 0.9rem; font-weight: 500; color: var(--espresso);
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-      line-height: 1;
+      color: var(--espresso);
+      gap: 6px; /* Отступ между текстом и цифрой */
     }
-    .cart-btn:hover { transform: translateY(-2px); border-color: var(--caramel); box-shadow: var(--shadow); }
+    .cart-btn:hover { 
+      transform: translateY(-2px); 
+      border-color: var(--caramel); 
+      box-shadow: var(--shadow); 
+    }
     .cart-count {
       background: var(--caramel);
       color: var(--white);
-      font-size: 0.75rem; font-weight: 600;
-      min-width: 20px; height: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
       border-radius: 50px;
-      display: flex; align-items: center; justify-content: center;
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
       padding: 0 6px;
     }
 
@@ -252,10 +252,7 @@
       font-size: clamp(2.6rem, 7vw, 4.6rem);
       margin-bottom: 22px; color: var(--espresso);
     }
-    .hero h1 em {
-      font-style: italic;
-      color: var(--caramel);
-    }
+    .hero h1 em { font-style: italic; color: var(--caramel); }
     .hero p {
       font-size: clamp(1rem, 2.2vw, 1.15rem);
       color: var(--text-soft); max-width: 640px;
@@ -383,7 +380,7 @@
       padding: 56px 24px 36px; text-align: center;
       border-top: 1px solid rgba(184, 181, 174, 0.3);
     }
-    footer .logo { display: inline-flex; margin-bottom: 20px; }
+    footer .logo { display: inline-flex; margin-bottom: 20px; justify-content: center; }
     footer p { color: var(--text-soft); font-size: 0.9rem; margin-bottom: 6px; }
     .demo-badge {
       display: inline-block; margin-top: 20px; padding: 8px 22px;
@@ -398,17 +395,17 @@
       .nav-center { display: none; }
       .burger { display: flex; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-      .logo-subtitle { display: none; }
     }
     @media (max-width: 540px) {
-      .nav-wrap { padding: 12px 16px; }
-      .logo { padding: 4px 10px 4px 6px; gap: 8px; }
-      .monogram-text { font-size: 1.8rem; }
-      .monogram-text .letter-o { font-size: 1.5rem; margin: 0 -5px; }
-      .logo-title { font-size: 1.1rem; }
-      .auth-btn { padding: 8px 16px; font-size: 0.85rem; }
-      .cart-btn { padding: 8px 14px; font-size: 0.85rem; gap: 6px; }
-      .cart-btn .cart-text { display: none; }
+      .nav-wrap { padding: 10px 16px; }
+      .monogram { font-size: 2.4rem; }
+      .monogram .m-o { font-size: 1.9rem; margin: 0 -3px; }
+      
+      /* На мобильных делаем кнопки чуть меньше, но одинаковыми */
+      .btn-nav { width: 100px; height: 38px; font-size: 0.8rem; }
+      .cart-btn .cart-text { display: none; } /* Прячем слово Корзина, оставляем только цифру */
+      .cart-btn { gap: 0; }
+      
       .hero { padding: 70px 16px 50px; }
       .section-inner { padding: 56px 16px; }
       .gallery-grid { grid-template-columns: 1fr; }
@@ -425,16 +422,12 @@
   <header>
     <div class="nav-wrap">
       
-      <!-- ЛОГОТИП БЕЗ РАМОК (ТОЛЬКО ВЕНЗЕЛЬ) -->
+      <!-- ЛОГОТИП (ТОЛЬКО ВЕНЗЕЛЬ) -->
       <a href="#" class="logo">
-        <div class="monogram-text">
-          <span class="letter-d">Д</span>
-          <span class="letter-o">О</span>
-          <span class="letter-m">М</span>
-        </div>
-        <div class="logo-text-block">
-          <div class="logo-title">ДОМ</div>
-          <div class="logo-subtitle">Coffee & Pastry</div>
+        <div class="monogram">
+          <span class="m-d">Д</span>
+          <span class="m-o">О</span>
+          <span class="m-m">М</span>
         </div>
       </a>
 
@@ -446,9 +439,10 @@
       </nav>
 
       <div class="nav-right">
-        <button class="auth-btn" id="authBtn">Вход</button>
+        <!-- Кнопки теперь одинакового размера -->
+        <button class="btn-nav auth-btn" id="authBtn">Вход</button>
         
-        <button class="cart-btn" id="cartOpen">
+        <button class="btn-nav cart-btn" id="cartOpen">
           <span class="cart-text">Корзина</span>
           <span class="cart-count" id="cartCount">0</span>
         </button>
@@ -531,10 +525,10 @@
   <!-- ПОДВАЛ -->
   <footer>
     <div class="logo">
-      <div class="monogram-text">
-        <span class="letter-d">Д</span>
-        <span class="letter-o">О</span>
-        <span class="letter-m">М</span>
+      <div class="monogram">
+        <span class="m-d">Д</span>
+        <span class="m-o">О</span>
+        <span class="m-m">М</span>
       </div>
     </div>
     <p>Кофейня-кондитерская в Барнауле</p>
@@ -618,7 +612,7 @@
       localStorage.setItem('dom_cart', JSON.stringify(cart));
       updateCartUI();
       const cartBtn = document.querySelector('.cart-btn');
-      cartBtn.style.transform = 'scale(1.1)';
+      cartBtn.style.transform = 'scale(1.05)';
       setTimeout(() => cartBtn.style.transform = 'scale(1)', 200);
     };
 
