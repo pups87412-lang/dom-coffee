@@ -6,6 +6,7 @@
   <title>ДОМ — кофейня-кондитерская в Барнауле</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Шрифты -->
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     /* ===== БАЗА ===== */
@@ -68,14 +69,14 @@
     .nav-wrap {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 10px 24px;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between; 
       position: relative;
     }
 
-    /* ===== ЛОГОТИП ===== */
+    /* ===== ИДЕАЛЬНЫЙ ПРЕМИАЛЬНЫЙ ТЕКСТОВЫЙ ЛОГОТИП ===== */
     .logo {
       display: flex;
       align-items: center;
@@ -84,11 +85,19 @@
       padding-left: 10px; 
     }
     
-    .logo-img {
-      height: 55px;
-      width: auto;
-      object-fit: contain;
-      filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.1)); 
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 6px; /* Широкое расстояние для премиальности */
+      color: var(--espresso);
+      text-transform: uppercase;
+      line-height: 1;
+      text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8); /* Легкий объем */
+      transition: color 0.3s ease;
+    }
+    .logo:hover .logo-text {
+      color: var(--caramel); /* Красиво меняет цвет при наведении */
     }
 
     /* ===== ЦЕНТРАЛЬНОЕ МЕНЮ ===== */
@@ -371,11 +380,11 @@
       .burger { display: flex; }
       .cart-btn { display: none; } 
       .auth-btn { padding: 0 16px; height: 34px; font-size: 0.85rem; }
-      .logo-img { height: 45px; }
+      .logo-text { font-size: 1.5rem; letter-spacing: 4px; }
     }
     @media (max-width: 540px) {
       .nav-wrap { padding: 10px 16px; }
-      .logo-img { height: 40px; }
+      .logo-text { font-size: 1.3rem; letter-spacing: 3px; }
       .hero { padding: 70px 16px 50px; }
       .section-inner { padding: 56px 16px; }
       .gallery-grid { grid-template-columns: 1fr; }
@@ -392,9 +401,9 @@
   <header>
     <div class="nav-wrap">
       
-      <!-- ТУТ ТЕПЕРЬ image.png -->
+      <!-- ПРОСТО КРАСИВЫЙ ТЕКСТ ДОМ -->
       <a href="#" class="logo">
-        <img src="image.png" alt="ДОМ" class="logo-img">
+        <span class="logo-text">ДОМ</span>
       </a>
 
       <nav class="nav-center">
@@ -452,8 +461,7 @@
   <!-- ПОДВАЛ -->
   <footer>
     <div class="logo">
-      <!-- И ТУТ ТОЖЕ image.png -->
-      <img src="image.png" alt="ДОМ" class="logo-img" style="height: 50px;">
+      <span class="logo-text">ДОМ</span>
     </div>
     <p>Кофейня-кондитерская в Барнауле</p>
     <p>+7 (961) 986-66-60</p>
