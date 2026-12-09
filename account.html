@@ -259,7 +259,7 @@
     <p>+7 (913) 221-89-80</p>
   </footer>
 
-  <!-- МОДАЛКИ (все с крестиками) -->
+  <!-- МОДАЛКИ -->
   <div class="modal-overlay" id="errorModal">
     <div class="modal-card">
       <button class="modal-close" onclick="closeModal('errorModal')">×</button>
@@ -624,23 +624,35 @@
       catch (error) { showError('Не удалось выйти.'); }
     }
 
-    // 10. АВТОРИЗАЦИЯ
+    // 10. АВТОРИЗАЦИЯ (ИСПРАВЛЕНО ОТ ПУСТЫХ ПРОФИЛЕЙ)
     auth.onAuthStateChanged(async (user) => {
       if (user) {
-        document.getElementById('guestView').classList.add('hidden');
-        document.getElementById('authView').classList.remove('hidden');
         try {
           const userDoc = await db.collection('users').doc(user.uid).get();
-          if (userDoc.exists) {
-            const data = userDoc.data();
-            document.getElementById('userDisplayName').textContent = data.name || 'Пользователь';
-            document.getElementById('userAvatar').textContent = (data.name || '?')[0].toUpperCase();
-            document.getElementById('profileName').textContent = data.name || '—';
-            document.getElementById('profileSurname').textContent = data.surname || '—';
-            document.getElementById('profilePhone').textContent = data.phone || '—';
-            document.getElementById('profileEmail').textContent = data.realEmail || data.email || user.email || '—';
+          
+          // Если документа нет ИЛИ в нём нет имени — значит, это "битый" аккаунт
+          if (!userDoc.exists || !userDoc.data().name) {
+            console.warn('Битый аккаунт, разлогиниваем...');
+            await auth.signOut();
+            return; // Выходим, экран переключится на гостевой
           }
-        } catch (e) { console.error(e); }
+
+          // Если всё ок — показываем кабинет
+          document.getElementById('guestView').classList.add('hidden');
+          document.getElementById('authView').classList.remove('hidden');
+
+          const data = userDoc.data();
+          document.getElementById('userDisplayName').textContent = data.name || 'Пользователь';
+          document.getElementById('userAvatar').textContent = (data.name || '?')[0].toUpperCase();
+          document.getElementById('profileName').textContent = data.name || '—';
+          document.getElementById('profileSurname').textContent = data.surname || '—';
+          document.getElementById('profilePhone').textContent = data.phone || '—';
+          document.getElementById('profileEmail').textContent = data.realEmail || data.email || user.email || '—';
+
+        } catch (e) {
+          console.error('Ошибка загрузки профиля:', e);
+          await auth.signOut();
+        }
       } else {
         document.getElementById('guestView').classList.remove('hidden');
         document.getElementById('authView').classList.add('hidden');
