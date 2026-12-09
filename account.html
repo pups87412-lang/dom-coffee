@@ -205,6 +205,39 @@
       background: rgba(193,154,107,0.06);
     }
 
+    /* ===== КНОПКА GOOGLE (премиум) ===== */
+    .btn-google {
+      width: 100%;
+      padding: 14px 24px;
+      border: 1.5px solid var(--silver);
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--espresso);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-google:hover {
+      border-color: var(--caramel);
+      background: rgba(193,154,107,0.06);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(59,47,47,0.08);
+    }
+
+    .btn-google svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
     .link-text {
       color: var(--caramel);
       font-size: 0.9rem;
@@ -443,6 +476,24 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
+    /* ===== РАЗДЕЛИТЕЛЬ ===== */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0 4px;
+      color: #B8AEAE;
+      font-size: 0.8rem;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--silver);
+    }
+
     /* ===== АДАПТИВ ===== */
     @media (max-width: 600px) {
       .account-container { padding: 24px 16px 60px; }
@@ -479,8 +530,8 @@
   <!-- ===== МОДАЛКА: ВХОД / РЕГИСТРАЦИЯ ПО НОМЕРУ ===== -->
   <div class="modal-overlay" id="authModal">
     <div class="modal-card">
-      <h3 id="authModalTitle">Вход по номеру</h3>
-      <p id="authModalSubtitle">Введите номер и пароль, чтобы войти в личный кабинет.</p>
+      <h3 id="authModalTitle">Вход в аккаунт</h3>
+      <p id="authModalSubtitle">Войдите по номеру телефона или через Google.</p>
 
       <div class="field">
         <label>Номер телефона</label>
@@ -509,11 +560,22 @@
 
       <button class="btn-primary" id="authSubmitBtn" onclick="handleAuthSubmit()">Войти</button>
       <button class="btn-secondary" onclick="toggleRegisterMode()" id="toggleModeBtn">У меня ещё нет аккаунта</button>
+
+      <div class="divider">или</div>
+
+      <!-- Кнопка Google (премиум) -->
+      <button class="btn-google" onclick="signInWithGoogle()">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+        </svg>
+        Войти через Google
+      </button>
+
       <p class="text-center mt-20">
         <span class="link-text" onclick="openResetModal()">Забыли пароль?</span>
-      </p>
-      <p class="text-center mt-20">
-        <span class="link-text" onclick="closeModal('authModal'); signInWithGoogle();">Войти через Google</span>
       </p>
     </div>
   </div>
@@ -532,10 +594,8 @@
       <button class="btn-primary" id="resetSubmitBtn" onclick="handleResetPassword()">Отправить письмо</button>
       <button class="btn-secondary" onclick="closeModal('resetModal')">Отмена</button>
 
-      <!-- Таймер повторной отправки -->
       <p class="timer-text" id="resetTimerText"></p>
 
-      <!-- Подсказка "Письмо не приходит?" -->
       <span class="help-toggle" id="helpToggle" onclick="toggleHelpBox()">
         Письмо не приходит? <span class="arrow">▾</span>
       </span>
@@ -576,8 +636,8 @@
         <p style="color: #8A7E7E; margin-bottom: 28px; max-width: 320px; margin-left: auto; margin-right: auto;">
           Чтобы оформлять заказы, сохранять любимые десерты и управлять профилем.
         </p>
-        <button class="btn-primary" style="max-width: 280px; margin: 0 auto 12px;" onclick="openModal('authModal')">Войти по номеру</button>
-        <button class="btn-secondary" style="max-width: 280px; margin: 0 auto;" onclick="signInWithGoogle()">Войти через Google</button>
+        <!-- ОДНА КНОПКА, ОТКРЫВАЕТ ОКНО ВЫБОРА -->
+        <button class="btn-primary" style="max-width: 280px; margin: 0 auto;" onclick="openAuthModal()">Войти</button>
       </div>
     </div>
 
@@ -700,7 +760,16 @@
     }
 
     // ============================================================
-    // 3. ВХОД / РЕГИСТРАЦИЯ ПО НОМЕРУ
+    // 3. ОТКРЫТИЕ ОКНА ВЫБОРА ВХОДА
+    // ============================================================
+    function openAuthModal() {
+      // Сбрасываем режим на "вход" при открытии
+      if (isRegisterMode) toggleRegisterMode();
+      openModal('authModal');
+    }
+
+    // ============================================================
+    // 4. ВХОД / РЕГИСТРАЦИЯ ПО НОМЕРУ
     // ============================================================
     let isRegisterMode = false;
 
@@ -720,8 +789,8 @@
         toggleBtn.textContent = 'У меня уже есть аккаунт';
       } else {
         regFields.classList.add('hidden');
-        title.textContent = 'Вход по номеру';
-        subtitle.textContent = 'Введите номер и пароль, чтобы войти.';
+        title.textContent = 'Вход в аккаунт';
+        subtitle.textContent = 'Войдите по номеру телефона или через Google.';
         submitBtn.textContent = 'Войти';
         toggleBtn.textContent = 'У меня ещё нет аккаунта';
       }
@@ -797,7 +866,7 @@
     }
 
     // ============================================================
-    // 4. СБРОС ПАРОЛЯ ПО EMAIL (с таймером 60 сек)
+    // 5. СБРОС ПАРОЛЯ ПО EMAIL (с таймером 60 сек)
     // ============================================================
     let resetTimerInterval = null;
     let resetCooldown = 0;
@@ -805,7 +874,6 @@
     function openResetModal() {
       closeModal('authModal');
       openModal('resetModal');
-      // Сбрасываем таймер при открытии
       resetCooldown = 0;
       clearInterval(resetTimerInterval);
       document.getElementById('resetTimerText').textContent = '';
@@ -837,8 +905,6 @@
         showSuccess('Письмо отправлено! Проверьте почту (и папку «Спам»).');
         closeModal('resetModal');
         document.getElementById('resetEmail').value = '';
-
-        // Запускаем таймер 60 секунд
         startResetCooldown();
 
       } catch (error) {
@@ -878,7 +944,7 @@
     }
 
     // ============================================================
-    // 5. GOOGLE ВХОД
+    // 6. GOOGLE ВХОД
     // ============================================================
     async function signInWithGoogle() {
       const provider = new firebase.auth.GoogleAuthProvider();
@@ -897,6 +963,7 @@
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
           });
         }
+        closeModal('authModal');
       } catch (error) {
         console.error('Google error:', error);
         if (error.code === 'auth/popup-closed-by-user') return;
@@ -905,7 +972,7 @@
     }
 
     // ============================================================
-    // 6. ВЫХОД
+    // 7. ВЫХОД
     // ============================================================
     async function signOut() {
       try {
@@ -917,7 +984,7 @@
     }
 
     // ============================================================
-    // 7. ОТСЛЕЖИВАНИЕ СОСТОЯНИЯ АВТОРИЗАЦИИ
+    // 8. ОТСЛЕЖИВАНИЕ СОСТОЯНИЯ АВТОРИЗАЦИИ
     // ============================================================
     auth.onAuthStateChanged(async (user) => {
       if (user) {
@@ -945,7 +1012,7 @@
     });
 
     // ============================================================
-    // 8. ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК
+    // 9. ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК
     // ============================================================
     function switchTab(tabName, btnEl) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
