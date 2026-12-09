@@ -8,17 +8,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
+    /* ===== БАЗА ===== */
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root { --pearl: #F8F6F2; --silver-light: #E8E6E1; --silver: #B8B5AE; --silver-dark: #9A968E; --espresso: #3B2F2F; --caramel: #C19A6B; --text-soft: #7A7670; --white: #FFFFFF; --shadow: 0 8px 32px rgba(59, 47, 47, 0.06); --shadow-hover: 0 16px 48px rgba(59, 47, 47, 0.12); --radius: 20px; }
+    :root { --pearl: #F8F6F2; --silver-light: #E8E6E1; --silver: #B8B5AE; --silver-dark: #9A968E; --espresso: #3B2F2F; --caramel: #C19A6B; --text-soft: #7A7670; --white: #FFFFFF; --shadow: 0 8px 32px rgba(59, 47, 47, 0.06); --shadow-hover: 0 16px 48px rgba(59, 47, 47, 0.12); --radius: 20px; --error: #C0392B; }
     body { font-family: 'Inter', sans-serif; background: var(--pearl); color: var(--espresso); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
     h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 600; line-height: 1.15; }
     a { text-decoration: none; color: inherit; }
     button { font-family: inherit; cursor: pointer; border: none; background: none; }
     img { max-width: 100%; display: block; }
 
+    /* ===== ФОН ===== */
     .liquid-silver { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 100% 80% at 20% 10%, rgba(184, 181, 174, 0.28), transparent 60%), radial-gradient(ellipse 90% 70% at 80% 30%, rgba(232, 230, 225, 0.45), transparent 60%), radial-gradient(ellipse 80% 90% at 50% 90%, rgba(184, 181, 174, 0.22), transparent 60%); animation: silverFlow 11s infinite alternate; }
     @keyframes silverFlow { 0% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.1) translate(-3%, 2%); opacity: 1; } 100% { transform: scale(1.05) translate(3%, -2%); opacity: 0.85; } }
 
+    /* ===== ШАПКА ===== */
     header { position: sticky; top: 0; z-index: 100; background: rgba(248, 246, 242, 0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(184, 181, 174, 0.25); }
     .nav-wrap { max-width: 1300px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; position: relative; }
     .logo { display: flex; align-items: center; padding-left: 10px; }
@@ -48,17 +51,19 @@
     .burger.active span:nth-child(2) { opacity: 0; }
     .burger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-    .mobile-menu { position: fixed; top: 0; right: -100%; width: 78%; max-width: 340px; height: 100vh; background: var(--pearl); z-index: 150; padding: 90px 32px 32px; transition: right 0.4s; display: flex; flex-direction: column; gap: 8px; }
+    .mobile-menu { position: fixed; top: 0; right: -100%; width: 78%; max-width: 340px; height: 100vh; background: var(--pearl); z-index: 150; padding: 90px 32px 32px; transition: right 0.45s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; gap: 8px; }
     .mobile-menu.open { right: 0; }
     .mobile-menu a { font-family: 'Playfair Display', serif; font-size: 1.4rem; padding: 14px 0; border-bottom: 1px solid rgba(193, 154, 107, 0.2); }
     .mobile-auth-btn { margin-top: 24px; width: 100%; padding: 16px; background: var(--espresso); color: var(--white) !important; border-radius: 50px; font-family: 'Inter', sans-serif; font-size: 1rem !important; font-weight: 600; text-align: center; border: none; justify-content: center; display: block; }
     .overlay { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.4); backdrop-filter: blur(4px); z-index: 140; opacity: 0; pointer-events: none; transition: 0.3s; }
     .overlay.show { opacity: 1; pointer-events: auto; }
 
+    /* ===== HERO ===== */
     .page-header { padding: 80px 24px 40px; text-align: center; position: relative; z-index: 1; }
     .page-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 5rem); color: var(--espresso); margin-bottom: 16px; letter-spacing: 2px; text-transform: uppercase; }
     .page-sub { color: var(--text-soft); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
 
+    /* ===== КОНТРОЛЫ ===== */
     .controls-bar { position: sticky; top: 80px; z-index: 90; background: rgba(248, 246, 242, 0.95); backdrop-filter: blur(10px); padding: 24px 0; border-bottom: 1px solid rgba(184, 181, 174, 0.15); margin-bottom: 40px; }
     .controls-inner { max-width: 1300px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 20px; }
     .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
@@ -78,29 +83,32 @@
     .custom-option:hover { background: var(--pearl); color: var(--espresso); }
     .custom-option.selected { color: var(--espresso); font-weight: 600; background: rgba(193, 154, 107, 0.1); }
 
+    /* ===== СЕТКА ТОВАРОВ ===== */
     .menu-container { max-width: 1300px; margin: 0 auto; padding: 0 24px 80px; position: relative; z-index: 1; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
     
-    .card { background: var(--white); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); border: 1px solid rgba(193, 154, 107, 0.15); transition: transform 0.4s, box-shadow 0.4s; display: flex; flex-direction: column; opacity: 0; transform: translateY(30px); animation: cardAppear 0.6s forwards; position: relative; }
+    .card { background: var(--white); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); border: 1px solid rgba(193, 154, 107, 0.15); transition: transform 0.4s, box-shadow 0.4s; display: flex; flex-direction: column; opacity: 0; transform: translateY(30px); animation: cardAppear 0.6s forwards; position: relative; cursor: pointer; overflow: hidden; }
     @keyframes cardAppear { to { opacity: 1; transform: translateY(0); } }
     .card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); border-color: rgba(193, 154, 107, 0.4); }
-    .card-emoji { font-size: 3rem; margin-bottom: 16px; }
+    .card-emoji { font-size: 3rem; margin-bottom: 16px; transition: transform 0.3s; }
+    .card:hover .card-emoji { transform: scale(1.1) rotate(5deg); }
     .card-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; color: var(--espresso); }
     .card-desc { color: var(--text-soft); font-size: 0.9rem; flex: 1; margin-bottom: 20px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .card-bottom { display: flex; justify-content: space-between; align-items: center; }
     .card-price { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600; color: var(--caramel); }
     
     .card-action { position: relative; height: 36px; display: flex; align-items: center; }
-    .btn-add { background: var(--pearl); padding: 8px 16px; border-radius: 50px; font-weight: 600; font-size: 0.85rem; color: var(--espresso); transition: all 0.3s; opacity: 1; visibility: visible; }
+    .btn-add { background: var(--pearl); padding: 8px 16px; border-radius: 50px; font-weight: 600; font-size: 0.85rem; color: var(--espresso); transition: all 0.3s; opacity: 1; visibility: visible; z-index: 2; }
     .btn-add:hover { background: var(--espresso); color: var(--white); }
     
-    .card-qty { display: none; align-items: center; gap: 10px; background: var(--pearl); padding: 4px; border-radius: 50px; border: 1px solid rgba(193, 154, 107, 0.2); position: absolute; right: 0; }
+    .card-qty { display: none; align-items: center; gap: 10px; background: var(--pearl); padding: 4px; border-radius: 50px; border: 1px solid rgba(193, 154, 107, 0.2); position: absolute; right: 0; z-index: 2; }
     .card-qty.active { display: flex; animation: popIn 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
     @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
     .qty-btn-sm { width: 28px; height: 28px; border-radius: 50%; background: var(--white); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 600; color: var(--espresso); box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: background 0.2s; }
     .qty-btn-sm:hover { background: var(--espresso); color: var(--white); }
     .qty-val-sm { font-weight: 600; font-size: 0.95rem; min-width: 16px; text-align: center; }
 
+    /* ===== КОРЗИНА ===== */
     .cart-sidebar-overlay { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.4); backdrop-filter: blur(8px); z-index: 350; opacity: 0; pointer-events: none; transition: opacity 0.4s; }
     .cart-sidebar-overlay.show { opacity: 1; pointer-events: auto; }
     
@@ -128,12 +136,36 @@
 
     .checkout-form { display: none; margin-top: 20px; animation: fadeIn 0.4s; }
     .checkout-form.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     .form-group { margin-bottom: 16px; }
     .form-group label { display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 8px; color: var(--espresso); }
     .form-control { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(193, 154, 107, 0.3); font-family: inherit; font-size: 1rem; background: var(--white); outline: none; transition: border-color 0.3s; }
     .form-control:focus { border-color: var(--espresso); }
+
+    /* ===== МОДАЛЬНОЕ ОКНО ТОВАРА ===== */
+    .product-modal { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 1000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0.4s ease; padding: 20px; }
+    .product-modal.show { opacity: 1; visibility: visible; }
     
+    .product-modal-content { background: var(--white); border-radius: 24px; padding: 40px; max-width: 600px; width: 100%; box-shadow: 0 24px 64px rgba(0,0,0,0.2); position: relative; transform: translateY(30px) scale(0.95); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); max-height: 90vh; overflow-y: auto; }
+    .product-modal.show .product-modal-content { transform: translateY(0) scale(1); }
+    
+    .close-product-modal { position: absolute; top: 20px; right: 20px; width: 40px; height: 40px; border-radius: 50%; background: var(--pearl); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: var(--text-soft); cursor: pointer; transition: all 0.3s; }
+    .close-product-modal:hover { background: #E8C4C4; color: #C0392B; transform: rotate(90deg); }
+    
+    .modal-product-emoji { font-size: 5rem; text-align: center; margin-bottom: 24px; }
+    .modal-product-title { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--espresso); margin-bottom: 12px; text-align: center; }
+    .modal-product-price { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 600; color: var(--caramel); text-align: center; margin-bottom: 24px; }
+    
+    .modal-product-section { margin-bottom: 24px; }
+    .modal-product-section h4 { font-size: 1.1rem; font-weight: 600; color: var(--espresso); margin-bottom: 8px; border-bottom: 1px solid var(--silver-light); padding-bottom: 8px; }
+    .modal-product-section p { color: var(--text-soft); font-size: 0.95rem; line-height: 1.7; }
+    .modal-product-section ul { list-style-type: none; padding-left: 0; }
+    .modal-product-section li { color: var(--text-soft); font-size: 0.95rem; margin-bottom: 6px; padding-left: 20px; position: relative; }
+    .modal-product-section li::before { content: '•'; color: var(--caramel); font-size: 1.2rem; position: absolute; left: 0; top: -2px; }
+
+    .modal-add-btn { width: 100%; padding: 16px; background: var(--espresso); color: var(--white); border-radius: 50px; font-size: 1.1rem; font-weight: 600; transition: background 0.3s; margin-top: 12px; }
+    .modal-add-btn:hover { background: #2A2121; }
+
+    /* ===== УВЕДОМЛЕНИЯ ===== */
     .toast-overlay, .warning-modal, .auth-prompt-modal { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.5); backdrop-filter: blur(8px); z-index: 600; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s; }
     .toast-overlay.show, .warning-modal.show, .auth-prompt-modal.show { opacity: 1; pointer-events: auto; }
     .toast-box, .warning-box, .auth-prompt-box { background: var(--white); border-radius: 24px; padding: 32px; width: 90%; max-width: 400px; text-align: center; transform: scale(0.9); transition: transform 0.4s; box-shadow: 0 20px 50px rgba(0,0,0,0.15); }
@@ -149,6 +181,7 @@
     .toast-btn-secondary, .warning-btn-close, .auth-btn-secondary { width: 100%; padding: 14px; background: var(--pearl); color: var(--espresso); border-radius: 50px; font-weight: 600; transition: background 0.3s; }
     .toast-btn-secondary:hover, .warning-btn-close:hover, .auth-btn-secondary:hover { background: var(--silver-light); }
 
+    /* ===== ЧЕК ===== */
     .receipt-modal { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.7); backdrop-filter: blur(12px); z-index: 700; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s; }
     .receipt-modal.show { opacity: 1; pointer-events: auto; }
     .receipt-content { background: var(--white); border-radius: 24px; padding: 40px; max-width: 400px; width: 90%; text-align: center; transform: scale(0.9); transition: transform 0.4s; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
@@ -162,7 +195,7 @@
 
     @media (max-width: 1024px) { .nav-center { display: none; } .burger { display: flex; } .auth-btn { display: none; } }
     @media (max-width: 900px) { .controls-bar { top: 65px; padding: 16px 0; } .sort-wrap { justify-content: stretch; } .custom-select { width: 100%; } }
-    @media (max-width: 540px) { .nav-wrap { padding: 10px 16px; } .logo-img-wrapper { width: 45px; height: 45px; } .page-title { font-size: 2.5rem; } .cart-sidebar { max-width: 100%; } }
+    @media (max-width: 540px) { .nav-wrap { padding: 10px 16px; } .logo-img-wrapper { width: 45px; height: 45px; } .page-title { font-size: 2.5rem; } .cart-sidebar { max-width: 100%; } .product-modal-content { padding: 24px; } }
   </style>
 </head>
 <body>
@@ -201,10 +234,11 @@
     <div class="controls-inner">
       <div class="filters" id="filters">
         <button class="filter-btn active" data-filter="all">Всё меню</button>
+        <button class="filter-btn" data-filter="cakes">Торты</button>
+        <button class="filter-btn" data-filter="bento">Бенто</button>
+        <button class="filter-btn" data-filter="desserts">Десерты</button>
         <button class="filter-btn" data-filter="breakfast">Завтраки</button>
         <button class="filter-btn" data-filter="main">Основное</button>
-        <button class="filter-btn" data-filter="dessert">Десерты</button>
-        <button class="filter-btn" data-filter="cakes">Торты</button>
         <button class="filter-btn" data-filter="drinks">Напитки</button>
       </div>
       
@@ -228,6 +262,14 @@
     <div class="grid" id="menuGrid"></div>
   </div>
 
+  <!-- МОДАЛЬНОЕ ОКНО ТОВАРА -->
+  <div class="product-modal" id="productModal">
+    <div class="product-modal-content" id="productModalContent">
+      <!-- Сюда будет вставляться содержимое -->
+    </div>
+  </div>
+
+  <!-- КОРЗИНА -->
   <div class="cart-sidebar-overlay" id="cartOverlay"></div>
   <div class="cart-sidebar" id="cartSidebar">
     <div class="cart-header">
@@ -263,6 +305,7 @@
     </div>
   </div>
 
+  <!-- УВЕДОМЛЕНИЯ -->
   <div class="toast-overlay" id="toastOverlay">
     <div class="toast-box">
       <div class="toast-icon">🛒</div>
@@ -306,17 +349,20 @@
       <button class="btn-close-receipt" onclick="closeReceipt()">Отлично</button>
     </div>
   </div>
-
-  <!-- FIREBASE -->
+    <!-- FIREBASE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
     import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-    const firebaseConfig = { apiKey: "AIzaSyDcI0MxExksdIi6oz5BvDaHn5Exim-AgEI", authDomain: "dom-coffee.firebaseapp.com", projectId: "dom-coffee", storageBucket: "dom-coffee.firebasestorage.app", messagingSenderId: "323210559263", appId: "1:323210559263:web:b0605e6e409db00debba2a" };
-    const app = initializeApp(firebaseConfig); const auth = getAuth(app);
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
-    const authBtn = document.getElementById('authBtn'); const mobileAuthBtn = document.getElementById('mobileAuthBtn');
+    const firebaseConfig = { apiKey: "AIzaSyDcI0MxExksdIi6oz5BvDaHn5Exim-AgEI", authDomain: "dom-coffee.firebaseapp.com", projectId: "dom-coffee", storageBucket: "dom-coffee.firebasestorage.app", messagingSenderId: "323210559263", appId: "1:323210559263:web:b0605e6e409db00debba2a" };
+    const app = initializeApp(firebaseConfig); 
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const authBtn = document.getElementById('authBtn'); 
+    const mobileAuthBtn = document.getElementById('mobileAuthBtn');
     
-    // ВСЕГДА ведём на страницу входа, никакого автоматического Google
     function handleLogin(e) { 
       if (e) e.preventDefault(); 
       window.location.href = 'account.html'; 
@@ -340,20 +386,112 @@
 
   <!-- ЛОГИКА МЕНЮ -->
   <script>
+    // ============================================================
+    // 1. БАЗА ТОВАРОВ (ВСЕ ИЗ ТВОЕГО СПИСКА)
+    // ============================================================
     const products = [
-      { id: 1, category: 'breakfast', emoji: '🍳', title: 'Завтрак сытный старт', price: 490, desc: 'Идеальное начало дня.' },
-      { id: 2, category: 'breakfast', emoji: '🥣', title: 'Каша овсяная', price: 210, desc: 'С бананом и карамелью.' },
-      { id: 3, category: 'breakfast', emoji: '🥞', title: 'Сырники', price: 400, desc: 'Домашние с ягодным соусом.' },
-      { id: 4, category: 'main', emoji: '🥗', title: 'Поке с лососем', price: 680, desc: 'Слабосолёный лосось и авокадо.' },
-      { id: 5, category: 'main', emoji: '🍝', title: 'Паста Карбонара', price: 500, desc: 'Сливочная нежность и бекон.' },
-      { id: 6, category: 'dessert', emoji: '🍰', title: 'Красный бархат', price: 390, desc: 'Кусочек классики.' },
-      { id: 7, category: 'dessert', emoji: '🍫', title: 'Дубайский шоколад', price: 650, desc: 'Плитка 70гр.' },
-      { id: 8, category: 'cakes', emoji: '🎂', title: 'Торт БОМБА', price: 5500, desc: 'Вес ~1.8кг с молоточком.' },
-      { id: 9, category: 'drinks', emoji: '☕', title: 'Капучино', price: 200, desc: 'Классический кофе.' }
+      // ТОРТЫ
+      { id: 1, category: 'cakes', emoji: '🎂', title: 'Торт на заказ', price: 2500, desc: 'Минимальный заказ от 2 кг. Начинка и оформление на выбор.', 
+        fullDesc: 'Минимальный заказ от 2-х кг. 2500₽/кг. Заказ принимается минимум за 3 дня*. Свадебные торты 2500₽/кг заказ принимается минимум за 14 дней. Начинка и оформление на выбор и любой вкус.',
+        ingredients: ['Сникерс', 'Красный бархат', 'Манго-маракуйя', 'Ваниль-клубника', 'Вишня-шоколад', 'Баноффипай', 'Киндер', 'Наполеон', 'Медовик', 'Молочная девочка', 'Карамельная девочка', 'Милка'] },
+      { id: 2, category: 'cakes', emoji: '💣', title: 'Торт БОМБА', price: 5500, desc: 'Вес ~1.8-1.9кг. В подарок молоточек и бенгальская свеча.', 
+        fullDesc: 'Вес изделия ~1,8-1,9кг. В подарок идет молоточек и бенгальская свеча. Топпер считается отдельно, как доп.плата. Заказ принимается минимум за 3 дня.',
+        ingredients: ['Сникерс', 'Красный бархат', 'Манго-маракуйя', 'Ваниль-клубника', 'Вишня-шоколад', 'Рафаэло', 'Ферреро', 'Тирамису', 'Молочная девочка', 'Медовик', 'Наполеон'] },
+      
+      // БЕНТО
+      { id: 3, category: 'bento', emoji: '🍰', title: 'Бенто торт', price: 1500, desc: 'Мини 500гр от 1500₽. Средний 750гр от 2000₽. Большой 1000гр от 2700₽.', 
+        fullDesc: 'Бенто-торт Мини 500гр от 1500₽, Средний 750гр от 2000₽, Большой 1000гр от 2700₽. Можем изготовить бенто-торт за 15 минут*. У нас всегда есть заготовки и нужные ингредиенты.',
+        ingredients: ['Сникерс', 'Красный бархат', 'Ваниль-клубника', 'Манго-маракуйя', 'Тирамису', 'Вишня-шоколад'] },
+
+      // КОРПУСНЫЕ ПИРОЖНЫЕ
+      { id: 4, category: 'desserts', emoji: '🥭', title: 'Корпусное пирожное Манго', price: 400, desc: 'Нежное пирожное с тропическим вкусом.', fullDesc: 'Корпусное пирожное Манго. Изысканный десерт с ярким тропическим вкусом.', ingredients: ['Манго', 'Сливки', 'Бисквит'] },
+      { id: 5, category: 'desserts', emoji: '🍌', title: 'Корпусное пирожное Банан', price: 400, desc: 'Классика с бананом.', fullDesc: 'Корпусное пирожное Банан. Нежный десерт с насыщенным банановым вкусом.', ingredients: ['Банан', 'Сливки', 'Бисквит'] },
+      { id: 6, category: 'desserts', emoji: '🍒', title: 'Корпусное пирожное Вишня', price: 400, desc: 'Вишневая начинка.', fullDesc: 'Корпусное пирожное Вишня. Сочетание кислинки и сладости.', ingredients: ['Вишня', 'Сливки', 'Бисквит'] },
+      { id: 7, category: 'desserts', emoji: '🍐', title: 'Корпусное пирожное Груша', price: 400, desc: 'Грушевый десерт.', fullDesc: 'Корпусное пирожное Груша. Легкий и свежий вкус.', ingredients: ['Груша', 'Сливки', 'Бисквит'] },
+      { id: 8, category: 'desserts', emoji: '🍓', title: 'Корпусное пирожное Малина', price: 400, desc: 'Малиновый вкус.', fullDesc: 'Корпусное пирожное Малина. Яркий ягодный вкус.', ingredients: ['Малина', 'Сливки', 'Бисквит'] },
+      { id: 9, category: 'desserts', emoji: '☕', title: 'Корпусное пирожное Кофе', price: 400, desc: 'Кофейный десерт.', fullDesc: 'Корпусное пирожное Кофе. Для любителей кофейных ноток.', ingredients: ['Кофе', 'Сливки', 'Бисквит'] },
+      { id: 10, category: 'desserts', emoji: '🌿', title: 'Корпусное пирожное Фисташка', price: 400, desc: 'Фисташковый вкус.', fullDesc: 'Корпусное пирожное Фисташка. Ореховая нежность.', ingredients: ['Фисташка', 'Сливки', 'Бисквит'] },
+      { id: 11, category: 'desserts', emoji: '🍋', title: 'Корпусное пирожное Лимон', price: 400, desc: 'Лимонная свежесть.', fullDesc: 'Корпусное пирожное Лимон. Освежающий цитрусовый вкус.', ingredients: ['Лимон', 'Сливки', 'Бисквит'] },
+      { id: 12, category: 'desserts', emoji: '🫐', title: 'Корпусное пирожное Черника', price: 400, desc: 'Черничный десерт.', fullDesc: 'Корпусное пирожное Черника. Насыщенный ягодный вкус.', ingredients: ['Черника', 'Сливки', 'Бисквит'] },
+      { id: 13, category: 'desserts', emoji: '🍓', title: 'Корпусное пирожное Клубника', price: 400, desc: 'Клубничный вкус.', fullDesc: 'Корпусное пирожное Клубника. Сладкая и сочная клубника.', ingredients: ['Клубника', 'Сливки', 'Бисквит'] },
+
+      // БАБЛ ТИ
+      { id: 14, category: 'drinks', emoji: '🥥', title: 'Бабл-ти Баунти', price: 320, desc: 'Кокосовый крем и молочный шоколад.', fullDesc: 'Погрузитесь в мир тропического наслаждения с Баунти — нежный кокосовый крем, заключённый в хрустящую оболочку из молочного шоколада.', ingredients: ['Кокос', 'Молочный шоколад', 'Тapioka'] },
+      { id: 15, category: 'drinks', emoji: '🥭', title: 'Бабл-ти Манго персик', price: 320, desc: 'Тропическое наслаждение.', fullDesc: 'Погрузитесь в мир тропического наслаждения с бабл ти манго - персик, где сочные ноты манго нежно переплетаются с сладостью персика.', ingredients: ['Манго', 'Персик', 'Тapioka'] },
+      { id: 16, category: 'drinks', emoji: '🍵', title: 'Бабл-ти Матча ягоды', price: 350, desc: 'Насыщенный вкус матчи и ягод.', fullDesc: 'Матча - ягода — это маленькое чудо природы, которое объединяет в себе насыщенный вкус и богатство полезных веществ.', ingredients: ['Матча', 'Ягоды', 'Тapioka'] },
+      { id: 17, category: 'drinks', emoji: '🍰', title: 'Бабл-ти Ягодный чизкейк', price: 390, desc: 'Сливочная текстура и свежие ягоды.', fullDesc: 'Погрузитесь в мир нежного наслаждения с нашим ягодным чизкейком, где каждая ложка раскрывает гармонию сливочной текстуры и свежести сочных ягод.', ingredients: ['Сыр', 'Ягоды', 'Тapioka'] },
+
+      // ТОРТЫ КУСОЧКАМИ
+      { id: 18, category: 'cakes', emoji: '🍰', title: 'Наполеон (кусочек)', price: 390, desc: 'Классический Наполеон.', fullDesc: 'Кусочек классического торта Наполеон. Слоеное тесто и нежный крем.', ingredients: ['Тесто', 'Крем', 'Сгущенка'] },
+      { id: 19, category: 'cakes', emoji: '🍯', title: 'Медовик (кусочек)', price: 390, desc: 'Классический медовик.', fullDesc: 'Кусочек медовика. Ароматные медовые коржи и сметанный крем.', ingredients: ['Мед', 'Сметана', 'Мука'] },
+      { id: 20, category: 'cakes', emoji: '🍫', title: 'Красный бархат (кусочек)', price: 390, desc: 'С клубничным конфи и крем-чиз.', fullDesc: 'Сочные коржи, начинка клубничное конфи и сливочный крем-чиз.', ingredients: ['Клубника', 'Крем-чиз', 'Какао'] },
+      { id: 21, category: 'cakes', emoji: '🍫', title: 'Сникерс (кусочек)', price: 390, desc: 'Шоколадный торт Сникерс.', fullDesc: 'Кусочек торта Сникерс. Шоколадные коржи, карамель и арахис.', ingredients: ['Шоколад', 'Карамель', 'Арахис'] },
+      { id: 22, category: 'cakes', emoji: '🍰', title: 'Молочная девочка (кусочек)', price: 390, desc: 'Нежный молочный вкус.', fullDesc: 'Кусочек торта Молочная девочка. Легкий бисквит и сливочный крем.', ingredients: ['Молоко', 'Сливки', 'Бисквит'] },
+      { id: 23, category: 'cakes', emoji: '🍮', title: 'Карамельная девочка (кусочек)', price: 390, desc: 'С фирменной карамелью.', fullDesc: 'Встречайте "Карамельную девочку" — это не просто торт, а настоящее сладкое чудо с фирменной карамелью.', ingredients: ['Карамель', 'Бисквит', 'Сливки'] },
+
+      // ТОРТЫ К ЧАЮ
+      { id: 24, category: 'cakes', emoji: '🍫', title: 'Шоколад карамель (к чаю)', price: 1900, desc: 'Шоколадно-карамельный торт.', fullDesc: 'Торт к чаю Шоколад карамель. Насыщенный шоколадный вкус с карамелью.', ingredients: ['Шоколад', 'Карамель', 'Мука'] },
+      { id: 25, category: 'cakes', emoji: '🍓', title: 'Ягодный пломбир (к чаю)', price: 1800, desc: 'Сливочно-ягодный торт.', fullDesc: 'Торт к чаю Ягодный пломбир. Нежный сливочный вкус с ягодами.', ingredients: ['Сливки', 'Ягоды', 'Мука'] },
+
+      // ДЕСЕРТЫ
+      { id: 26, category: 'desserts', emoji: '🍪', title: 'Макаронс', price: 190, desc: 'Ассорти: манго, карамель, смородина, клубника, фисташка.', fullDesc: 'Макаронс всегда в наличии. Из макаронс можно собрать красивый набор!', ingredients: ['Миндаль', 'Сахар', 'Начинка на выбор'] },
+      { id: 27, category: 'desserts', emoji: '🍡', title: 'Моти', price: 230, desc: 'Ассорти: манго, карамель, смородина, клубника, фисташка, дубайский.', fullDesc: 'Моти всегда в наличии. Из моти можно собрать красивый набор!', ingredients: ['Рисовая мука', 'Начинка на выбор'] },
+      { id: 28, category: 'desserts', emoji: '🍬', title: 'Конфеты марципан', price: 150, desc: 'Пп-конфеты.', fullDesc: 'Пп-конфеты из марципана.', ingredients: ['Марципан'] },
+      { id: 29, category: 'desserts', emoji: '🍫', title: 'Дубайский шоколад', price: 650, desc: 'Плитка 70гр — 650₽. Батончик 90гр — 850₽.', fullDesc: 'Плитка 70гр — 650₽, Батончик 90гр — 850₽, Плитка 200гр — 2200₽ под заказ.', ingredients: ['Шоколад', 'Фисташковая паста', 'Тесто катаифи'] },
+      { id: 30, category: 'desserts', emoji: '🥐', title: 'Эклер', price: 290, desc: 'Шоколадный или клубничный.', fullDesc: 'Эклер. Заварное тесто и нежный крем.', ingredients: ['Заварное тесто', 'Крем'] },
+      { id: 31, category: 'desserts', emoji: '🍥', title: 'Меренговый рулет', price: 350, desc: 'Хрустящая меренга и крем.', fullDesc: 'Меренговый рулет. Легкий и воздушный десерт.', ingredients: ['Меренга', 'Крем'] },
+      { id: 32, category: 'desserts', emoji: '🍭', title: 'Кейкпопс', price: 150, desc: 'Десерт на палочке.', fullDesc: 'Кейкпопс. Бисквит и шоколадная глазурь.', ingredients: ['Бисквит', 'Шоколад'] },
+      { id: 33, category: 'desserts', emoji: '🥔', title: 'Шоколадная картошка', price: 240, desc: 'Классический десерт.', fullDesc: 'Шоколадная картошка. Печенье, какао и сгущенка.', ingredients: ['Печенье', 'Какао', 'Сгущенка'] },
+      { id: 34, category: 'desserts', emoji: '🍦', title: 'Вафельная трубочка', price: 250, desc: 'Легкие и хрустящие трубочки.', fullDesc: 'Легкие и хрустящие вафельные трубочки пленяют своим нежным ароматом.', ingredients: ['Вафли', 'Крем'] },
+      { id: 35, category: 'desserts', emoji: '🍦', title: 'Эскимо', price: 230, desc: 'Шоколадная корочка и бисквит.', fullDesc: 'Вдохновляющее прикосновение лета, застывшее в идеальных формах: каждое эскимо — это кусочек счастья.', ingredients: ['Шоколад', 'Бисквит'] },
+      { id: 36, category: 'desserts', emoji: '🥐', title: 'Эклер Клубничный', price: 250, desc: 'С клубничным кремом.', fullDesc: 'Погрузитесь в мир сладкого наслаждения с клубничным эклером.', ingredients: ['Заварное тесто', 'Клубничный крем'] },
+      { id: 37, category: 'desserts', emoji: '🥐', title: 'Эклер Шоколадный', price: 250, desc: 'С шоколадным кремом.', fullDesc: 'Эклер шоколадный — это изысканный десерт, приготовленный из легкого заварного теста.', ingredients: ['Заварное тесто', 'Шоколадный крем'] },
+      { id: 38, category: 'desserts', emoji: '🍫', title: 'Пирожное муссовое Сникерс', price: 400, desc: 'Шоколадный мусс и хрустящие орехи.', fullDesc: 'Пирожное муссовое Сникерс – это волшебный десерт, который сочетает в себе нежный шоколадный мусс и хрустящие орехи.', ingredients: ['Шоколадный мусс', 'Орехи', 'Карамель'] },
+
+      // ЗАВТРАКИ
+      { id: 39, category: 'breakfast', emoji: '🍳', title: 'Завтрак сытный старт', price: 490, desc: 'Идеальное начало дня.', fullDesc: 'Завтрак сытный старт. Идеальное начало дня.', ingredients: ['Яйца', 'Бекон', 'Тост', 'Овощи'] },
+      { id: 40, category: 'breakfast', emoji: '🥣', title: 'Каша овсяная с бананом и карамелью', price: 210, desc: 'Тёплая овсяная каша на молоке.', fullDesc: 'Тёплая овсяная каша, приготовленная на молоке, приобретает нежный сливочный вкус. Кусочки банана добавляют сладость, а карамель придаёт блюду карамельный аромат.', ingredients: ['Овсянка', 'Молоко', 'Банан', 'Карамель'] },
+      { id: 41, category: 'breakfast', emoji: '🥣', title: 'Каша рисовая с ягодами и фруктами', price: 300, desc: 'Рисовая каша на молоке с ягодами.', fullDesc: 'Начните свой день с полезного и вкусного завтрака — рисовой каши с ягодами и фруктами!', ingredients: ['Рис', 'Молоко', 'Клубника', 'Голубика', 'Яблоко'] },
+      { id: 42, category: 'breakfast', emoji: '🥞', title: 'СЫРНИКИ ДОМАШНИЕ с ягодным соусом', price: 400, desc: 'Домашние сырники.', fullDesc: 'Сырники домашние с ягодным соусом.', ingredients: ['Творог', 'Яйца', 'Мука', 'Ягодный соус'] },
+      { id: 43, category: 'breakfast', emoji: '🥔', title: 'Драники с яйцом пашот', price: 460, desc: 'Пышные драники с яйцом пашот.', fullDesc: 'Начните свой день с сытного и вкусного завтрака — пышных драников из картофеля, дополненных нежной сметаной и ароматным сырным соусом.', ingredients: ['Картофель', 'Яйцо пашот', 'Сметана', 'Сырный соус'] },
+      { id: 44, category: 'breakfast', emoji: '🥔', title: 'Драники с лососем', price: 660, desc: 'Драники с лососем и яйцом пашот.', fullDesc: 'Завтрак Драники с лососем — лёгкое и вкусное блюдо с нежным вкусом цукини, слабосолёного лосося и свежести овощей.', ingredients: ['Цукини', 'Лосось', 'Яйцо пашот', 'Цитрусовый соус'] },
+      { id: 45, category: 'breakfast', emoji: '🥞', title: 'СЫРНИКИ ДОМАШНИЕ с бананом и карамелью', price: 460, desc: 'Сырники с бананом и карамелью.', fullDesc: 'Сырники домашние с бананом и карамелью.', ingredients: ['Творог', 'Банан', 'Карамель'] },
+
+      // ОСНОВНОЕ
+      { id: 46, category: 'main', emoji: '🥗', title: 'Поке с курицей', price: 540, desc: 'Поке с курицей.', fullDesc: 'Поке с курицей. Свежие овощи и нежная курица.', ingredients: ['Курица', 'Рис', 'Овощи'] },
+      { id: 47, category: 'main', emoji: '🥗', title: 'Поке с лососем', price: 680, desc: 'Поке с лососем.', fullDesc: 'Поке с лососем. Слабосолёный лосось и авокадо.', ingredients: ['Лосось', 'Рис', 'Авокадо'] },
+      { id: 48, category: 'main', emoji: '🍲', title: 'Куриный бульон', price: 390, desc: 'Густой и ароматный суп.', fullDesc: 'Густой и ароматный суп на основе куриного бульона. В нём — нежная курица, приготовленная методом су-вид, яичная лапша и свежая петрушка.', ingredients: ['Курица', 'Лапша', 'Петрушка', 'Сухарики'] },
+      { id: 49, category: 'main', emoji: '🍝', title: 'Паста Карбонара', price: 500, desc: 'Сливочная нежность и бекон.', fullDesc: 'Паста с насыщенным вкусом, в которой гармонично сочетаются сливочная нежность и копчёная пикантность бекона.', ingredients: ['Паста', 'Бекон', 'Пармезан', 'Яйцо'] },
+      { id: 50, category: 'main', emoji: '🍝', title: 'Паста с лососем', price: 630, desc: 'Паста с лососем и сливочным соусом.', fullDesc: 'Паста с лососем — это изысканное блюдо итальянской кухни, в котором нежная паста сочетается с сочным лососем.', ingredients: ['Паста', 'Лосось', 'Сливочный соус', 'Пармезан'] },
+      { id: 51, category: 'main', emoji: '🍝', title: 'Паста с курицей', price: 490, desc: 'Паста с курицей и шампиньонами.', fullDesc: 'Нежная паста, приготовленная с куриным мясом, которое томилось в собственном соку методом су-вид.', ingredients: ['Паста', 'Курица', 'Шампиньоны', 'Пармезан'] },
+      { id: 52, category: 'main', emoji: '🥗', title: 'Цезарь с курицей', price: 490, desc: 'Классический Цезарь.', fullDesc: 'Салат Цезарь — идеальный выбор для ценителей классических вкусов. Нежная куриная грудка су-вид, сочные черри, ароматный пармезан.', ingredients: ['Курица', 'Черри', 'Пармезан', 'Сухарики', 'Романо'] },
+      { id: 53, category: 'main', emoji: '🥗', title: 'Цезарь с лососем', price: 650, desc: 'Цезарь с лососем.', fullDesc: 'Цезарь с лососем. Классический салат с нежным лососем.', ingredients: ['Лосось', 'Черри', 'Пармезан', 'Сухарики'] },
+      { id: 54, category: 'main', emoji: '🥗', title: 'Греческий', price: 370, desc: 'Греческий салат.', fullDesc: 'Греческий салат. Свежие овощи и сыр фета.', ingredients: ['Овощи', 'Фета', 'Оливки'] },
+      { id: 55, category: 'main', emoji: '🧇', title: 'Вафля с лососем', price: 590, desc: 'Венская вафля с лососем.', fullDesc: 'Хрустящая венские вафля дополнена ломтиками слабосолёного лосося. Освежающий микс из огурца, салата и помидоров черри.', ingredients: ['Вафля', 'Лосось', 'Огурец', 'Черри', 'Соус дзадзыки'] },
+      { id: 56, category: 'main', emoji: '🥪', title: 'Сэндвич с курицей', price: 460, desc: 'Сэндвич с курицей.', fullDesc: 'Сэндвич с курицей — идеальный выбор для сытного перекуса. Нежный цыплёнок су-вид, свежий томат и огурец, сыр маасдам.', ingredients: ['Курица', 'Томат', 'Огурец', 'Сыр маасдам', 'Соус'] },
+      { id: 57, category: 'main', emoji: '🥪', title: 'Сэндвич с лососем', price: 680, desc: 'Сэндвич с лососем.', fullDesc: 'Сэндвич с лососем — идеальный выбор для сытного перекуса. В нём сочетается нежный слабосолёный лосось, свежий огурец, хрустящее яблоко.', ingredients: ['Лосось', 'Огурец', 'Яблоко', 'Сыр маасдам'] },
+      { id: 58, category: 'main', emoji: '🥪', title: 'Сэндвич с яйцом и беконом', price: 440, desc: 'Сэндвич с яйцом и беконом.', fullDesc: 'Хрустящий тостовый хлеб с нежной начинкой из яйца и ароматного бекона.', ingredients: ['Яйцо', 'Бекон', 'Томат', 'Огурец', 'Сыр маасдам'] },
+      { id: 59, category: 'main', emoji: '🥐', title: 'Круассан с курицей', price: 460, desc: 'Круассан с курицей.', fullDesc: 'Круассан с курицей — аппетитная выпечка, в которой нежная курица су-вид гармонично сочетается с хрустящим круассаном.', ingredients: ['Круассан', 'Курица', 'Огурец', 'Томат', 'Пармезан'] },
+      { id: 60, category: 'main', emoji: '🥐', title: 'Круассан с лососем', price: 620, desc: 'Круассан с лососем.', fullDesc: 'Хрустящий круассан с начинкой из слабосолёного лосося. Внутри — свежий огурец, салат романо и соус дзадзики.', ingredients: ['Круассан', 'Лосось', 'Огурец', 'Романо', 'Соус дзадзики'] },
+      { id: 61, category: 'main', emoji: '🥐', title: 'Круассан с ветчиной', price: 420, desc: 'Круассан с ветчиной.', fullDesc: 'Круассан с ветчиной.', ingredients: ['Круассан', 'Ветчина', 'Сыр'] },
+
+      // НАПИТКИ
+      { id: 62, category: 'drinks', emoji: '☕', title: 'Классика (кофе)', price: 160, desc: 'Эспрессо 80₽, Американо от 160₽, Флэт Уайт 210₽, Капучино от 200₽, Латте от 200₽, Раф от 240₽.', fullDesc: 'Классические кофейные напитки. Эспрессо 80₽, Американо от 160₽, Флэт Уайт 210₽, Капучино от 200₽, Латте от 200₽, Раф от 240₽, Айс латте 280₽.', ingredients: ['Кофе', 'Молоко', 'Сиропы'] },
+      { id: 63, category: 'drinks', emoji: '🍹', title: 'Авторский напиток', price: 260, desc: 'Авторский напиток.', fullDesc: 'Авторский напиток от нашего бариста.', ingredients: ['Авторский состав'] },
+      { id: 64, category: 'drinks', emoji: '🧋', title: 'Бабл-ти (напиток)', price: 310, desc: 'Соленая карамель, Матча-вишня, Бабл-бамбл.', fullDesc: 'Бабл-ти: Соленая карамель 310₽, Матча-вишня 310₽, Бабл-бамбл 310₽, Кленовый сироп-карамель 330₽.', ingredients: ['Чай', 'Тapioka', 'Сироп'] },
+      { id: 65, category: 'drinks', emoji: '🍵', title: 'Чай', price: 200, desc: 'Чёрный, зелёный, травяной, молочный улун.', fullDesc: 'Чай: Чёрный 200₽, Зелёный 200₽, Травяной 230₽, Молочный улун 230₽, Нахальный фрукт 230₽, Облепиха-апельсин 290₽, Смородина-мята 300₽.', ingredients: ['Чайный лист', 'Травы', 'Фрукты'] },
+      { id: 66, category: 'drinks', emoji: '🥤', title: 'Смузи', price: 350, desc: 'Тропический, Ягодный, Детокс.', fullDesc: 'Смузи: Тропический 420₽, Ягодный 350₽, Детокс 350₽.', ingredients: ['Фрукты', 'Ягоды', 'Йогурт'] },
+      { id: 67, category: 'drinks', emoji: '🍋', title: 'Лимонад', price: 300, desc: 'Мохито, Манго-маракуйя, Айс тоник лайм.', fullDesc: 'Лимонад: Мохито 310₽, Манго-маракуйя 320₽, Айс тоник лайм 300₽.', ingredients: ['Вода', 'Сироп', 'Лед'] },
+      { id: 68, category: 'drinks', emoji: '🫐', title: 'Лимонад Смородина ежевика', price: 360, desc: 'Освежающий лимонад.', fullDesc: 'Погрузитесь в мир освежающего вкуса с лимонадом смородина-ежевика, который словно летний дождь наполняет духоту яркими нотами лесных ягод.', ingredients: ['Смородина', 'Ежевика', 'Вода', 'Лед'] }
     ];
 
-    const grid = document.getElementById('menuGrid'); const filters = document.querySelectorAll('.filter-btn');
-    let currentCategory = 'all'; let currentSort = 'default';
+    // ============================================================
+    // 2. ЛОГИКА МЕНЮ
+    // ============================================================
+    const grid = document.getElementById('menuGrid'); 
+    const filters = document.querySelectorAll('.filter-btn');
+    let currentCategory = 'all'; 
+    let currentSort = 'default';
     let cart = JSON.parse(localStorage.getItem('dom_cart')) || [];
 
     function renderProducts() {
@@ -363,22 +501,24 @@
       else if (currentSort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
       
       filtered.forEach((product, index) => {
-        const card = document.createElement('div'); card.className = 'card'; card.style.animationDelay = `${index * 0.05}s`;
+        const card = document.createElement('div'); 
+        card.className = 'card'; 
+        card.style.animationDelay = `${index * 0.05}s`;
         const cartItem = cart.find(item => item.id === product.id);
         const qty = cartItem ? cartItem.qty : 0;
 
         card.innerHTML = `
-          <div class="card-emoji">${product.emoji}</div>
-          <div class="card-title">${product.title}</div>
-          <div class="card-desc">${product.desc}</div>
+          <div class="card-emoji" onclick="openProductModal(${product.id})">${product.emoji}</div>
+          <div class="card-title" onclick="openProductModal(${product.id})">${product.title}</div>
+          <div class="card-desc" onclick="openProductModal(${product.id})">${product.desc}</div>
           <div class="card-bottom">
-            <div class="card-price">${product.price} ₽</div>
+            <div class="card-price" onclick="openProductModal(${product.id})">${product.price} ₽</div>
             <div class="card-action">
-              <button class="btn-add" onclick="tryAddToCart(${product.id})">Добавить</button>
-              <div class="card-qty ${qty > 0 ? 'active' : ''}" id="qty-${product.id}">
-                <button class="qty-btn-sm" onclick="tryChangeQty(${product.id}, -1)">−</button>
+              <button class="btn-add" onclick="event.stopPropagation(); tryAddToCart(${product.id})">Добавить</button>
+              <div class="card-qty ${qty > 0 ? 'active' : ''}" id="qty-${product.id}" onclick="event.stopPropagation();">
+                <button class="qty-btn-sm" onclick="event.stopPropagation(); tryChangeQty(${product.id}, -1)">−</button>
                 <span class="qty-val-sm" id="qty-val-${product.id}">${qty}</span>
-                <button class="qty-btn-sm" onclick="tryChangeQty(${product.id}, 1)">+</button>
+                <button class="qty-btn-sm" onclick="event.stopPropagation(); tryChangeQty(${product.id}, 1)">+</button>
               </div>
             </div>
           </div>
@@ -387,29 +527,110 @@
       });
     }
 
-    filters.forEach(btn => { btn.addEventListener('click', () => { filters.forEach(b => b.classList.remove('active')); btn.classList.add('active'); currentCategory = btn.dataset.filter; renderProducts(); }); });
+    // ОТКРЫТИЕ МОДАЛЬНОГО ОКНА
+    window.openProductModal = function(id) {
+      const product = products.find(p => p.id === id);
+      if (!product) return;
 
-    const customSelect = document.getElementById('customSelect'); const selectTrigger = document.getElementById('selectTrigger'); const selectLabel = document.getElementById('selectLabel'); const options = document.querySelectorAll('.custom-option');
+      const modal = document.getElementById('productModal');
+      const content = document.getElementById('productModalContent');
+      
+      const ingredientsHtml = product.ingredients.map(ing => `<li>${ing}</li>`).join('');
+
+      content.innerHTML = `
+        <div class="close-product-modal" onclick="closeProductModal()">×</div>
+        <div class="modal-product-emoji">${product.emoji}</div>
+        <div class="modal-product-title">${product.title}</div>
+        <div class="modal-product-price">${product.price} ₽</div>
+        
+        <div class="modal-product-section">
+          <h4>Полное описание</h4>
+          <p>${product.fullDesc}</p>
+        </div>
+        
+        <div class="modal-product-section">
+          <h4>Состав / Начинки</h4>
+          <ul>${ingredientsHtml}</ul>
+        </div>
+
+        <button class="modal-add-btn" onclick="addFromModal(${product.id})">Добавить в корзину</button>
+      `;
+
+      modal.classList.add('show');
+    }
+
+    window.closeProductModal = function() {
+      document.getElementById('productModal').classList.remove('show');
+    }
+
+    // Закрытие по клику на фон
+    document.getElementById('productModal').addEventListener('click', (e) => {
+      if (e.target.id === 'productModal') closeProductModal();
+    });
+
+    // ДОБАВЛЕНИЕ ИЗ МОДАЛКИ
+    window.addFromModal = function(id) {
+      tryAddToCart(id);
+      closeProductModal();
+    }
+
+    // ФИЛЬТРЫ И СОРТИРОВКА
+    filters.forEach(btn => { 
+      btn.addEventListener('click', () => { 
+        filters.forEach(b => b.classList.remove('active')); 
+        btn.classList.add('active'); 
+        currentCategory = btn.dataset.filter; 
+        renderProducts(); 
+      }); 
+    });
+
+    const customSelect = document.getElementById('customSelect'); 
+    const selectTrigger = document.getElementById('selectTrigger'); 
+    const selectLabel = document.getElementById('selectLabel'); 
+    const options = document.querySelectorAll('.custom-option');
+    
     selectTrigger.addEventListener('click', (e) => { e.stopPropagation(); customSelect.classList.toggle('open'); });
-    options.forEach(opt => { opt.addEventListener('click', () => { options.forEach(o => o.classList.remove('selected')); opt.classList.add('selected'); selectLabel.textContent = opt.textContent; currentSort = opt.dataset.value; customSelect.classList.remove('open'); renderProducts(); }); });
+    options.forEach(opt => { 
+      opt.addEventListener('click', () => { 
+        options.forEach(o => o.classList.remove('selected')); 
+        opt.classList.add('selected'); 
+        selectLabel.textContent = opt.textContent; 
+        currentSort = opt.dataset.value; 
+        customSelect.classList.remove('open'); 
+        renderProducts(); 
+      }); 
+    });
     document.addEventListener('click', (e) => { if (!customSelect.contains(e.target)) customSelect.classList.remove('open'); });
 
+    // ============================================================
+    // 3. КОРЗИНА
+    // ============================================================
     function updateCartUI() {
-      const countEl = document.getElementById('cartCount'); const container = document.getElementById('cartItemsContainer'); const totalEl = document.getElementById('cartTotal'); const footer = document.getElementById('cartFooter');
+      const countEl = document.getElementById('cartCount'); 
+      const container = document.getElementById('cartItemsContainer'); 
+      const totalEl = document.getElementById('cartTotal'); 
+      const footer = document.getElementById('cartFooter');
       const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-      if (totalItems > 0) { countEl.textContent = totalItems; countEl.classList.add('visible'); } else { countEl.textContent = ''; countEl.classList.remove('visible'); }
       
-      if (cart.length === 0) { container.innerHTML = '<p style="color: var(--text-soft); text-align: center; margin: 20px 0;">Корзина пуста</p>'; footer.style.display = 'none'; return; }
+      if (totalItems > 0) { countEl.textContent = totalItems; countEl.classList.add('visible'); } 
+      else { countEl.textContent = ''; countEl.classList.remove('visible'); }
       
-      container.innerHTML = ''; let total = 0;
+      if (cart.length === 0) { 
+        container.innerHTML = '<p style="color: var(--text-soft); text-align: center; margin: 20px 0;">Корзина пуста</p>'; 
+        footer.style.display = 'none'; 
+        return; 
+      }
+      
+      container.innerHTML = ''; 
+      let total = 0;
       cart.forEach((item) => { 
         total += item.price * item.qty; 
         container.innerHTML += `<div class="cart-item"><div class="cart-item-info"><div class="cart-item-name">${item.name} <span class="cart-item-qty">x${item.qty}</span></div><div class="cart-item-price">${item.price * item.qty} ₽</div></div><button class="remove-item" onclick="tryRemoveFromCart(${item.id})">Удалить</button></div>`; 
       });
-      totalEl.textContent = total + ' ₽'; footer.style.display = 'block';
+      totalEl.textContent = total + ' ₽'; 
+      footer.style.display = 'block';
     }
 
-    // ПРОВЕРКА АВТОРИЗАЦИИ ПЕРЕД ДЕЙСТВИЕМ
     window.tryAddToCart = function(id) {
       if (!window.currentAuthUser) { showAuthPrompt(); return; }
       addToCart(id);
@@ -442,9 +663,18 @@
     function removeFromCart(id) { cart = cart.filter(item => item.id !== id); saveCart(); renderProducts(); updateCartUI(); };
     function saveCart() { localStorage.setItem('dom_cart', JSON.stringify(cart)); }
 
-    const cartSidebar = document.getElementById('cartSidebar'); const cartOverlay = document.getElementById('cartOverlay');
-    function openCart() { if (!window.currentAuthUser) { showAuthPrompt(); return; } cartSidebar.classList.add('open'); cartOverlay.classList.add('show'); }
-    function closeCart() { cartSidebar.classList.remove('open'); cartOverlay.classList.remove('show'); }
+    const cartSidebar = document.getElementById('cartSidebar'); 
+    const cartOverlay = document.getElementById('cartOverlay');
+    
+    function openCart() { 
+      if (!window.currentAuthUser) { showAuthPrompt(); return; } 
+      cartSidebar.classList.add('open'); 
+      cartOverlay.classList.add('show'); 
+    }
+    function closeCart() { 
+      cartSidebar.classList.remove('open'); 
+      cartOverlay.classList.remove('show'); 
+    }
 
     document.getElementById('cartOpen').addEventListener('click', openCart);
     document.getElementById('closeCart').addEventListener('click', closeCart);
@@ -462,14 +692,12 @@
       document.getElementById('toCheckoutBtn').style.display = 'none'; 
       document.getElementById('checkoutForm').classList.add('active'); 
       
-      // Подстановка сохраненных данных
       const savedName = window.currentAuthUser ? window.currentAuthUser.displayName : '';
-      const savedPhone = localStorage.getItem('dom_profile_phone');
       if (savedName && !document.getElementById('checkoutName').value) document.getElementById('checkoutName').value = savedName;
-      if (savedPhone && !document.getElementById('checkoutPhone').value) document.getElementById('checkoutPhone').value = savedPhone;
     }
 
-    window.processPayment = function() {
+    // ОФОРМЛЕНИЕ ЗАКАЗА (СОХРАНЕНИЕ В БАЗУ)
+    window.processPayment = async function() {
       if (!window.currentAuthUser) { showAuthPrompt(); return; }
       const name = document.getElementById('checkoutName').value.trim();
       const phone = document.getElementById('checkoutPhone').value.trim();
@@ -481,21 +709,50 @@
       if (phone.length < 18) { showWarning("Введите номер телефона полностью: +7 (999) 999-99-99"); return; }
       
       const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-      document.getElementById('receiptOrderNum').textContent = '#' + Math.floor(1000 + Math.random() * 9000);
-      document.getElementById('receiptDate').textContent = new Date().toLocaleDateString('ru-RU');
-      document.getElementById('receiptTotal').textContent = total + ' ₽';
-      
-      closeCart(); document.getElementById('receiptModal').classList.add('show');
-      cart = []; saveCart(); renderProducts(); updateCartUI();
+      const orderNumber = Math.floor(1000 + Math.random() * 9000);
+
+      try {
+        // СОХРАНЯЕМ ЗАКАЗ В FIREBASE
+        await addDoc(collection(db, "orders"), {
+          userId: window.currentAuthUser.uid,
+          userName: name,
+          userPhone: phone,
+          items: cart,
+          total: total,
+          orderNumber: orderNumber,
+          status: "Принят",
+          createdAt: serverTimestamp()
+        });
+
+        // Показываем чек
+        document.getElementById('receiptOrderNum').textContent = '#' + orderNumber;
+        document.getElementById('receiptDate').textContent = new Date().toLocaleDateString('ru-RU');
+        document.getElementById('receiptTotal').textContent = total + ' ₽';
+        
+        closeCart(); 
+        document.getElementById('receiptModal').classList.add('show');
+        cart = []; 
+        saveCart(); 
+        renderProducts(); 
+        updateCartUI();
+
+      } catch (error) {
+        console.error("Ошибка при сохранении заказа:", error);
+        showWarning("Не удалось оформить заказ. Проверьте интернет и попробуйте снова.");
+      }
     }
 
     window.closeReceipt = function() {
       document.getElementById('receiptModal').classList.remove('show');
-      document.getElementById('checkoutName').value = ''; document.getElementById('checkoutPhone').value = '';
-      document.getElementById('checkoutForm').classList.remove('active'); document.getElementById('toCheckoutBtn').style.display = 'block';
+      document.getElementById('checkoutName').value = ''; 
+      document.getElementById('checkoutPhone').value = '';
+      document.getElementById('checkoutForm').classList.remove('active'); 
+      document.getElementById('toCheckoutBtn').style.display = 'block';
     }
 
-    // ОКНА
+    // ============================================================
+    // 4. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+    // ============================================================
     function showToast() { document.getElementById('toastOverlay').classList.add('show'); }
     window.closeToast = function() { document.getElementById('toastOverlay').classList.remove('show'); }
     window.openCartFromToast = function() { closeToast(); cartSidebar.classList.add('open'); cartOverlay.classList.add('show'); }
@@ -505,18 +762,29 @@
 
     window.showAuthPrompt = function() { document.getElementById('authPromptModal').classList.add('show'); }
     window.closeAuthPrompt = function() { document.getElementById('authPromptModal').classList.remove('show'); }
-    
-    // ИСПРАВЛЕНО: Теперь просто ведём на страницу аккаунта
-    window.loginFromPrompt = function() { 
-      closeAuthPrompt(); 
-      window.location.href = 'account.html'; 
-    }
+    window.loginFromPrompt = function() { closeAuthPrompt(); window.location.href = 'account.html'; }
 
-    renderProducts(); updateCartUI();
+    // БУРГЕР
+    const burger = document.getElementById('burger'); 
+    const mobileMenu = document.getElementById('mobileMenu'); 
+    const overlay = document.getElementById('overlay');
+    burger.addEventListener('click', () => { 
+      const isOpen = mobileMenu.classList.contains('open'); 
+      burger.classList.toggle('active', !isOpen); 
+      mobileMenu.classList.toggle('open', !isOpen); 
+      overlay.classList.toggle('show', !isOpen); 
+      document.body.style.overflow = !isOpen ? 'hidden' : ''; 
+    });
+    overlay.addEventListener('click', () => { 
+      burger.classList.remove('active'); 
+      mobileMenu.classList.remove('open'); 
+      overlay.classList.remove('show'); 
+      document.body.style.overflow = ''; 
+    });
 
-    const burger = document.getElementById('burger'); const mobileMenu = document.getElementById('mobileMenu'); const overlay = document.getElementById('overlay');
-    burger.addEventListener('click', () => { const isOpen = mobileMenu.classList.contains('open'); burger.classList.toggle('active', !isOpen); mobileMenu.classList.toggle('open', !isOpen); overlay.classList.toggle('show', !isOpen); document.body.style.overflow = !isOpen ? 'hidden' : ''; });
-    overlay.addEventListener('click', () => { burger.classList.remove('active'); mobileMenu.classList.remove('open'); overlay.classList.remove('show'); document.body.style.overflow = ''; });
+    // ИНИЦИАЛИЗАЦИЯ
+    renderProducts(); 
+    updateCartUI();
   </script>
 </body>
 </html>
