@@ -248,7 +248,6 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА ВХОДА / РЕГИСТРАЦИИ -->
   <div class="modal-overlay" id="authModal">
     <div class="modal-card">
       <button class="modal-close" onclick="closeModal('authModal')">×</button>
@@ -264,7 +263,6 @@
         <input type="password" id="passwordInput" placeholder="Минимум 6 символов" autocomplete="current-password">
       </div>
 
-      <!-- Скрытые поля для регистрации (появляются только по кнопке) -->
       <div id="registerFields" class="hidden">
         <div class="field"><label>Имя</label><input type="text" id="regName" placeholder="Иван" autocomplete="given-name"></div>
         <div class="field"><label>Фамилия</label><input type="text" id="regSurname" placeholder="Иванов" autocomplete="family-name"></div>
@@ -405,14 +403,21 @@
       }
     }
 
+    // ИСПРАВЛЕНО: ВСЕГДА ДЕЛАЕМ RETURN ПОСЛЕ ОШИБКИ
     async function handleAuthSubmit() {
       const phone = document.getElementById('phoneInput').value.trim();
       const password = document.getElementById('passwordInput').value;
       const btn = document.getElementById('authSubmitBtn');
 
       const digits = phone.replace(/\D/g, '');
-      if (digits.length !== 11 || !digits.startsWith('7')) { showError('Введите корректный номер: +7 (999) 999-99-99'); return; }
-      if (password.length < 6) { showError('Пароль должен быть минимум 6 символов.'); return; }
+      if (digits.length !== 11 || !digits.startsWith('7')) { 
+        showError('Введите корректный номер: +7 (999) 999-99-99'); 
+        return; // ВОТ ЭТОТ RETURN ВАЖЕН
+      }
+      if (password.length < 6) { 
+        showError('Пароль должен быть минимум 6 символов.'); 
+        return; // И ЭТОТ ТОЖЕ
+      }
 
       const virtualEmail = phoneToEmail(phone);
       setButtonLoading(btn, true);
@@ -428,8 +433,18 @@
           const surname = document.getElementById('regSurname').value.trim();
           const realEmail = document.getElementById('regEmail').value.trim();
 
-          if (!name || !surname) { showError('Заполните имя и фамилию.'); setButtonLoading(btn, false); clearTimeout(timeoutId); return; }
-          if (!realEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(realEmail)) { showError('Введите корректный email.'); setButtonLoading(btn, false); clearTimeout(timeoutId); return; }
+          if (!name || !surname) { 
+            showError('Заполните имя и фамилию.'); 
+            setButtonLoading(btn, false); 
+            clearTimeout(timeoutId); 
+            return; // Return после ошибки
+          }
+          if (!realEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(realEmail)) { 
+            showError('Введите корректный email.'); 
+            setButtonLoading(btn, false); 
+            clearTimeout(timeoutId); 
+            return; // Return после ошибки
+          }
 
           const cred = await auth.createUserWithEmailAndPassword(virtualEmail, password);
           await db.collection('users').doc(cred.user.uid).set({
@@ -454,6 +469,7 @@
         else if (error.code === 'auth/email-already-in-use') msg = 'Этот номер уже зарегистрирован. Нажмите «Войти».';
         else msg += error.message;
         showError(msg);
+        // НЕ ЗАКРЫВАЕМ ОКНО ВХОДА, ЕСЛИ БЫЛА ОШИБКА
       } finally {
         clearTimeout(timeoutId);
         setButtonLoading(btn, false);
