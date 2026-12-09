@@ -10,7 +10,12 @@
   <style>
     /* ===== БАЗА ===== */
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root { --pearl: #F8F6F2; --silver-light: #E8E6E1; --silver: #B8B5AE; --silver-dark: #9A968E; --espresso: #3B2F2F; --caramel: #C19A6B; --text-soft: #7A7670; --white: #FFFFFF; --shadow: 0 8px 32px rgba(59, 47, 47, 0.06); --shadow-hover: 0 16px 48px rgba(59, 47, 47, 0.12); --radius: 24px; }
+    :root { 
+      --pearl: #F8F6F2; --silver-light: #E8E6E1; --silver: #B8B5AE; --silver-dark: #9A968E; 
+      --espresso: #3B2F2F; --caramel: #C19A6B; --text-soft: #7A7670; --white: #FFFFFF; 
+      --shadow: 0 8px 32px rgba(59, 47, 47, 0.06); --shadow-hover: 0 16px 48px rgba(59, 47, 47, 0.12); 
+      --radius: 24px; 
+    }
     html { scroll-behavior: smooth; }
     body { font-family: 'Inter', sans-serif; background: var(--pearl); color: var(--espresso); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
     h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 600; line-height: 1.15; }
@@ -18,15 +23,15 @@
     button { font-family: inherit; cursor: pointer; border: none; background: none; }
     img { max-width: 100%; display: block; }
 
-    /* СЕРЕБРО */
+    /* ===== ЖИДКОЕ СЕРЕБРО (ФОН) ===== */
     .liquid-silver { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 100% 80% at 20% 10%, rgba(184, 181, 174, 0.28), transparent 60%), radial-gradient(ellipse 90% 70% at 80% 30%, rgba(232, 230, 225, 0.45), transparent 60%), radial-gradient(ellipse 80% 90% at 50% 90%, rgba(184, 181, 174, 0.22), transparent 60%); animation: silverFlow 11s infinite alternate; }
     @keyframes silverFlow { 0% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.1) translate(-3%, 2%); opacity: 1; } 100% { transform: scale(1.05) translate(3%, -2%); opacity: 0.85; } }
 
-    /* АНИМАЦИИ */
+    /* ===== АНИМАЦИИ ПОЯВЛЕНИЯ ===== */
     .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* ШАПКА */
+    /* ===== ШАПКА ===== */
     header { position: sticky; top: 0; z-index: 100; background: rgba(248, 246, 242, 0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(184, 181, 174, 0.25); }
     .nav-wrap { max-width: 1300px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; position: relative; }
     .logo { display: flex; align-items: center; padding-left: 10px; }
@@ -50,18 +55,14 @@
     .burger.active span:nth-child(2) { opacity: 0; }
     .burger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-    /* МОБИЛЬНОЕ МЕНЮ */
     .mobile-menu { position: fixed; top: 0; right: -100%; width: 78%; max-width: 340px; height: 100vh; background: var(--pearl); z-index: 150; padding: 90px 32px 32px; transition: right 0.45s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; gap: 8px; }
     .mobile-menu.open { right: 0; }
     .mobile-menu a { font-family: 'Playfair Display', serif; font-size: 1.4rem; padding: 14px 0; border-bottom: 1px solid rgba(193, 154, 107, 0.2); color: var(--espresso); }
-    
-    /* Кнопка входа в бургере */
     .mobile-auth-btn { margin-top: 24px; width: 100%; padding: 16px; background: var(--espresso); color: var(--white) !important; border-radius: 50px; font-family: 'Inter', sans-serif; font-size: 1rem !important; font-weight: 600; text-align: center; border: none; justify-content: center; display: block; }
-
     .overlay { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.4); backdrop-filter: blur(4px); z-index: 140; opacity: 0; pointer-events: none; transition: 0.3s; }
     .overlay.show { opacity: 1; pointer-events: auto; }
 
-    /* HERO */
+    /* ===== HERO ===== */
     .hero { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 100px 24px 80px; display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
     .hero-content { flex: 1; min-width: 300px; }
     .hero-badge { display: inline-block; padding: 8px 22px; background: var(--white); border: 1px solid var(--silver); border-radius: 50px; font-size: 0.82rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--espresso); margin-bottom: 28px; }
@@ -80,7 +81,7 @@
     .float-cake { bottom: 10%; right: 0; font-size: 10rem; animation-delay: 2s; }
     @keyframes float { 0% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-30px) rotate(5deg); } 100% { transform: translateY(0px) rotate(0deg); } }
 
-    /* СЕКЦИИ */
+    /* ===== СЕКЦИИ ===== */
     section { position: relative; z-index: 1; }
     .section-inner { max-width: 1200px; margin: 0 auto; padding: 80px 24px; }
     .section-title { text-align: center; margin-bottom: 12px; font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--espresso); }
@@ -102,7 +103,6 @@
     .status-closed { background: rgba(235, 87, 87, 0.1); color: #EB5757; }
     .status-dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; animation: pulse 2s infinite; }
     @keyframes pulse { 0% { box-shadow: 0 0 0 0 currentColor; } 70% { box-shadow: 0 0 0 6px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
-
     .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
     .info-card { background: var(--white); border-radius: var(--radius); padding: 40px 32px; box-shadow: var(--shadow); text-align: center; border: 1px solid rgba(193, 154, 107, 0.15); }
     .info-icon { font-size: 2.5rem; margin-bottom: 16px; }
@@ -141,24 +141,9 @@
     footer p { color: var(--text-soft); font-size: 0.9rem; margin-bottom: 6px; }
 
     /* АДАПТИВ */
-    @media (max-width: 1024px) { 
-      .nav-center { display: none; } 
-      .burger { display: flex; } 
-      .nav-right .auth-btn { display: none; } /* Скрываем кнопку в шапке */
-    }
-    @media (max-width: 900px) { 
-      .hero { flex-direction: column; text-align: center; padding: 50px 24px; } 
-      .hero-content { display: flex; flex-direction: column; align-items: center; } 
-      .logo-img-wrapper { width: 50px; height: 50px; } 
-      .barista-card { padding: 32px; text-align: center; justify-content: center; } 
-      .gallery-grid { grid-template-columns: repeat(2, 1fr); } 
-    }
-    @media (max-width: 540px) { 
-      .nav-wrap { padding: 10px 16px; } 
-      .logo-img-wrapper { width: 45px; height: 45px; } 
-      .btn-primary, .btn-secondary { width: 100%; } 
-      .gallery-grid { grid-template-columns: 1fr; } 
-    }
+    @media (max-width: 1024px) { .nav-center { display: none; } .burger { display: flex; } .nav-right .auth-btn { display: none; } }
+    @media (max-width: 900px) { .hero { flex-direction: column; text-align: center; padding: 50px 24px; } .hero-content { display: flex; flex-direction: column; align-items: center; } .logo-img-wrapper { width: 50px; height: 50px; } .barista-card { padding: 32px; text-align: center; justify-content: center; } .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .nav-wrap { padding: 10px 16px; } .logo-img-wrapper { width: 45px; height: 45px; } .btn-primary, .btn-secondary { width: 100%; } .gallery-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -237,9 +222,11 @@
     <div class="section-inner reveal">
       <h2 class="section-title">Мы работаем</h2>
       <p class="section-sub">Ждём вас каждый день.</p>
+      
       <div style="text-align: center;">
         <div id="workStatus" class="status-badge"></div>
       </div>
+
       <div class="info-grid">
         <div class="info-card"><div class="info-icon">🕒</div><h4>Пн–Пт</h4><p>08:00 — 21:00</p></div>
         <div class="info-card"><div class="info-icon">🕒</div><h4>Сб–Вс</h4><p>09:00 — 21:00</p></div>
@@ -304,6 +291,7 @@
     <p>+7 (913) 221-89-80</p>
   </footer>
 
+  <!-- FIREBASE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
     import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
@@ -312,29 +300,24 @@
 
     const authBtn = document.getElementById('authBtn');
     const mobileAuthBtn = document.getElementById('mobileAuthBtn');
-
+    
     function handleLogin(e) {
       if (e) e.preventDefault();
-      if (auth.currentUser) {
-        window.location.href = 'account.html';
-      } else {
-        signInWithPopup(auth, provider).catch(console.error);
-      }
+      if (auth.currentUser) window.location.href = 'account.html'; 
+      else signInWithPopup(auth, provider).catch(console.error);
     }
-
     authBtn.addEventListener('click', handleLogin);
     mobileAuthBtn.addEventListener('click', handleLogin);
 
     onAuthStateChanged(auth, (user) => { 
-      if (user) {
-        authBtn.textContent = "Личный кабинет";
-        mobileAuthBtn.textContent = "Личный кабинет";
-      } else {
-        authBtn.textContent = "Войти";
-        mobileAuthBtn.textContent = "Войти";
-      }
+      if (user) { authBtn.textContent = "Личный кабинет"; mobileAuthBtn.textContent = "Личный кабинет"; } 
+      else { authBtn.textContent = "Войти"; mobileAuthBtn.textContent = "Войти"; }
     });
+  </script>
 
+  <!-- СКРИПТЫ СТРАНИЦЫ -->
+  <script>
+    // БАРИСТА ДНЯ
     const baristas = [
       { name: 'Алексей', emoji: '👨‍🍳', desc: 'Более 5 лет опыта. Готовит лучший латте в Барнауле и знает всё о зёрнах.' },
       { name: 'Мария', emoji: '👩‍🍳', desc: 'Наш главный кондитер. Создает торты, которые становятся центром любого праздника.' },
@@ -360,10 +343,15 @@
       `;
     }
 
+    // СТАТУС РАБОТЫ (ПО БАРНАУЛУ)
     function updateWorkStatus() {
       const statusEl = document.getElementById('workStatus');
+      if (!statusEl) return;
+
       const now = new Date();
-      const barnaulTime = new Date(now.getTime() + (7 * 60 * 60 * 1000) - (now.getTimezoneOffset() * 60 * 1000));
+      const utcTime = now.getTime() + (now.getTimezoneOffset() * 60000);
+      const barnaulTime = new Date(utcTime + (7 * 60 * 60 * 1000));
+      
       const day = barnaulTime.getDay();
       const hour = barnaulTime.getHours();
       const minute = barnaulTime.getMinutes();
@@ -380,234 +368,21 @@
     updateWorkStatus();
     setInterval(updateWorkStatus, 60000);
 
+    // FAQ
     document.querySelectorAll('.faq-question').forEach(item => {
       item.addEventListener('click', () => { item.parentElement.classList.toggle('active'); });
     });
 
+    // АНИМАЦИИ
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-     <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-    import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-    const firebaseConfig = { apiKey: "AIzaSyDcI0MxExksdIi6oz5BvDaHn5Exim-AgEI", authDomain: "dom-coffee.firebaseapp.com", projectId: "dom-coffee", storageBucket: "dom-coffee.firebasestorage.app", messagingSenderId: "323210559263", appId: "1:323210559263:web:b0605e6e409db00debba2a" };
-    const app = initializeApp(firebaseConfig); const auth = getAuth(app); const provider = new GoogleAuthProvider();
-
-    const authBtn = document.getElementById('authBtn');
-    authBtn.addEventListener('click', () => { if (auth.currentUser) window.location.href = 'account.html'; else signInWithPopup(auth, provider).catch(console.error); });
-    onAuthStateChanged(auth, (user) => { if (user) authBtn.textContent = "Личный кабинет"; else authBtn.textContent = "Войти"; });
-
-    const baristas = [
-      { name: 'Алексей', emoji: '👨‍🍳', desc: 'Более 5 лет опыта. Готовит лучший латте в Барнауле и знает всё о зёрнах.' },
-      { name: 'Мария', emoji: '👩‍🍳', desc: 'Наш главный кондитер. Создает торты, которые становятся центром любого праздника.' },
-      { name: 'Дмитрий', emoji: '🧑‍🍳', desc: 'Эксперт по авторским напиткам. Его бабл-ти и смузи покоряют с первого глотка.' },
-      { name: 'Елена', emoji: '👩‍🍳', desc: 'Знает всё о десертах. Подберет идеальную начинку для вашего бенто-торта.' }
-    ];
-    const now = new Date();
-    const start = new Date(now.getFullYear(), 0, 0);
-    const diff = now - start;
-    const oneDay = 1000 * 60 * 60 * 24;
-    const dayOfYear = Math.floor(diff / oneDay);
-    const todayBarista = baristas[dayOfYear % baristas.length];
-    
-    const baristaCard = document.getElementById('baristaCard');
-    if (baristaCard) {
-      baristaCard.innerHTML = `
-        <div class="barista-avatar">${todayBarista.emoji}</div>
-        <div class="barista-info">
-          <div class="barista-badge">★ Бариста дня</div>
-          <h3 class="barista-name">${todayBarista.name}</h3>
-          <p class="barista-desc">${todayBarista.desc}</p>
-        </div>
-      `;
-    }
-
-    // ===== ИСПРАВЛЕННЫЙ СТАТУС РАБОТЫ =====
-    function updateWorkStatus() {
-      const statusEl = document.getElementById('workStatus');
-      if (!statusEl) return;
-
-      // Получаем текущее время в UTC (всемирное)
-      const now = new Date();
-      const utcTime = now.getTime() + (now.getTimezoneOffset() * 60000);
-      
-      // Прибавляем 7 часов для Барнаула (UTC+7)
-      const barnaulTime = new Date(utcTime + (7 * 60 * 60 * 1000));
-      
-      const day = barnaulTime.getDay(); // 0 - Воскресенье, 6 - Суббота
-      const hour = barnaulTime.getHours();
-      const minute = barnaulTime.getMinutes();
-      const timeInMinutes = hour * 60 + minute;
-
-      let isOpen = false; 
-      let openTime, closeTime;
-
-      // Сб-Вс: с 09:00 до 21:00
-      if (day === 0 || day === 6) { 
-        openTime = 9 * 60; 
-        closeTime = 21 * 60; 
-      } 
-      // Пн-Пт: с 08:00 до 21:00
-      else { 
-        openTime = 8 * 60; 
-        closeTime = 21 * 60; 
-      }
-      
-      // Проверка: если время больше открытия и меньше закрытия
-      if (timeInMinutes >= openTime && timeInMinutes < closeTime) { 
-        isOpen = true; 
-      }
-
-      // Выводим красивый бейдж
-      if (isOpen) { 
-        statusEl.className = 'status-badge status-open'; 
-        statusEl.innerHTML = '<span class="status-dot"></span> Открыто сейчас'; 
-      } else { 
-        statusEl.className = 'status-badge status-closed'; 
-        statusEl.innerHTML = '<span class="status-dot"></span> Закрыто сейчас'; 
-      }
-
-      // Для удобства проверки выводим текущее время Барнаула в консоль
-      console.log(`Барнаул сейчас: ${barnaulTime.toLocaleString('ru-RU')} | Статус: ${isOpen ? 'ОТКРЫТО' : 'ЗАКРЫТО'}`);
-    }
-
-    // Запускаем сразу и обновляем каждую минуту
-    updateWorkStatus();
-    setInterval(updateWorkStatus, 60000);
-
-    document.querySelectorAll('.faq-question').forEach(item => {
-      item.addEventListener('click', () => { item.parentElement.classList.toggle('active'); });
-    });
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-    import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-    const firebaseConfig = { apiKey: "AIzaSyDcI0MxExksdIi6oz5BvDaHn5Exim-AgEI", authDomain: "dom-coffee.firebaseapp.com", projectId: "dom-coffee", storageBucket: "dom-coffee.firebasestorage.app", messagingSenderId: "323210559263", appId: "1:323210559263:web:b0605e6e409db00debba2a" };
-    const app = initializeApp(firebaseConfig); const auth = getAuth(app); const provider = new GoogleAuthProvider();
-
-    const authBtn = document.getElementById('authBtn');
-    authBtn.addEventListener('click', () => { if (auth.currentUser) window.location.href = 'account.html'; else signInWithPopup(auth, provider).catch(console.error); });
-    onAuthStateChanged(auth, (user) => { if (user) authBtn.textContent = "Личный кабинет"; else authBtn.textContent = "Войти"; });
-
-    const baristas = [
-      { name: 'Алексей', emoji: '👨‍🍳', desc: 'Более 5 лет опыта. Готовит лучший латте в Барнауле и знает всё о зёрнах.' },
-      { name: 'Мария', emoji: '👩‍🍳', desc: 'Наш главный кондитер. Создает торты, которые становятся центром любого праздника.' },
-      { name: 'Дмитрий', emoji: '🧑‍🍳', desc: 'Эксперт по авторским напиткам. Его бабл-ти и смузи покоряют с первого глотка.' },
-      { name: 'Елена', emoji: '👩‍🍳', desc: 'Знает всё о десертах. Подберет идеальную начинку для вашего бенто-торта.' }
-    ];
-    const now = new Date();
-    const start = new Date(now.getFullYear(), 0, 0);
-    const diff = now - start;
-    const oneDay = 1000 * 60 * 60 * 24;
-    const dayOfYear = Math.floor(diff / oneDay);
-    const todayBarista = baristas[dayOfYear % baristas.length];
-    
-    const baristaCard = document.getElementById('baristaCard');
-    if (baristaCard) {
-      baristaCard.innerHTML = `
-        <div class="barista-avatar">${todayBarista.emoji}</div>
-        <div class="barista-info">
-          <div class="barista-badge">★ Бариста дня</div>
-          <h3 class="barista-name">${todayBarista.name}</h3>
-          <p class="barista-desc">${todayBarista.desc}</p>
-        </div>
-      `;
-    }
-
-    // ===== ИСПРАВЛЕННЫЙ СТАТУС РАБОТЫ (ПО БАРНАУЛУ) =====
-    function updateWorkStatus() {
-      const statusEl = document.getElementById('workStatus');
-      if (!statusEl) return;
-
-      // Получаем текущее время в UTC (всемирное)
-      const now = new Date();
-      const utcTime = now.getTime() + (now.getTimezoneOffset() * 60000);
-      
-      // Прибавляем 7 часов для Барнаула (UTC+7)
-      const barnaulTime = new Date(utcTime + (7 * 60 * 60 * 1000));
-      
-      const day = barnaulTime.getDay(); // 0 - Воскресенье, 6 - Суббота
-      const hour = barnaulTime.getHours();
-      const minute = barnaulTime.getMinutes();
-      const timeInMinutes = hour * 60 + minute;
-
-      let isOpen = false; 
-      let openTime, closeTime;
-
-      // Сб-Вс: с 09:00 до 21:00
-      if (day === 0 || day === 6) { 
-        openTime = 9 * 60; 
-        closeTime = 21 * 60; 
-      } 
-      // Пн-Пт: с 08:00 до 21:00
-      else { 
-        openTime = 8 * 60; 
-        closeTime = 21 * 60; 
-      }
-      
-      // Проверка: если время больше открытия и меньше закрытия
-      if (timeInMinutes >= openTime && timeInMinutes < closeTime) { 
-        isOpen = true; 
-      }
-
-      // Выводим красивый бейдж
-      if (isOpen) { 
-        statusEl.className = 'status-badge status-open'; 
-        statusEl.innerHTML = '<span class="status-dot"></span> Открыто сейчас'; 
-      } else { 
-        statusEl.className = 'status-badge status-closed'; 
-        statusEl.innerHTML = '<span class="status-dot"></span> Закрыто сейчас'; 
-      }
-
-      // Для удобства проверки выводим текущее время Барнаула в консоль
-      console.log(`Барнаул сейчас: ${barnaulTime.toLocaleString('ru-RU')} | Статус: ${isOpen ? 'ОТКРЫТО' : 'ЗАКРЫТО'}`);
-    }
-
-    // Запускаем сразу и обновляем каждую минуту
-    updateWorkStatus();
-    setInterval(updateWorkStatus, 60000);
-
-    // FAQ аккордеон
-    document.querySelectorAll('.faq-question').forEach(item => {
-      item.addEventListener('click', () => { item.parentElement.classList.toggle('active'); });
-    });
-
-    // Анимации появления
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // Бургер-меню
-    const burger = document.getElementById('burger'); 
-    const mobileMenu = document.getElementById('mobileMenu'); 
-    const overlay = document.getElementById('overlay');
-    
-    if (burger) {
-      burger.addEventListener('click', () => { 
-        const isOpen = mobileMenu.classList.contains('open'); 
-        burger.classList.toggle('active', !isOpen); 
-        mobileMenu.classList.toggle('open', !isOpen); 
-        overlay.classList.toggle('show', !isOpen); 
-        document.body.style.overflow = !isOpen ? 'hidden' : ''; 
-      });
-    }
-    
-    if (overlay) {
-      overlay.addEventListener('click', () => { 
-        burger.classList.remove('active'); 
-        mobileMenu.classList.remove('open'); 
-        overlay.classList.remove('show'); 
-        document.body.style.overflow = ''; 
-      });
-    }
+    // БУРГЕР
+    const burger = document.getElementById('burger'); const mobileMenu = document.getElementById('mobileMenu'); const overlay = document.getElementById('overlay');
+    burger.addEventListener('click', () => { const isOpen = mobileMenu.classList.contains('open'); burger.classList.toggle('active', !isOpen); mobileMenu.classList.toggle('open', !isOpen); overlay.classList.toggle('show', !isOpen); document.body.style.overflow = !isOpen ? 'hidden' : ''; });
+    overlay.addEventListener('click', () => { burger.classList.remove('active'); mobileMenu.classList.remove('open'); overlay.classList.remove('show'); document.body.style.overflow = ''; });
   </script>
 </body>
 </html>
