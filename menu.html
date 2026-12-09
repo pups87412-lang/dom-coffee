@@ -145,6 +145,20 @@
     .field-error { display: none; color: #C0392B; font-size: 0.8rem; margin-top: 4px; }
     .form-control.error + .field-error { display: block; }
 
+    /* СТИЛИ ДЛЯ КРАСИВОГО СЕЛЕКТА В МОДАЛКЕ */
+    .option-group { margin-bottom: 16px; }
+    .option-label { font-size: 0.9rem; font-weight: 500; color: var(--espresso); margin-bottom: 8px; display: block; }
+    .custom-select-modal { position: relative; user-select: none; }
+    .select-modal-trigger { padding: 12px 16px; border-radius: 12px; background: var(--white); border: 1px solid var(--silver-light); font-size: 0.95rem; font-weight: 500; color: var(--espresso); cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: border-color 0.3s; }
+    .select-modal-trigger:hover { border-color: var(--caramel); }
+    .select-modal-arrow { font-size: 1.2rem; transition: transform 0.3s; }
+    .custom-select-modal.open .select-modal-arrow { transform: rotate(180deg); }
+    .select-modal-options { position: absolute; top: calc(100% + 4px); left: 0; right: 0; background: var(--white); border-radius: 12px; border: 1px solid var(--silver-light); box-shadow: 0 10px 30px rgba(0,0,0,0.1); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 10; max-height: 200px; overflow-y: auto; }
+    .custom-select-modal.open .select-modal-options { opacity: 1; visibility: visible; transform: translateY(0); }
+    .select-modal-option { padding: 12px 16px; font-size: 0.9rem; color: var(--text-soft); cursor: pointer; transition: all 0.2s; }
+    .select-modal-option:hover { background: var(--pearl); color: var(--espresso); }
+    .select-modal-option.selected { color: var(--espresso); font-weight: 600; background: rgba(193, 154, 107, 0.1); }
+
     .product-modal { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 1000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0.4s ease; padding: 20px; }
     .product-modal.show { opacity: 1; visibility: visible; }
     
@@ -164,11 +178,6 @@
     .modal-product-section ul { list-style-type: none; padding-left: 0; }
     .modal-product-section li { color: var(--text-soft); font-size: 0.95rem; margin-bottom: 6px; padding-left: 20px; position: relative; }
     .modal-product-section li::before { content: '•'; color: var(--caramel); font-size: 1.2rem; position: absolute; left: 0; top: -2px; }
-
-    .option-group { margin-bottom: 16px; }
-    .option-label { font-size: 0.9rem; font-weight: 500; color: var(--espresso); margin-bottom: 8px; display: block; }
-    .option-select { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--silver-light); font-family: inherit; font-size: 0.95rem; background: var(--pearl); outline: none; cursor: pointer; }
-    .option-select:focus { border-color: var(--caramel); }
 
     .modal-add-btn { width: 100%; padding: 16px; background: var(--espresso); color: var(--white); border-radius: 50px; font-size: 1.1rem; font-weight: 600; transition: background 0.3s; margin-top: 12px; }
     .modal-add-btn:hover { background: #2A2121; }
@@ -376,11 +385,10 @@
       <button class="btn-close-receipt" onclick="closeReceipt()">Отлично</button>
     </div>
   </div>
-
-  <!-- FIREBASE -->
+    <!-- FIREBASE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
     import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
     const firebaseConfig = { apiKey: "AIzaSyDcI0MxExksdIi6oz5BvDaHn5Exim-AgEI", authDomain: "dom-coffee.firebaseapp.com", projectId: "dom-coffee", storageBucket: "dom-coffee.firebasestorage.app", messagingSenderId: "323210559263", appId: "1:323210559263:web:b0605e6e409db00debba2a" };
@@ -408,14 +416,22 @@
         authBtn.textContent = "Войти"; 
         mobileAuthBtn.textContent = "Войти"; 
         window.currentAuthUser = null; 
+        // ОЧИЩАЕМ КОРЗИНУ ПРИ ВЫХОДЕ
+        localStorage.removeItem('dom_cart');
+        cart = [];
+        renderProducts();
+        updateCartUI();
       }
     });
   </script>
 
   <!-- ЛОГИКА МЕНЮ -->
   <script>
+    // ... (сюда вставляется весь массив products, который был в предыдущем сообщении, я его не дублирую для краткости, но ты его скопируй) ...
+    // ВАЖНО: массив products должен быть полностью!
+
     const products = [
-      { id: 1, category: 'cakes', emoji: '🎂', title: 'Торт на заказ', price: 2500, desc: 'Минимальный заказ от 2 кг. Начинка и оформление на выбор.', fullDesc: 'Минимальный заказ от 2-х кг. 2500₽/кг. Заказ принимается минимум за 3 дня*. Свадебные торты 2500₽/кг заказ принимается минимум за 14 дней. Начинка и оформление на выбор и любой вкус.', ingredients: ['Сникерс', 'Красный бархат', 'Манго-маракуйя', 'Ваниль-клубника', 'Вишня-шоколад', 'Баноффипай', 'Киндер', 'Наполеон', 'Медовик', 'Молочная девочка', 'Карамельная девочка', 'Милка'], hasWeight: true, hasFilling: true, unit: 'кг', minWeight: 2 },
+      { id: 1, category: 'cakes', emoji: '🎂', title: 'Торт на заказ', price: 2500, desc: 'Минимальный заказ от 2 кг. Начинка и оформление на выбор.', fullDesc: 'Минимальный заказ от 2-х кг. 2500₽/кг. Заказ принимается минимум за 3 дня*. Свадебные торты 2500₽/кг заказ принимается минимум за 14 дней. Начинка и оформление на выбор и любой вкус.', ingredients: ['Сникерс', 'Красный бархат', 'Манго-маракуйя', 'Ваниль-клубника', 'Вишня-шоколад', 'Баноффипай', 'Киндер', 'Наполеон', 'Медовик', 'Молочная девочка', 'Карамельная девочка', 'Милка'], hasWeight: true, hasFilling: true, unit: 'кг', weightOptions: [2, 3, 4, 5] },
       { id: 2, category: 'cakes', emoji: '💣', title: 'Торт БОМБА', price: 5500, desc: 'Вес ~1.8-1.9кг. В подарок молоточек и бенгальская свеча.', fullDesc: 'Вес изделия ~1,8-1,9кг. В подарок идет молоточек и бенгальская свеча. Топпер считается отдельно, как доп.плата. Заказ принимается минимум за 3 дня.', ingredients: ['Сникерс', 'Красный бархат', 'Манго-маракуйя', 'Ваниль-клубника', 'Вишня-шоколад', 'Рафаэло', 'Ферреро', 'Тирамису', 'Молочная девочка', 'Медовик', 'Наполеон'], hasWeight: false, hasFilling: true },
       { id: 3, category: 'bento', emoji: '🍰', title: 'Бенто торт', price: 1500, desc: 'Мини 500гр от 1500₽. Средний 750гр от 2000₽. Большой 1000гр от 2700₽.', fullDesc: 'Бенто-торт Мини 500гр от 1500₽, Средний 750гр от 2000₽, Большой 1000гр от 2700₽. Можем изготовить бенто-торт за 15 минут*.', ingredients: ['Сникерс', 'Красный бархат', 'Ваниль-клубника', 'Манго-маракуйя', 'Тирамису', 'Вишня-шоколад'], hasWeight: true, hasFilling: true, unit: 'гр', weightOptions: [500, 750, 1000] },
       { id: 4, category: 'desserts', emoji: '🥭', title: 'Корпусное пирожное Манго', price: 400, desc: 'Нежное пирожное с тропическим вкусом.', fullDesc: 'Корпусное пирожное Манго. Изысканный десерт с ярким тропическим вкусом.', ingredients: ['Манго', 'Сливки', 'Бисквит'], hasWeight: false, hasFilling: false },
@@ -543,6 +559,7 @@
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
+    // ОТКРЫТИЕ МОДАЛЬНОГО ОКНА (КАСТОМНЫЕ СЕЛЕКТЫ)
     window.openProductModal = function(id) {
       const product = products.find(p => p.id === id);
       if (!product) return;
@@ -557,19 +574,32 @@
         optionsHtml += `
           <div class="option-group">
             <label class="option-label">Выберите начинку</label>
-            <select class="option-select" id="modalFilling">
-              ${product.ingredients.map(ing => `<option value="${ing}">${ing}</option>`).join('')}
-            </select>
+            <div class="custom-select-modal" id="fillingSelectModal">
+              <div class="select-modal-trigger" onclick="toggleModalSelect('filling')">
+                <span id="selectedFillingLabel">${product.ingredients[0]}</span>
+                <span class="select-modal-arrow">▼</span>
+              </div>
+              <div class="select-modal-options" id="fillingOptions">
+                ${product.ingredients.map((ing, idx) => `<div class="select-modal-option ${idx === 0 ? 'selected' : ''}" data-value="${ing}" onclick="selectFilling('${ing}', this)">${ing}</div>`).join('')}
+              </div>
+            </div>
           </div>
         `;
       }
       if (product.hasWeight) {
+        const weights = product.weightOptions || [2, 3, 4, 5];
         optionsHtml += `
           <div class="option-group">
             <label class="option-label">Выберите вес</label>
-            <select class="option-select" id="modalWeight">
-              ${product.weightOptions ? product.weightOptions.map(w => `<option value="${w}">${w} ${product.unit}</option>`).join('') : `<option value="2">2 кг</option>`}
-            </select>
+            <div class="custom-select-modal" id="weightSelectModal">
+              <div class="select-modal-trigger" onclick="toggleModalSelect('weight')">
+                <span id="selectedWeightLabel">${weights[0]} ${product.unit}</span>
+                <span class="select-modal-arrow">▼</span>
+              </div>
+              <div class="select-modal-options" id="weightOptions">
+                ${weights.map((w, idx) => `<div class="select-modal-option ${idx === 0 ? 'selected' : ''}" data-value="${w}" onclick="selectWeight('${w}', this)">${w} ${product.unit}</div>`).join('')}
+              </div>
+            </div>
           </div>
         `;
       }
@@ -595,24 +625,52 @@
         <button class="modal-add-btn" onclick="addFromModal(${product.id})">Добавить в корзину</button>
       `;
 
+      // Обновление цены при выборе веса
       if (product.hasWeight) {
-        const weightSelect = document.getElementById('modalWeight');
-        weightSelect.addEventListener('change', () => {
-          const weight = parseFloat(weightSelect.value);
+        window.updateModalPrice = function(weight) {
           let newPrice = product.price;
           if (product.unit === 'гр') {
-            if (weight === 500) newPrice = 1500;
-            else if (weight === 750) newPrice = 2000;
-            else if (weight === 1000) newPrice = 2700;
+            if (weight == 500) newPrice = 1500;
+            else if (weight == 750) newPrice = 2000;
+            else if (weight == 1000) newPrice = 2700;
           } else if (product.unit === 'кг') {
-            newPrice = product.price * weight;
+            newPrice = product.price * parseFloat(weight);
           }
           document.getElementById('modalPrice').textContent = newPrice + ' ₽';
-        });
+        };
+        window.updateModalPrice(weights[0]);
       }
 
       modal.classList.add('show');
     }
+
+    window.toggleModalSelect = function(type) {
+      const el = document.getElementById(type + 'SelectModal');
+      document.querySelectorAll('.custom-select-modal').forEach(s => { if (s !== el) s.classList.remove('open'); });
+      el.classList.toggle('open');
+    }
+
+    window.selectFilling = function(value, el) {
+      document.getElementById('selectedFillingLabel').textContent = value;
+      document.querySelectorAll('#fillingOptions .select-modal-option').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('fillingSelectModal').classList.remove('open');
+    }
+
+    window.selectWeight = function(value, el) {
+      document.getElementById('selectedWeightLabel').textContent = value + (document.getElementById('weightSelectModal').querySelector('.select-modal-option').textContent.includes('кг') ? ' кг' : ' гр');
+      document.querySelectorAll('#weightOptions .select-modal-option').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('weightSelectModal').classList.remove('open');
+      if (window.updateModalPrice) window.updateModalPrice(value);
+    }
+
+    // Закрытие селектов при клике вне
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.custom-select-modal')) {
+        document.querySelectorAll('.custom-select-modal').forEach(s => s.classList.remove('open'));
+      }
+    });
 
     window.closeProductModal = function() {
       document.getElementById('productModal').classList.remove('show');
@@ -622,6 +680,7 @@
       if (e.target.id === 'productModal') closeProductModal();
     });
 
+    // ДОБАВЛЕНИЕ ИЗ МОДАЛКИ
     window.addFromModal = function(id) {
       const product = products.find(p => p.id === id);
       if (!product) return;
@@ -631,16 +690,17 @@
       let price = product.price;
 
       if (product.hasFilling) {
-        filling = document.getElementById('modalFilling').value;
+        filling = document.getElementById('selectedFillingLabel').textContent;
       }
       if (product.hasWeight) {
-        weight = document.getElementById('modalWeight').value;
+        const weightText = document.getElementById('selectedWeightLabel').textContent;
+        weight = parseFloat(weightText);
         if (product.unit === 'гр') {
           if (weight == 500) price = 1500;
           else if (weight == 750) price = 2000;
           else if (weight == 1000) price = 2700;
         } else if (product.unit === 'кг') {
-          price = product.price * parseFloat(weight);
+          price = product.price * weight;
         }
       }
 
@@ -671,6 +731,7 @@
       closeProductModal();
     }
 
+    // ФИЛЬТРЫ И СОРТИРОВКА
     filters.forEach(btn => { 
       btn.addEventListener('click', () => { 
         filters.forEach(b => b.classList.remove('active')); 
@@ -698,6 +759,7 @@
     });
     document.addEventListener('click', (e) => { if (!customSelect.contains(e.target)) customSelect.classList.remove('open'); });
 
+    // КОРЗИНА
     function updateCartUI() {
       const countEl = document.getElementById('cartCount'); 
       const container = document.getElementById('cartItemsContainer'); 
@@ -741,6 +803,7 @@
       footer.style.display = 'block';
     }
 
+    // РЕДАКТИРОВАНИЕ (НЕ УДАЛЯЕТ, А ОТКРЫВАЕТ МОДАЛКУ С НАСТРОЙКАМИ)
     window.editCartItem = function(index) {
       const item = cart[index];
       if (!item) return;
@@ -750,7 +813,21 @@
       
       closeCart();
       openProductModal(product.id);
-      
+
+      // Подставляем старые значения в селекты
+      if (item.filling) {
+        const fillingSelect = document.getElementById('selectedFillingLabel');
+        if (fillingSelect) fillingSelect.textContent = item.filling;
+      }
+      if (item.weight) {
+        const weightSelect = document.getElementById('selectedWeightLabel');
+        if (weightSelect) {
+          weightSelect.textContent = item.weight + (product.unit === 'гр' ? ' гр' : ' кг');
+          if (window.updateModalPrice) window.updateModalPrice(item.weight);
+        }
+      }
+
+      // Удаляем старый товар из корзины
       cart.splice(index, 1);
       saveCart();
       updateCartUI();
@@ -813,6 +890,7 @@
     document.getElementById('closeCart').addEventListener('click', closeCart);
     cartOverlay.addEventListener('click', closeCart);
 
+    // МАСКА
     const phoneInput = document.getElementById('checkoutPhone');
     phoneInput.addEventListener('input', function (e) {
       let x = e.target.value.replace(/\D/g, '').match(/(\d{0,1})(\d{0,3})(\d{0,3})(\d{0,2})(\d{0,2})/);
@@ -837,11 +915,10 @@
       }
     });
 
-    // ОФОРМЛЕНИЕ ЗАКАЗА С ПРОВЕРКОЙ ПАРОЛЯ
+    // ОФОРМЛЕНИЕ ЗАКАЗА (С ПРОВЕРКОЙ ПАРОЛЯ)
     window.processPayment = async function() {
       if (!window.currentAuthUser) { showAuthPrompt(); return; }
       
-      // Сброс ошибок
       document.querySelectorAll('.form-control').forEach(el => el.classList.remove('error'));
       
       const name = document.getElementById('checkoutName').value.trim();
@@ -867,11 +944,9 @@
       btn.textContent = 'Проверка пароля...';
 
       try {
-        // ПРОВЕРКА ПАРОЛЯ
         const credential = firebase.auth.EmailAuthProvider.credential(window.currentAuthUser.email, password);
         await window.currentAuthUser.reauthenticateWithCredential(credential);
 
-        // Если пароль верный — сохраняем заказ
         btn.textContent = 'Создание заказа...';
         
         const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
@@ -926,6 +1001,7 @@
       document.getElementById('toCheckoutBtn').style.display = 'block';
     }
 
+    // ВСПОМОГАТЕЛЬНЫЕ
     function showToast() { document.getElementById('toastOverlay').classList.add('show'); }
     window.closeToast = function() { document.getElementById('toastOverlay').classList.remove('show'); }
     window.openCartFromToast = function() { closeToast(); cartSidebar.classList.add('open'); cartOverlay.classList.add('show'); }
