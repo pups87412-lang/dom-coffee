@@ -145,7 +145,6 @@
     .field-error { display: none; color: #C0392B; font-size: 0.8rem; margin-top: 4px; }
     .form-control.error + .field-error { display: block; }
 
-    /* СТИЛИ ДЛЯ КРАСИВОГО СЕЛЕКТА В МОДАЛКЕ */
     .option-group { margin-bottom: 16px; }
     .option-label { font-size: 0.9rem; font-weight: 500; color: var(--espresso); margin-bottom: 8px; display: block; }
     .custom-select-modal { position: relative; user-select: none; }
@@ -385,10 +384,11 @@
       <button class="btn-close-receipt" onclick="closeReceipt()">Отлично</button>
     </div>
   </div>
-    <!-- FIREBASE -->
+
+  <!-- FIREBASE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
     import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
     const firebaseConfig = { apiKey: "AIzaSyDcI0MxExksdIi6oz5BvDaHn5Exim-AgEI", authDomain: "dom-coffee.firebaseapp.com", projectId: "dom-coffee", storageBucket: "dom-coffee.firebasestorage.app", messagingSenderId: "323210559263", appId: "1:323210559263:web:b0605e6e409db00debba2a" };
@@ -416,7 +416,6 @@
         authBtn.textContent = "Войти"; 
         mobileAuthBtn.textContent = "Войти"; 
         window.currentAuthUser = null; 
-        // ОЧИЩАЕМ КОРЗИНУ ПРИ ВЫХОДЕ
         localStorage.removeItem('dom_cart');
         cart = [];
         renderProducts();
@@ -425,11 +424,7 @@
     });
   </script>
 
-  <!-- ЛОГИКА МЕНЮ -->
   <script>
-    // ... (сюда вставляется весь массив products, который был в предыдущем сообщении, я его не дублирую для краткости, но ты его скопируй) ...
-    // ВАЖНО: массив products должен быть полностью!
-
     const products = [
       { id: 1, category: 'cakes', emoji: '🎂', title: 'Торт на заказ', price: 2500, desc: 'Минимальный заказ от 2 кг. Начинка и оформление на выбор.', fullDesc: 'Минимальный заказ от 2-х кг. 2500₽/кг. Заказ принимается минимум за 3 дня*. Свадебные торты 2500₽/кг заказ принимается минимум за 14 дней. Начинка и оформление на выбор и любой вкус.', ingredients: ['Сникерс', 'Красный бархат', 'Манго-маракуйя', 'Ваниль-клубника', 'Вишня-шоколад', 'Баноффипай', 'Киндер', 'Наполеон', 'Медовик', 'Молочная девочка', 'Карамельная девочка', 'Милка'], hasWeight: true, hasFilling: true, unit: 'кг', weightOptions: [2, 3, 4, 5] },
       { id: 2, category: 'cakes', emoji: '💣', title: 'Торт БОМБА', price: 5500, desc: 'Вес ~1.8-1.9кг. В подарок молоточек и бенгальская свеча.', fullDesc: 'Вес изделия ~1,8-1,9кг. В подарок идет молоточек и бенгальская свеча. Топпер считается отдельно, как доп.плата. Заказ принимается минимум за 3 дня.', ingredients: ['Сникерс', 'Красный бархат', 'Манго-маракуйя', 'Ваниль-клубника', 'Вишня-шоколад', 'Рафаэло', 'Ферреро', 'Тирамису', 'Молочная девочка', 'Медовик', 'Наполеон'], hasWeight: false, hasFilling: true },
@@ -559,7 +554,6 @@
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
-    // ОТКРЫТИЕ МОДАЛЬНОГО ОКНА (КАСТОМНЫЕ СЕЛЕКТЫ)
     window.openProductModal = function(id) {
       const product = products.find(p => p.id === id);
       if (!product) return;
@@ -625,7 +619,6 @@
         <button class="modal-add-btn" onclick="addFromModal(${product.id})">Добавить в корзину</button>
       `;
 
-      // Обновление цены при выборе веса
       if (product.hasWeight) {
         window.updateModalPrice = function(weight) {
           let newPrice = product.price;
@@ -665,7 +658,6 @@
       if (window.updateModalPrice) window.updateModalPrice(value);
     }
 
-    // Закрытие селектов при клике вне
     document.addEventListener('click', (e) => {
       if (!e.target.closest('.custom-select-modal')) {
         document.querySelectorAll('.custom-select-modal').forEach(s => s.classList.remove('open'));
@@ -680,7 +672,6 @@
       if (e.target.id === 'productModal') closeProductModal();
     });
 
-    // ДОБАВЛЕНИЕ ИЗ МОДАЛКИ
     window.addFromModal = function(id) {
       const product = products.find(p => p.id === id);
       if (!product) return;
@@ -731,7 +722,6 @@
       closeProductModal();
     }
 
-    // ФИЛЬТРЫ И СОРТИРОВКА
     filters.forEach(btn => { 
       btn.addEventListener('click', () => { 
         filters.forEach(b => b.classList.remove('active')); 
@@ -759,7 +749,6 @@
     });
     document.addEventListener('click', (e) => { if (!customSelect.contains(e.target)) customSelect.classList.remove('open'); });
 
-    // КОРЗИНА
     function updateCartUI() {
       const countEl = document.getElementById('cartCount'); 
       const container = document.getElementById('cartItemsContainer'); 
@@ -803,7 +792,6 @@
       footer.style.display = 'block';
     }
 
-    // РЕДАКТИРОВАНИЕ (НЕ УДАЛЯЕТ, А ОТКРЫВАЕТ МОДАЛКУ С НАСТРОЙКАМИ)
     window.editCartItem = function(index) {
       const item = cart[index];
       if (!item) return;
@@ -813,8 +801,7 @@
       
       closeCart();
       openProductModal(product.id);
-
-      // Подставляем старые значения в селекты
+      
       if (item.filling) {
         const fillingSelect = document.getElementById('selectedFillingLabel');
         if (fillingSelect) fillingSelect.textContent = item.filling;
@@ -827,7 +814,6 @@
         }
       }
 
-      // Удаляем старый товар из корзины
       cart.splice(index, 1);
       saveCart();
       updateCartUI();
@@ -890,7 +876,6 @@
     document.getElementById('closeCart').addEventListener('click', closeCart);
     cartOverlay.addEventListener('click', closeCart);
 
-    // МАСКА
     const phoneInput = document.getElementById('checkoutPhone');
     phoneInput.addEventListener('input', function (e) {
       let x = e.target.value.replace(/\D/g, '').match(/(\d{0,1})(\d{0,3})(\d{0,3})(\d{0,2})(\d{0,2})/);
@@ -915,7 +900,6 @@
       }
     });
 
-    // ОФОРМЛЕНИЕ ЗАКАЗА (С ПРОВЕРКОЙ ПАРОЛЯ)
     window.processPayment = async function() {
       if (!window.currentAuthUser) { showAuthPrompt(); return; }
       
@@ -1001,7 +985,6 @@
       document.getElementById('toCheckoutBtn').style.display = 'block';
     }
 
-    // ВСПОМОГАТЕЛЬНЫЕ
     function showToast() { document.getElementById('toastOverlay').classList.add('show'); }
     window.closeToast = function() { document.getElementById('toastOverlay').classList.remove('show'); }
     window.openCartFromToast = function() { closeToast(); cartSidebar.classList.add('open'); cartOverlay.classList.add('show'); }
