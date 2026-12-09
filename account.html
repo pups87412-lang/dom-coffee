@@ -16,6 +16,7 @@
       --white: #FFFFFF;
       --shadow-soft: 0 8px 32px rgba(59, 47, 47, 0.08);
       --shadow-modal: 0 24px 64px rgba(59, 47, 47, 0.18);
+      --sidebar-width: 260px;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -45,6 +46,149 @@
       0% { transform: translate(0, 0) scale(1); }
       50% { transform: translate(3%, -2%) scale(1.05); }
       100% { transform: translate(-2%, 3%) scale(1.02); }
+    }
+
+    /* ===== БОКОВАЯ ПАНЕЛЬ ===== */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: var(--white);
+      box-shadow: 4px 0 32px rgba(59, 47, 47, 0.06);
+      z-index: 500;
+      display: flex;
+      flex-direction: column;
+      padding: 32px 24px;
+      border-right: 1px solid rgba(193,154,107,0.1);
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 40px;
+      text-decoration: none;
+      color: var(--espresso);
+    }
+
+    .sidebar-logo img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: var(--white);
+    }
+
+    .sidebar-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--espresso);
+    }
+
+    .sidebar-logo-text span {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      color: var(--caramel);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #8A7E7E;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all 0.25s ease;
+    }
+
+    .sidebar-link:hover {
+      background: var(--pearl);
+      color: var(--espresso);
+    }
+
+    .sidebar-link.active {
+      background: var(--espresso);
+      color: var(--pearl);
+      box-shadow: 0 4px 16px rgba(59,47,47,0.15);
+    }
+
+    .sidebar-link .icon {
+      font-size: 1.2rem;
+      width: 24px;
+      text-align: center;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 24px;
+      border-top: 1px solid var(--silver);
+    }
+
+    .sidebar-home-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--caramel), #D4B896);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar-home-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(193,154,107,0.35);
+    }
+
+    /* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+    .main-content {
+      margin-left: var(--sidebar-width);
+      min-height: 100vh;
+    }
+
+    .account-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    .account-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .account-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
     }
 
     /* ===== МОДАЛЬНЫЕ ОКНА ===== */
@@ -88,7 +232,6 @@
       transform: translateY(0) scale(1);
     }
 
-    /* Крестик закрытия */
     .modal-close {
       position: absolute;
       top: 18px;
@@ -144,10 +287,8 @@
       color: white;
     }
 
-    /* ===== ПОЛЯ ВВОДА ===== */
-    .field {
-      margin-bottom: 18px;
-    }
+    /* ===== ПОЛЯ ===== */
+    .field { margin-bottom: 18px; }
 
     .field label {
       display: block;
@@ -171,10 +312,7 @@
       outline: none;
     }
 
-    .field input::placeholder {
-      color: #B8AEAE;
-      font-weight: 300;
-    }
+    .field input::placeholder { color: #B8AEAE; font-weight: 300; }
 
     .field input:focus {
       border-color: var(--caramel);
@@ -204,8 +342,6 @@
       box-shadow: 0 8px 24px rgba(59,47,47,0.25);
     }
 
-    .btn-primary:active:not(:disabled) { transform: translateY(0); }
-
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .btn-secondary {
@@ -228,7 +364,6 @@
       background: rgba(193,154,107,0.06);
     }
 
-    /* ===== КНОПКА GOOGLE ===== */
     .btn-google {
       width: 100%;
       padding: 14px 24px;
@@ -251,8 +386,6 @@
     .btn-google:hover {
       border-color: var(--caramel);
       background: rgba(193,154,107,0.06);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 16px rgba(59,47,47,0.08);
     }
 
     .btn-google svg { width: 20px; height: 20px; flex-shrink: 0; }
@@ -266,33 +399,9 @@
       transition: color 0.2s;
     }
 
-    .link-text:hover {
-      color: var(--espresso);
-      text-decoration: underline;
-    }
+    .link-text:hover { color: var(--espresso); text-decoration: underline; }
 
-    /* ===== ЛИЧНЫЙ КАБИНЕТ ===== */
-    .account-container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 40px 20px 80px;
-    }
-
-    .account-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 40px;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .account-header h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.2rem;
-      font-weight: 600;
-    }
-
+    /* ===== КАБИНЕТ ===== */
     .user-badge {
       display: flex;
       align-items: center;
@@ -423,7 +532,6 @@
     }
 
     .help-box-inner p:last-child { margin-bottom: 0; }
-
     .help-box-inner strong { color: var(--espresso); font-weight: 600; }
 
     .help-box-inner .help-item {
@@ -440,7 +548,6 @@
       flex-shrink: 0;
     }
 
-    /* ===== ТАЙМЕР ===== */
     .timer-text {
       text-align: center;
       font-size: 0.85rem;
@@ -451,12 +558,10 @@
 
     .timer-text.active { color: var(--caramel); font-weight: 500; }
 
-    /* ===== СКРЫТЫЕ ===== */
     .hidden { display: none !important; }
     .text-center { text-align: center; }
     .mt-20 { margin-top: 20px; }
 
-    /* ===== СПИННЕР ===== */
     .spinner {
       display: inline-block;
       width: 20px;
@@ -470,7 +575,6 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ===== РАЗДЕЛИТЕЛЬ ===== */
     .divider {
       display: flex;
       align-items: center;
@@ -489,6 +593,22 @@
     }
 
     /* ===== АДАПТИВ ===== */
+    @media (max-width: 900px) {
+      .sidebar {
+        width: 72px;
+        padding: 24px 12px;
+      }
+      .sidebar-logo-text,
+      .sidebar-link span:not(.icon),
+      .sidebar-home-btn span {
+        display: none;
+      }
+      .sidebar-logo { justify-content: center; }
+      .sidebar-link { justify-content: center; padding: 14px; }
+      .sidebar-home-btn { padding: 14px; }
+      .main-content { margin-left: 72px; }
+    }
+
     @media (max-width: 600px) {
       .account-container { padding: 24px 16px 60px; }
       .account-header h1 { font-size: 1.6rem; }
@@ -500,6 +620,116 @@
   </style>
 </head>
 <body>
+
+  <!-- ===== БОКОВАЯ ПАНЕЛЬ ===== -->
+  <aside class="sidebar">
+    <a href="index.html" class="sidebar-logo">
+      <img src="logo.png.png" alt="ДОМ" onerror="this.style.display='none'">
+      <div class="sidebar-logo-text">ДОМ<span>Кондитерская</span></div>
+    </a>
+
+    <nav class="sidebar-nav">
+      <a href="index.html" class="sidebar-link">
+        <span class="icon">🏠</span>
+        <span>Главная</span>
+      </a>
+      <a href="menu.html" class="sidebar-link">
+        <span class="icon">🍰</span>
+        <span>Меню</span>
+      </a>
+      <a href="reviews.html" class="sidebar-link">
+        <span class="icon">⭐</span>
+        <span>Отзывы</span>
+      </a>
+      <a href="account.html" class="sidebar-link active">
+        <span class="icon">👤</span>
+        <span>Личный кабинет</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="index.html" class="sidebar-home-btn">
+        <span>←</span>
+        <span>На главную</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
+  <main class="main-content">
+    <div class="account-container">
+
+      <!-- ЭКРАН 1: НЕ АВТОРИЗОВАН -->
+      <div id="guestView">
+        <div class="account-header">
+          <h1>Личный кабинет</h1>
+        </div>
+        <div class="info-card text-center" style="padding: 60px 32px;">
+          <div style="font-size: 3rem; margin-bottom: 16px;">🔐</div>
+          <h2 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 12px;">Войдите в аккаунт</h2>
+          <p style="color: #8A7E7E; margin-bottom: 28px; max-width: 320px; margin-left: auto; margin-right: auto;">
+            Чтобы оформлять заказы, сохранять любимые десерты и управлять профилем.
+          </p>
+          <button class="btn-primary" style="max-width: 280px; margin: 0 auto;" onclick="openAuthModal()">Вход</button>
+        </div>
+      </div>
+
+      <!-- ЭКРАН 2: АВТОРИЗОВАН -->
+      <div id="authView" class="hidden">
+        <div class="account-header">
+          <h1>Личный кабинет</h1>
+          <div class="user-badge">
+            <div class="user-avatar" id="userAvatar">?</div>
+            <span id="userDisplayName">Пользователь</span>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('profile', this)">Профиль</button>
+          <button class="tab-btn" onclick="switchTab('favorites', this)">Избранное</button>
+          <button class="tab-btn" onclick="switchTab('settings', this)">Настройки</button>
+        </div>
+
+        <div id="tab-profile" class="tab-content active">
+          <div class="info-card">
+            <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 20px;">Ваши данные</h3>
+            <div class="info-row">
+              <span class="info-label">Имя</span>
+              <span class="info-value" id="profileName">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Фамилия</span>
+              <span class="info-value" id="profileSurname">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Телефон</span>
+              <span class="info-value" id="profilePhone">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Email</span>
+              <span class="info-value" id="profileEmail">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-favorites" class="tab-content">
+          <div class="info-card text-center" style="padding: 48px 32px;">
+            <div style="font-size: 2.5rem; margin-bottom: 12px;">🤍</div>
+            <p style="color: #8A7E7E;">Здесь появятся ваши любимые десерты.</p>
+            <p style="color: #B8AEAE; font-size: 0.85rem; margin-top: 8px;">Добавляйте товары в избранное из меню.</p>
+          </div>
+        </div>
+
+        <div id="tab-settings" class="tab-content">
+          <div class="info-card">
+            <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 20px;">Настройки аккаунта</h3>
+            <button class="btn-secondary" onclick="signOut()" style="color: #C0392B; border-color: #E8C4C4;">Выйти из аккаунта</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
 
   <!-- ===== МОДАЛКА: ОШИБКА ===== -->
   <div class="modal-overlay" id="errorModal">
@@ -618,80 +848,6 @@
     </div>
   </div>
 
-  <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
-  <div class="account-container">
-
-    <!-- ЭКРАН 1: НЕ АВТОРИЗОВАН (показывается по умолчанию) -->
-    <div id="guestView">
-      <div class="account-header">
-        <h1>Личный кабинет</h1>
-      </div>
-      <div class="info-card text-center" style="padding: 60px 32px;">
-        <div style="font-size: 3rem; margin-bottom: 16px;">🔐</div>
-        <h2 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 12px;">Войдите в аккаунт</h2>
-        <p style="color: #8A7E7E; margin-bottom: 28px; max-width: 320px; margin-left: auto; margin-right: auto;">
-          Чтобы оформлять заказы, сохранять любимые десерты и управлять профилем.
-        </p>
-        <button class="btn-primary" style="max-width: 280px; margin: 0 auto;" onclick="openAuthModal()">Вход</button>
-      </div>
-    </div>
-
-    <!-- ЭКРАН 2: АВТОРИЗОВАН (скрыт по умолчанию) -->
-    <div id="authView" class="hidden">
-      <div class="account-header">
-        <h1>Личный кабинет</h1>
-        <div class="user-badge">
-          <div class="user-avatar" id="userAvatar">?</div>
-          <span id="userDisplayName">Пользователь</span>
-        </div>
-      </div>
-
-      <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('profile', this)">Профиль</button>
-        <button class="tab-btn" onclick="switchTab('favorites', this)">Избранное</button>
-        <button class="tab-btn" onclick="switchTab('settings', this)">Настройки</button>
-      </div>
-
-      <div id="tab-profile" class="tab-content active">
-        <div class="info-card">
-          <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 20px;">Ваши данные</h3>
-          <div class="info-row">
-            <span class="info-label">Имя</span>
-            <span class="info-value" id="profileName">—</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">Фамилия</span>
-            <span class="info-value" id="profileSurname">—</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">Телефон</span>
-            <span class="info-value" id="profilePhone">—</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">Email</span>
-            <span class="info-value" id="profileEmail">—</span>
-          </div>
-        </div>
-      </div>
-
-      <div id="tab-favorites" class="tab-content">
-        <div class="info-card text-center" style="padding: 48px 32px;">
-          <div style="font-size: 2.5rem; margin-bottom: 12px;">🤍</div>
-          <p style="color: #8A7E7E;">Здесь появятся ваши любимые десерты.</p>
-          <p style="color: #B8AEAE; font-size: 0.85rem; margin-top: 8px;">Добавляйте товары в избранное из меню.</p>
-        </div>
-      </div>
-
-      <div id="tab-settings" class="tab-content">
-        <div class="info-card">
-          <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 20px;">Настройки аккаунта</h3>
-          <button class="btn-secondary" onclick="signOut()" style="color: #C0392B; border-color: #E8C4C4;">Выйти из аккаунта</button>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
   <!-- ===== FIREBASE SDK ===== -->
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
@@ -699,7 +855,7 @@
 
   <script>
     // ============================================================
-    // 1. ИНИЦИАЛИЗАЦИЯ FIREBASE
+    // 1. FIREBASE
     // ============================================================
     const firebaseConfig = {
       apiKey: "AIzaSyDOMCOFFEE_KEY", // ← ЗАМЕНИ на свой!
@@ -723,7 +879,6 @@
     }
 
     function openModal(id) {
-      // Закрываем все другие модалки, чтобы не перекрывали
       document.querySelectorAll('.modal-overlay.active').forEach(el => {
         if (el.id !== id) el.classList.remove('active');
       });
@@ -756,15 +911,12 @@
     }
 
     // ============================================================
-    // 3. МАСКА НОМЕРА (+7 автоматически)
+    // 3. МАСКА НОМЕРА
     // ============================================================
     function formatPhoneInput(input) {
       let digits = input.value.replace(/\D/g, '');
-      // Если начинается с 8 — меняем на 7
       if (digits.startsWith('8')) digits = '7' + digits.slice(1);
-      // Если не начинается с 7 — добавляем 7
       if (digits.length > 0 && !digits.startsWith('7')) digits = '7' + digits;
-      // Ограничиваем 11 цифрами
       digits = digits.slice(0, 11);
 
       let formatted = '';
@@ -781,7 +933,6 @@
     function attachPhoneMask(inputId) {
       const input = document.getElementById(inputId);
       if (!input) return;
-      // При фокусе, если пусто — ставим +7
       input.addEventListener('focus', () => {
         if (!input.value) input.value = '+7';
       });
@@ -792,7 +943,7 @@
     }
 
     // ============================================================
-    // 4. ОТКРЫТИЕ ОКНА ВХОДА
+    // 4. ОТКРЫТИЕ ОКНА ВХОДА (только модалка, без Google!)
     // ============================================================
     function openAuthModal() {
       if (isRegisterMode) toggleRegisterMode();
@@ -800,7 +951,7 @@
     }
 
     // ============================================================
-    // 5. ВХОД / РЕГИСТРАЦИЯ ПО НОМЕРУ
+    // 5. ВХОД / РЕГИСТРАЦИЯ
     // ============================================================
     let isRegisterMode = false;
 
@@ -876,7 +1027,6 @@
 
           showSuccess('Аккаунт создан! Добро пожаловать в «ДОМ».');
           closeModal('authModal');
-
         } else {
           await auth.signInWithEmailAndPassword(virtualEmail, password);
           closeModal('authModal');
@@ -972,7 +1122,7 @@
     }
 
     // ============================================================
-    // 7. GOOGLE ВХОД
+    // 7. GOOGLE
     // ============================================================
     async function signInWithGoogle() {
       const provider = new firebase.auth.GoogleAuthProvider();
@@ -1033,14 +1183,13 @@
           console.error('Profile load error:', e);
         }
       } else {
-        // Не авторизован — показываем ТОЛЬКО экран "Вход"
         document.getElementById('guestView').classList.remove('hidden');
         document.getElementById('authView').classList.add('hidden');
       }
     });
 
     // ============================================================
-    // 10. ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК
+    // 10. ВКЛАДКИ
     // ============================================================
     function switchTab(tabName, btnEl) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
@@ -1050,7 +1199,7 @@
     }
 
     // ============================================================
-    // 11. ИНИЦИАЛИЗАЦИЯ МАСОК ПРИ ЗАГРУЗКЕ
+    // 11. МАСКА ПРИ ЗАГРУЗКЕ
     // ============================================================
     document.addEventListener('DOMContentLoaded', () => {
       attachPhoneMask('phoneInput');
