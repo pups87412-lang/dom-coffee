@@ -301,13 +301,13 @@
     const authBtn = document.getElementById('authBtn');
     const mobileAuthBtn = document.getElementById('mobileAuthBtn');
     
-    function handleLogin(e) {
-      if (e) e.preventDefault();
-      if (auth.currentUser) window.location.href = 'account.html'; 
-      else signInWithPopup(auth, provider).catch(console.error);
-    }
-    authBtn.addEventListener('click', handleLogin);
-    mobileAuthBtn.addEventListener('click', handleLogin);
+  function handleLogin(e) {
+  if (e) e.preventDefault();
+  // Всегда ведём на страницу личного кабинета — там уже есть и вход по номеру, и Google
+  window.location.href = 'account.html';
+}
+authBtn.addEventListener('click', handleLogin);
+mobileAuthBtn.addEventListener('click', handleLogin);
 
     onAuthStateChanged(auth, (user) => { 
       if (user) { authBtn.textContent = "Личный кабинет"; mobileAuthBtn.textContent = "Личный кабинет"; } 
