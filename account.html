@@ -13,7 +13,7 @@
       --pearl: #F8F6F2; --silver-light: #E8E6E1; --silver: #B8B5AE; --silver-dark: #9A968E; 
       --espresso: #3B2F2F; --caramel: #C19A6B; --text-soft: #7A7670; --white: #FFFFFF; 
       --shadow: 0 8px 32px rgba(59, 47, 47, 0.06); --shadow-hover: 0 16px 48px rgba(59, 47, 47, 0.12); 
-      --radius: 24px; 
+      --radius: 24px; --error: #C0392B;
     }
     html { scroll-behavior: smooth; }
     body { font-family: 'Inter', sans-serif; background: var(--pearl); color: var(--espresso); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
@@ -66,16 +66,24 @@
     .modal-overlay.active .modal-card { transform: translateY(0) scale(1); }
     
     .modal-close { position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 50%; border: none; background: var(--pearl); color: var(--text-soft); font-size: 1.4rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; z-index: 10; }
-    .modal-close:hover { background: #E8C4C4; color: #C0392B; transform: rotate(90deg); }
+    .modal-close:hover { background: #E8C4C4; color: var(--error); transform: rotate(90deg); }
     .modal-card h3 { font-size: 1.6rem; margin-bottom: 8px; color: var(--espresso); padding-right: 40px; }
     .modal-card p { color: var(--text-soft); font-size: 0.95rem; line-height: 1.6; margin-bottom: 24px; padding-right: 40px; }
     .modal-icon { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--caramel), #D4B896); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 20px; color: white; }
 
-    .field { margin-bottom: 18px; }
+    /* СТИЛИ ДЛЯ ОШИБОК В ПОЛЯХ */
+    .field { margin-bottom: 20px; position: relative; }
     .field label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--espresso); margin-bottom: 8px; letter-spacing: 0.02em; }
     .field input { width: 100%; padding: 14px 18px; border: 1.5px solid var(--silver-light); border-radius: 12px; font-family: 'Inter', sans-serif; font-size: 1rem; color: var(--espresso); background: var(--pearl); transition: all 0.25s ease; outline: none; }
     .field input::placeholder { color: #B8AEAE; font-weight: 300; }
     .field input:focus { border-color: var(--caramel); background: var(--white); box-shadow: 0 0 0 4px rgba(193,154,107,0.12); }
+    
+    /* Красная рамка и текст при ошибке */
+    .field.error input { border-color: var(--error); background: #FDF3F2; }
+    .field.error input:focus { box-shadow: 0 0 0 4px rgba(192, 57, 43, 0.12); }
+    .field-error-text { display: none; color: var(--error); font-size: 0.8rem; margin-top: 6px; font-weight: 500; animation: fadeIn 0.3s; }
+    .field.error .field-error-text { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
 
     .btn-primary { width: 100%; padding: 16px 24px; border: none; border-radius: 12px; background: linear-gradient(135deg, var(--espresso), #4A3D3D); color: var(--pearl); font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; letter-spacing: 0.03em; }
     .btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, #4A3D3D, var(--espresso)); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(59,47,47,0.25); }
@@ -96,7 +104,6 @@
     .tab-btn.active { background: var(--espresso); color: var(--pearl); box-shadow: 0 4px 16px rgba(59,47,47,0.2); }
     .tab-content { display: none; animation: fadeIn 0.4s ease; }
     .tab-content.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     
     .info-card { background: var(--white); border-radius: 20px; padding: 32px; box-shadow: var(--shadow); margin-bottom: 20px; border: 1px solid rgba(193, 154, 107, 0.15); }
     .info-row { display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--silver-light); }
@@ -214,7 +221,7 @@
         <div id="tab-settings" class="tab-content">
           <div class="info-card">
             <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 20px;">Настройки аккаунта</h3>
-            <button class="btn-secondary" onclick="signOut()" style="color: #C0392B; border-color: #E8C4C4;">Выйти из аккаунта</button>
+            <button class="btn-secondary" onclick="signOut()" style="color: var(--error); border-color: #E8C4C4;">Выйти из аккаунта</button>
           </div>
         </div>
       </div>
@@ -228,16 +235,7 @@
     <p>+7 (913) 221-89-80</p>
   </footer>
 
-  <div class="modal-overlay" id="errorModal">
-    <div class="modal-card">
-      <button class="modal-close" onclick="closeModal('errorModal')">×</button>
-      <div class="modal-icon">⚠️</div>
-      <h3>Что-то пошло не так</h3>
-      <p id="errorText">Произошла ошибка. Попробуйте ещё раз.</p>
-      <button class="btn-primary" onclick="closeModal('errorModal')">Понятно</button>
-    </div>
-  </div>
-
+  <!-- Успех (оставляем для "Аккаунт создан") -->
   <div class="modal-overlay" id="successModal">
     <div class="modal-card">
       <button class="modal-close" onclick="closeModal('successModal')">×</button>
@@ -254,19 +252,34 @@
       <h3 id="authModalTitle">Вход в аккаунт</h3>
       <p id="authModalSubtitle">Войдите по номеру телефона или через Google.</p>
 
-      <div class="field">
+      <div class="field" id="field-phone">
         <label>Номер телефона</label>
         <input type="tel" id="phoneInput" placeholder="+7 (999) 999-99-99" autocomplete="tel" inputmode="tel">
+        <div class="field-error-text">Введите корректный номер</div>
       </div>
-      <div class="field">
+      
+      <div class="field" id="field-password">
         <label>Пароль</label>
         <input type="password" id="passwordInput" placeholder="Минимум 6 символов" autocomplete="current-password">
+        <div class="field-error-text">Пароль минимум 6 символов</div>
       </div>
 
       <div id="registerFields" class="hidden">
-        <div class="field"><label>Имя</label><input type="text" id="regName" placeholder="Иван" autocomplete="given-name"></div>
-        <div class="field"><label>Фамилия</label><input type="text" id="regSurname" placeholder="Иванов" autocomplete="family-name"></div>
-        <div class="field"><label>Email для восстановления пароля</label><input type="email" id="regEmail" placeholder="example@mail.ru" autocomplete="email"></div>
+        <div class="field" id="field-name">
+          <label>Имя</label>
+          <input type="text" id="regName" placeholder="Иван" autocomplete="given-name">
+          <div class="field-error-text">Введите имя</div>
+        </div>
+        <div class="field" id="field-surname">
+          <label>Фамилия</label>
+          <input type="text" id="regSurname" placeholder="Иванов" autocomplete="family-name">
+          <div class="field-error-text">Введите фамилию</div>
+        </div>
+        <div class="field" id="field-email">
+          <label>Email для восстановления пароля</label>
+          <input type="email" id="regEmail" placeholder="example@mail.ru" autocomplete="email">
+          <div class="field-error-text">Введите корректный email</div>
+        </div>
       </div>
 
       <button class="btn-primary" id="authSubmitBtn" onclick="handleAuthSubmit()">Войти</button>
@@ -295,10 +308,17 @@
       <button class="modal-close" onclick="closeModal('resetModal')">×</button>
       <h3>Сброс пароля</h3>
       <p>Введите email, который вы указали при регистрации. Мы найдём ваш аккаунт и отправим письмо.</p>
-      <div class="field"><label>Email</label><input type="email" id="resetEmail" placeholder="example@mail.ru" autocomplete="email"></div>
+      
+      <div class="field" id="field-reset-email">
+        <label>Email</label>
+        <input type="email" id="resetEmail" placeholder="example@mail.ru" autocomplete="email">
+        <div class="field-error-text">Введите корректный email</div>
+      </div>
+
       <button class="btn-primary" id="resetSubmitBtn" onclick="handleResetPassword()">Отправить письмо</button>
       <button class="btn-secondary" onclick="closeModal('resetModal')">Отмена</button>
       <p class="timer-text" id="resetTimerText"></p>
+      
       <span class="help-toggle" id="helpToggle" onclick="toggleHelpBox()">Письмо не приходит? <span class="arrow">▾</span></span>
       <div class="help-box" id="helpBox">
         <div class="help-box-inner">
@@ -344,11 +364,20 @@
       document.getElementById(id).classList.add('active');
     }
     function closeModal(id) { document.getElementById(id).classList.remove('active'); }
-    function showError(text) { document.getElementById('errorText').textContent = text; openModal('errorModal'); }
     function showSuccess(text) { document.getElementById('successText').textContent = text; openModal('successModal'); }
     function setButtonLoading(btn, loading) {
       if (loading) { btn.disabled = true; btn.dataset.originalText = btn.innerHTML; btn.innerHTML = '<span class="spinner"></span> Подождите...'; }
       else { btn.disabled = false; btn.innerHTML = btn.dataset.originalText || btn.innerHTML; }
+    }
+
+    // ВАЛИДАЦИЯ ПОЛЕЙ
+    function setError(fieldId, isError) {
+      const field = document.getElementById(fieldId);
+      if (isError) field.classList.add('error');
+      else field.classList.remove('error');
+    }
+    function clearErrors() {
+      document.querySelectorAll('.field').forEach(f => f.classList.remove('error'));
     }
 
     function formatPhoneInput(input) {
@@ -376,6 +405,7 @@
 
     function openAuthModal() {
       if (isRegisterMode) toggleRegisterMode();
+      clearErrors();
       openModal('authModal');
     }
 
@@ -387,6 +417,8 @@
       const subtitle = document.getElementById('authModalSubtitle');
       const submitBtn = document.getElementById('authSubmitBtn');
       const toggleBtn = document.getElementById('toggleModeBtn');
+
+      clearErrors(); // Очищаем ошибки при переключении
 
       if (isRegisterMode) {
         regFields.classList.remove('hidden');
@@ -404,13 +436,35 @@
     }
 
     async function handleAuthSubmit() {
+      clearErrors();
       const phone = document.getElementById('phoneInput').value.trim();
       const password = document.getElementById('passwordInput').value;
       const btn = document.getElementById('authSubmitBtn');
       const digits = getDigits(phone);
 
-      if (digits.length !== 11 || !digits.startsWith('7')) { showError('Введите корректный номер: +7 (999) 999-99-99'); return; }
-      if (password.length < 6) { showError('Пароль должен быть минимум 6 символов.'); return; }
+      let hasError = false;
+
+      // ВАЛИДАЦИЯ
+      if (digits.length !== 11 || !digits.startsWith('7')) { 
+        setError('field-phone', true); 
+        hasError = true; 
+      }
+      if (password.length < 6) { 
+        setError('field-password', true); 
+        hasError = true; 
+      }
+
+      if (isRegisterMode) {
+        const name = document.getElementById('regName').value.trim();
+        const surname = document.getElementById('regSurname').value.trim();
+        const realEmail = document.getElementById('regEmail').value.trim();
+
+        if (!name) { setError('field-name', true); hasError = true; }
+        if (!surname) { setError('field-surname', true); hasError = true; }
+        if (!realEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(realEmail)) { setError('field-email', true); hasError = true; }
+      }
+
+      if (hasError) return; // Если есть ошибки, останавливаемся (окно не закрывается)
 
       setButtonLoading(btn, true);
 
@@ -420,45 +474,46 @@
           const surname = document.getElementById('regSurname').value.trim();
           const realEmail = document.getElementById('regEmail').value.trim();
 
-          if (!name || !surname) { showError('Заполните имя и фамилию.'); setButtonLoading(btn, false); return; }
-          if (!realEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(realEmail)) { showError('Введите корректный email.'); setButtonLoading(btn, false); return; }
-
-          // 1. Генерируем уникальный email для Firebase
           const uniqueId = Date.now() + Math.floor(Math.random() * 1000);
           const virtualEmail = `user_${uniqueId}@dom-coffee.ru`;
 
-          // 2. Создаем аккаунт в Firebase
           const cred = await auth.createUserWithEmailAndPassword(virtualEmail, password);
           
-          // 3. Сохраняем профиль в базу
           await db.collection('users').doc(cred.user.uid).set({
             name, surname, phone, realEmail, virtualEmail: virtualEmail,
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
           });
 
-          // 4. Сохраняем в коллекцию для быстрого поиска
           await db.collection('phones').doc(digits).set({
-            uid: cred.user.uid,
-            virtualEmail: virtualEmail
+            uid: cred.user.uid, virtualEmail: virtualEmail
           });
 
           showSuccess('Аккаунт создан! Добро пожаловать в «ДОМ».');
           closeModal('authModal');
         } else {
-          // ВХОД
           const phoneDoc = await db.collection('phones').doc(digits).get();
-          if (!phoneDoc.exists) { showError('Аккаунт не найден. Нажмите «У меня ещё нет аккаунта».'); setButtonLoading(btn, false); return; }
+          if (!phoneDoc.exists) { 
+            setError('field-phone', true);
+            document.querySelector('#field-phone .field-error-text').textContent = 'Аккаунт не найден. Зарегистрируйтесь.';
+            setButtonLoading(btn, false); 
+            return; 
+          }
           const virtualEmail = phoneDoc.data().virtualEmail;
           await auth.signInWithEmailAndPassword(virtualEmail, password);
           closeModal('authModal');
         }
       } catch (error) {
         console.error(error);
-        let msg = 'Ошибка. ';
-        if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') msg = 'Неверный пароль.';
-        else if (error.code === 'auth/email-already-in-use') msg = 'Этот номер уже зарегистрирован. Нажмите «Войти».';
-        else msg += error.message;
-        showError(msg);
+        if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+          setError('field-password', true);
+          document.querySelector('#field-password .field-error-text').textContent = 'Неверный пароль';
+        } else if (error.code === 'auth/email-already-in-use') {
+          setError('field-phone', true);
+          document.querySelector('#field-phone .field-error-text').textContent = 'Номер уже занят';
+        } else {
+          setError('field-phone', true);
+          document.querySelector('#field-phone .field-error-text').textContent = 'Ошибка сервера';
+        }
       } finally { setButtonLoading(btn, false); }
     }
 
@@ -467,6 +522,7 @@
     let resetCooldown = 0;
     function openResetModal() {
       closeModal('authModal'); openModal('resetModal');
+      clearErrors();
       resetCooldown = 0; clearInterval(resetTimerInterval);
       document.getElementById('resetTimerText').textContent = '';
       document.getElementById('resetTimerText').classList.remove('active');
@@ -478,27 +534,29 @@
       box.classList.toggle('open'); toggle.classList.toggle('open');
     }
     async function handleResetPassword() {
+      clearErrors();
       const realEmail = document.getElementById('resetEmail').value.trim();
       const btn = document.getElementById('resetSubmitBtn');
-      if (!realEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(realEmail)) { showError('Введите корректный email.'); return; }
+      
+      if (!realEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(realEmail)) { 
+        setError('field-reset-email', true); 
+        return; 
+      }
 
       setButtonLoading(btn, true);
       try {
-        // 1. Ищем пользователя в базе по НАСТОЯЩЕМУ email
         const usersRef = db.collection('users');
         const snapshot = await usersRef.where('realEmail', '==', realEmail).get();
 
         if (snapshot.empty) {
-          showError('Этот email не привязан ни к одному аккаунту.');
+          setError('field-reset-email', true);
+          document.querySelector('#field-reset-email .field-error-text').textContent = 'Этот email не привязан к аккаунту';
           setButtonLoading(btn, false);
           return;
         }
 
-        // 2. Находим его "секретную" почту
         const userData = snapshot.docs[0].data();
         const virtualEmail = userData.virtualEmail;
-
-        // 3. Отправляем письмо сброса на эту "секретную" почту через Firebase
         await auth.sendPasswordResetEmail(virtualEmail);
         
         showSuccess('Письмо отправлено! Проверьте почту (и папку «Спам»).');
@@ -506,11 +564,8 @@
         document.getElementById('resetEmail').value = '';
         startResetCooldown();
       } catch (error) {
-        console.error('Reset error:', error);
-        let msg = 'Не удалось отправить. ';
-        if (error.code === 'auth/user-not-found') msg = 'Аккаунт не найден.';
-        else msg += error.message;
-        showError(msg);
+        setError('field-reset-email', true);
+        document.querySelector('#field-reset-email .field-error-text').textContent = 'Ошибка отправки';
       } finally { setButtonLoading(btn, false); }
     }
     function startResetCooldown() {
@@ -549,13 +604,14 @@
       } catch (error) {
         console.error(error);
         if (error.code === 'auth/popup-closed-by-user') return;
-        showError('Не удалось войти через Google.');
+        setError('field-phone', true);
+        document.querySelector('#field-phone .field-error-text').textContent = 'Ошибка Google';
       }
     }
 
     async function signOut() {
       try { await auth.signOut(); showSuccess('Вы вышли из аккаунта.'); }
-      catch (error) { showError('Не удалось выйти.'); }
+      catch (error) { setError('field-phone', true); }
     }
 
     auth.onAuthStateChanged(async (user) => {
@@ -563,7 +619,6 @@
         try {
           const userDoc = await db.collection('users').doc(user.uid).get();
           if (!userDoc.exists || !userDoc.data().name) {
-            console.warn('Битый аккаунт, разлогиниваем...');
             await auth.signOut(); return;
           }
           document.getElementById('guestView').classList.add('hidden');
@@ -575,7 +630,7 @@
           document.getElementById('profileSurname').textContent = data.surname || '—';
           document.getElementById('profilePhone').textContent = data.phone || '—';
           document.getElementById('profileEmail').textContent = data.realEmail || data.email || user.email || '—';
-        } catch (e) { console.error(e); await auth.signOut(); }
+        } catch (e) { await auth.signOut(); }
       } else {
         document.getElementById('guestView').classList.remove('hidden');
         document.getElementById('authView').classList.add('hidden');
