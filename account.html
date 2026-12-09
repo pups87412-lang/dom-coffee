@@ -36,6 +36,8 @@
     .nav-center a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--caramel); transition: width 0.3s; }
     .nav-center a:hover { color: var(--espresso); }
     .nav-center a:hover::after { width: 100%; }
+    .nav-center a.active { color: var(--espresso); font-weight: 600; }
+    .nav-center a.active::after { width: 100%; }
     
     .nav-right { display: flex; align-items: center; gap: 12px; }
     .btn-nav { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 24px; border-radius: 50px; font-size: 0.9rem; font-weight: 500; transition: all 0.3s; }
@@ -97,12 +99,9 @@
 
     .user-badge { display: flex; align-items: center; gap: 12px; background: var(--white); padding: 10px 20px; border-radius: 50px; box-shadow: var(--shadow); }
     .user-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--caramel), #D4B896); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 1.1rem; }
-    
-    /* ВКЛАДКИ */
     .tabs { display: flex; gap: 8px; background: var(--white); padding: 6px; border-radius: 16px; margin-bottom: 32px; box-shadow: var(--shadow); flex-wrap: wrap; }
     .tab-btn { flex: 1; min-width: 100px; padding: 14px 20px; border: none; border-radius: 12px; background: transparent; font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 500; color: var(--text-soft); cursor: pointer; transition: all 0.3s ease; }
     .tab-btn.active { background: var(--espresso); color: var(--pearl); box-shadow: 0 4px 16px rgba(59,47,47,0.2); }
-    
     .tab-content { display: none; animation: fadeIn 0.4s ease; }
     .tab-content.active { display: block; }
     
@@ -112,7 +111,6 @@
     .info-label { color: var(--text-soft); font-size: 0.9rem; }
     .info-value { font-weight: 500; color: var(--espresso); }
 
-    /* СТИЛИ ДЛЯ ЗАКАЗОВ */
     .order-card { border: 1px solid var(--silver-light); border-radius: 16px; padding: 20px; margin-bottom: 16px; background: var(--white); transition: border-color 0.3s; }
     .order-card:hover { border-color: var(--caramel); }
     .order-header { display: flex; justify-content: space-between; margin-bottom: 12px; font-weight: 600; font-size: 1.1rem; }
@@ -148,8 +146,11 @@
       <a href="index.html" class="logo"><div class="logo-img-wrapper"><img src="logo.png.png" alt="ДОМ" class="logo-img"></div></a>
       <nav class="nav-center">
         <a href="menu.html">Меню</a>
+        <a href="delivery.html">Доставка</a>
         <a href="reviews.html">Отзывы</a>
+        <a href="faq.html">FAQ</a>
         <a href="index.html#contacts">Контакты</a>
+        <a href="account.html" class="active">Личный кабинет</a>
       </nav>
       <div class="nav-right">
         <button class="btn-nav auth-btn" id="authBtn" onclick="window.location.href='account.html'">Личный кабинет</button>
@@ -161,9 +162,11 @@
   <div class="overlay" id="overlay"></div>
   <nav class="mobile-menu" id="mobileMenu">
     <a href="menu.html">Меню</a>
+    <a href="delivery.html">Доставка</a>
     <a href="reviews.html">Отзывы</a>
+    <a href="faq.html">FAQ</a>
     <a href="index.html#contacts">Контакты</a>
-    <a href="account.html" class="mobile-auth-btn">Личный кабинет</a>
+    <a href="account.html" class="mobile-auth-btn" style="background: var(--caramel);">Личный кабинет</a>
   </nav>
 
   <main class="main-content">
@@ -327,7 +330,8 @@
       <p class="timer-text" id="resetTimerText"></p>
     </div>
   </div>
-    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 
@@ -576,7 +580,11 @@
     }
 
     async function signOut() {
-      try { await auth.signOut(); showSuccess('Вы вышли из аккаунта.'); }
+      try { 
+        await auth.signOut(); 
+        localStorage.removeItem('dom_cart'); // Очищаем корзину при выходе
+        showSuccess('Вы вышли из аккаунта.'); 
+      }
       catch (error) { console.error(error); }
     }
 
@@ -593,7 +601,6 @@
         const orders = [];
         snapshot.forEach(doc => orders.push(doc.data()));
         
-        // Сортируем по дате (сначала новые)
         orders.sort((a, b) => {
           const dateA = a.createdAt ? a.createdAt.toDate() : new Date(0);
           const dateB = b.createdAt ? b.createdAt.toDate() : new Date(0);
@@ -603,7 +610,7 @@
         let html = '';
         orders.forEach(order => {
           const dateStr = order.createdAt ? order.createdAt.toDate().toLocaleDateString('ru-RU') : 'Неизвестно';
-          const itemsStr = order.items.map(i => `${i.name} x${i.qty}`).join(', ');
+          const itemsStr = order.items.map(i => `${i.name} x${i.qty}${i.filling ? ' (' + i.filling + ')' : ''}${i.weight ? ' ' + i.weight + ' ' + (i.unit || 'кг') : ''}`).join(', ');
           
           html += `
             <div class="order-card">
@@ -641,13 +648,13 @@
             document.getElementById('profileEmail').textContent = data.email || user.email || '—';
           }
           
-          // Запускаем загрузку заказов
           loadOrders(user.uid);
 
         } catch (e) { console.error(e); }
       } else {
         document.getElementById('guestView').classList.remove('hidden');
         document.getElementById('authView').classList.add('hidden');
+        localStorage.removeItem('dom_cart');
       }
     });
 
