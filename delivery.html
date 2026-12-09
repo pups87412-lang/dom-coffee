@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
-  <title>FAQ — ДОМ</title>
+  <title>ДОСТАВКА — ДОМ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -57,26 +57,36 @@
     .page-sub { color: var(--text-soft); font-size: 1.1rem; max-width: 600px; margin: 0 auto; animation: slideUp 0.8s ease 0.2s both; }
     @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
 
-    .faq-container { max-width: 900px; margin: 0 auto; padding: 0 24px 100px; position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; }
+    .delivery-content { max-width: 900px; margin: 0 auto; padding: 0 24px 100px; position: relative; z-index: 1; display: flex; flex-direction: column; gap: 32px; }
     
-    .faq-item { background: var(--white); border-radius: 20px; box-shadow: var(--shadow); border: 1px solid rgba(193, 154, 107, 0.15); overflow: hidden; transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); opacity: 0; transform: translateY(60px); }
-    .faq-item.visible { opacity: 1; transform: translateY(0); }
-    .faq-item.scrolled-past { opacity: 0.5; transform: translateY(-30px) scale(0.98); filter: blur(1px); }
-    .faq-item:hover { border-color: var(--caramel); box-shadow: var(--shadow-hover); }
+    .delivery-block { background: var(--white); border-radius: 24px; padding: 48px; box-shadow: var(--shadow); border: 1px solid rgba(193, 154, 107, 0.15); transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); opacity: 0; transform: translateY(60px); }
+    .delivery-block.visible { opacity: 1; transform: translateY(0); }
+    .delivery-block.scrolled-past { opacity: 0.5; transform: translateY(-30px) scale(0.98); filter: blur(1px); }
+    .delivery-block:hover { transform: translateY(-5px) scale(1.01); box-shadow: var(--shadow-hover); border-color: var(--caramel); }
+    
+    .delivery-block h3 { font-size: 1.8rem; color: var(--espresso); margin-bottom: 24px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--silver-light); padding-bottom: 16px; }
+    .delivery-block p { color: var(--text-soft); font-size: 1.05rem; line-height: 1.8; margin-bottom: 20px; }
+    .delivery-block p:last-child { margin-bottom: 0; }
+    
+    .delivery-block ul { list-style: none; padding-left: 0; margin-bottom: 20px; }
+    .delivery-block li { position: relative; padding-left: 28px; margin-bottom: 12px; color: var(--text-soft); font-size: 1.05rem; line-height: 1.6; }
+    .delivery-block li::before { content: '✦'; position: absolute; left: 0; color: var(--caramel); font-weight: bold; font-size: 1.1rem; }
+    
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 24px; }
+    .info-card { background: var(--pearl); padding: 28px; border-radius: 16px; text-align: center; transition: transform 0.3s; }
+    .info-card:hover { transform: scale(1.02); }
+    .info-card h4 { font-size: 1.2rem; color: var(--espresso); margin-bottom: 12px; }
+    .info-card p { color: var(--text-soft); font-size: 0.95rem; margin-bottom: 0; }
 
-    .faq-question { padding: 28px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 600; font-size: 1.15rem; color: var(--espresso); user-select: none; transition: background 0.3s; }
-    .faq-question:hover { background: var(--pearl); }
-    .faq-icon { font-size: 1.8rem; color: var(--caramel); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(193, 154, 107, 0.1); }
-    .faq-item.active .faq-icon { transform: rotate(135deg); background: var(--caramel); color: var(--white); }
-    
-    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), padding 0.5s ease; padding: 0 28px; color: var(--text-soft); font-size: 1.05rem; line-height: 1.8; }
-    .faq-item.active .faq-answer { max-height: 500px; padding-bottom: 28px; }
+    .delivery-btn-wrap { text-align: center; margin-top: 40px; }
+    .btn-large { display: inline-block; padding: 20px 48px; background: linear-gradient(135deg, var(--espresso), #4A3D3D); color: var(--pearl); border-radius: 50px; font-size: 1.2rem; font-weight: 600; transition: all 0.3s; box-shadow: 0 8px 24px rgba(59, 47, 47, 0.2); }
+    .btn-large:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(59, 47, 47, 0.3); background: linear-gradient(135deg, #4A3D3D, var(--espresso)); }
 
     footer { background: var(--white); padding: 56px 24px 36px; text-align: center; border-top: 1px solid rgba(184, 181, 174, 0.3); position: relative; z-index: 1; }
     footer p { color: var(--text-soft); font-size: 0.9rem; margin-bottom: 6px; }
 
     @media (max-width: 1024px) { .nav-center { display: none; } .burger { display: flex; } .nav-right .auth-btn { display: none; } }
-    @media (max-width: 600px) { .page-title { font-size: 2rem; } .faq-question { padding: 20px; font-size: 1rem; } .faq-answer { font-size: 0.95rem; } }
+    @media (max-width: 600px) { .delivery-block { padding: 28px; } .page-title { font-size: 2rem; } .btn-large { padding: 16px 32px; font-size: 1rem; } }
   </style>
 </head>
 <body>
@@ -87,9 +97,9 @@
       <a href="index.html" class="logo"><div class="logo-img-wrapper"><img src="logo.png.png" alt="ДОМ" class="logo-img"></div></a>
       <nav class="nav-center">
         <a href="menu.html">Меню</a>
-        <a href="delivery.html">Доставка</a>
+        <a href="delivery.html" class="active">Доставка</a>
         <a href="reviews.html">Отзывы</a>
-        <a href="faq.html" class="active">FAQ</a>
+        <a href="faq.html">FAQ</a>
         <a href="index.html#contacts">Контакты</a>
       </nav>
       <div class="nav-right">
@@ -102,19 +112,67 @@
   <div class="overlay" id="overlay"></div>
   <nav class="mobile-menu" id="mobileMenu">
     <a href="menu.html">Меню</a>
-    <a href="delivery.html">Доставка</a>
+    <a href="delivery.html" style="color: var(--caramel); font-weight: bold;">Доставка</a>
     <a href="reviews.html">Отзывы</a>
-    <a href="faq.html" style="color: var(--caramel); font-weight: bold;">FAQ</a>
+    <a href="faq.html">FAQ</a>
     <a href="index.html#contacts">Контакты</a>
     <a href="account.html" class="mobile-auth-btn">Личный кабинет</a>
   </nav>
 
   <div class="page-header">
-    <h1 class="page-title">ЧАСТЫЕ ВОПРОСЫ</h1>
-    <p class="page-sub">Ответы на всё, что важно знать перед заказом. Более 30 вопросов и ответов.</p>
+    <h1 class="page-title">ДОСТАВКА</h1>
+    <p class="page-sub">Мы привезем ваши любимые десерты прямо к двери. Быстро, бережно и с любовью.</p>
   </div>
 
-  <div class="faq-container" id="faqContainer"></div>
+  <div class="delivery-content">
+    
+    <div class="delivery-block">
+      <h3>☕ Доставка есть</h3>
+      <p>В карточке кофейни «Дом» указана услуга доставка. Конкретные условия (минимальный заказ, зона, стоимость) в каталоге не расписаны — лучше уточнить по телефону.</p>
+      <p>Мы работаем ежедневно: <strong>пн–пт 08:00–21:00, сб–вс 09:00–21:00</strong>. Сейчас как раз в рабочем времени, так что мы можем принять ваш заказ!</p>
+      <p>Наша команда делает всё возможное, чтобы ваш заказ приехал вовремя и в идеальном состоянии. Мы используем специальные термобоксы для тортов и десертов, чтобы сохранить их вкус и внешний вид.</p>
+    </div>
+
+    <div class="delivery-block">
+      <h3>📍 Зона доставки</h3>
+      <p>Мы доставляем по всему городу Барнаул. Стоимость доставки зависит от удаленности вашего адреса от кондитерской (ул. Энтузиастов, 59).</p>
+      <ul>
+        <li>Центр города — 200 ₽</li>
+        <li>Отдаленные районы — от 300 ₽</li>
+        <li>При заказе от 5000 ₽ — доставка бесплатно</li>
+      </ul>
+      <p>Если вы находитесь за городом, свяжитесь с нами для уточнения возможности и стоимости доставки.</p>
+    </div>
+
+    <div class="delivery-block">
+      <h3>⏰ Время доставки</h3>
+      <p>Мы стараемся доставить ваш заказ как можно быстрее.</p>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>Стандартная</h4>
+          <p>В течение 2-3 часов после подтверждения заказа.</p>
+        </div>
+        <div class="info-card">
+          <h4>Экспресс</h4>
+          <p>В течение 1 часа (только по центру, за доп. плату).</p>
+        </div>
+        <div class="info-card">
+          <h4>К определенному времени</h4>
+          <p>Укажите время в комментарии к заказу, и мы привезем точно в срок.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="delivery-block">
+      <h3>📞 Как заказать доставку?</h3>
+      <p>Оформить заказ можно прямо на сайте в разделе <strong>Меню</strong>. Добавьте товары в корзину и при оформлении выберите способ доставки.</p>
+      <p>Если у вас есть вопросы, напишите нам в Telegram <strong>@dom_gr_entuziastov</strong> или позвоните по телефону <strong>+7 (913) 221-89-80</strong>.</p>
+      <div class="delivery-btn-wrap">
+        <a href="menu.html" class="btn-large">Перейти в меню</a>
+      </div>
+    </div>
+
+  </div>
 
   <footer>
     <div class="logo-img-wrapper" style="margin: 0 auto 16px; width: 50px; height: 50px;"><img src="logo.png.png" alt="ДОМ" class="logo-img"></div>
@@ -124,65 +182,6 @@
   </footer>
 
   <script>
-    const faqs = [
-      { q: 'Где вы находитесь?', a: 'Мы находимся по адресу: г. Барнаул, ул. Энтузиастов, 59. Работаем ежедневно: пн–пт 08:00–21:00, сб–вс 09:00–21:00.' },
-      { q: 'Сколько времени готовится торт на заказ?', a: 'Стандартный торт — 3 дня. Свадебные — 14 дней. Но есть возможность оформить торт ~2кг за 30 минут, уточняйте у менеджера.' },
-      { q: 'Есть ли доставка?', a: 'Да, мы осуществляем доставку по Барнаулу. Стоимость зависит от района. При заказе от 5000 ₽ — доставка бесплатно.' },
-      { q: 'Можно ли выбрать начинку для торта?', a: 'Конечно! В меню, при нажатии на торт, открывается карточка с полным списком начинок. Вы можете выбрать любую из них.' },
-      { q: 'Как оплатить заказ?', a: 'Оплата производится при получении заказа (наличными или картой) или онлайн на сайте (если подключена оплата).' },
-      { q: 'Можно ли заказать торт без сахара?', a: 'К сожалению, наши рецепты предполагают использование сахара. Но у нас есть десерты с меньшим содержанием сахара, уточняйте у менеджера.' },
-      { q: 'Работаете ли вы в праздничные дни?', a: 'Мы работаем в большинство праздничных дней, но график может меняться. Пожалуйста, уточняйте по телефону.' },
-      { q: 'Можно ли прийти с детьми?', a: 'Да, конечно! У нас есть детское меню и удобные места для семей с детьми.' },
-      { q: 'Можно ли заказать торт на свадьбу?', a: 'Да, мы делаем свадебные торты. Заказ принимается минимум за 14 дней.' },
-      { q: 'Какие начинки для тортов вы предлагаете?', a: 'У нас более 12 видов начинок: Сникерс, Красный бархат, Манго-маракуйя, Ваниль-клубника, Вишня-шоколад, Баноффипай, Киндер, Наполеон, Медовик, Молочная девочка, Карамельная девочка, Милка.' },
-      { q: 'Можно ли заказать бенто-торт за 15 минут?', a: 'Да, у нас всегда есть заготовки. Но время зависит от сложности дизайна. Уточняйте у менеджера.' },
-      { q: 'Есть ли у вас безглютеновые десерты?', a: 'К сожалению, пока нет. Но мы работаем над этим.' },
-      { q: 'Можно ли заказать доставку на дом?', a: 'Да, доставка по Барнаулу. Подробнее на странице «Доставка».' },
-      { q: 'Сколько стоит доставка?', a: 'В центр — 200 ₽, в отдаленные районы — от 300 ₽. При заказе от 5000 ₽ — бесплатно.' },
-      { q: 'Можно ли забрать заказ самостоятельно?', a: 'Да, самовывоз с ул. Энтузиастов, 59. Мы сообщим, когда заказ будет готов.' },
-      { q: 'Как связаться с вами?', a: 'Телефон: +7 (913) 221-89-80. Telegram: @dom_gr_entuziastov.' },
-      { q: 'Принимаете ли вы заказы на корпоративы?', a: 'Да, мы делаем корпоративные заказы. Уточняйте детали у менеджера.' },
-      { q: 'Можно ли изменить заказ после оформления?', a: 'Если заказ еще не начали готовить, можно. Свяжитесь с нами как можно скорее.' },
-      { q: 'Есть ли у вас подарочные сертификаты?', a: 'Да, есть. Уточняйте у менеджера.' },
-      { q: 'Можно ли заказать торт с фотографией?', a: 'Да, мы можем нанести фото на торт. Уточняйте стоимость и сроки.' },
-      { q: 'Какие способы оплаты вы принимаете?', a: 'Наличные, банковские карты, перевод на карту.' },
-      { q: 'Есть ли у вас парковка?', a: 'Да, рядом с кондитерской есть бесплатная парковка.' },
-      { q: 'Можно ли прийти без брони?', a: 'Да, но в выходные может быть многолюдно. Рекомендуем бронировать столик заранее.' },
-      { q: 'Есть ли у вас Wi-Fi?', a: 'Да, бесплатный Wi-Fi для гостей.' },
-      { q: 'Можно ли взять еду с собой?', a: 'Да, у нас есть упаковка для еды на вынос.' },
-      { q: 'Есть ли у вас веранда?', a: 'К сожалению, веранды нет, но у нас уютный зал.' },
-      { q: 'Можно ли заказать торт с доставкой в другой город?', a: 'Нет, доставка только по Барнаулу.' },
-      { q: 'Есть ли у вас скидки для постоянных клиентов?', a: 'Да, у нас есть система лояльности. Уточняйте у менеджера.' },
-      { q: 'Можно ли заказать торт на день рождения ребенка?', a: 'Да, у нас есть детские торты с ярким дизайном.' },
-      { q: 'Какие сроки хранения тортов?', a: 'Торты хранятся 48-72 часа в холодильнике.' },
-      { q: 'Можно ли заморозить торт?', a: 'Не рекомендуем, так как это может испортить вкус и текстуру.' },
-      { q: 'Есть ли у вас доставка на следующий день?', a: 'Да, если заказ оформлен до 18:00.' }
-    ];
-
-    const container = document.getElementById('faqContainer');
-    faqs.forEach((faq, index) => {
-      const item = document.createElement('div');
-      item.className = 'faq-item';
-      item.innerHTML = `
-        <div class="faq-question" onclick="toggleFaq(this)">
-          <span>${faq.q}</span>
-          <span class="faq-icon">+</span>
-        </div>
-        <div class="faq-answer">${faq.a}</div>
-      `;
-      container.appendChild(item);
-    });
-
-    function toggleFaq(element) {
-      const item = element.parentElement;
-      const wasActive = item.classList.contains('active');
-      document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
-      if (!wasActive) {
-        item.classList.add('active');
-      }
-    }
-
-    // АНИМАЦИЯ ПРИ СКРОЛЛЕ
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -201,7 +200,7 @@
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
-    document.querySelectorAll('.faq-item').forEach(item => observer.observe(item));
+    document.querySelectorAll('.delivery-block').forEach(block => observer.observe(block));
 
     const burger = document.getElementById('burger');
     const mobileMenu = document.getElementById('mobileMenu');
