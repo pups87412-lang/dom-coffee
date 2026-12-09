@@ -126,7 +126,7 @@
     <a href="menu.html">Меню</a>
     <a href="reviews.html" style="color: var(--caramel); font-weight: bold;">Отзывы</a>
     <a href="index.html#contacts">Контакты</a>
-    <a href="#" class="mobile-auth-btn" id="mobileAuthBtn">Войти</a>
+    <a href="account.html" class="mobile-auth-btn" id="mobileAuthBtn">Войти</a>
   </nav>
 
   <div class="page-header">
@@ -181,29 +181,37 @@
     <button class="btn-load-more" id="loadMoreBtn">Показать еще</button>
   </div>
 
+  <!-- FIREBASE (ИСПРАВЛЕНО) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-    import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
     const firebaseConfig = { apiKey: "AIzaSyDcI0MxExksdIi6oz5BvDaHn5Exim-AgEI", authDomain: "dom-coffee.firebaseapp.com", projectId: "dom-coffee", storageBucket: "dom-coffee.firebasestorage.app", messagingSenderId: "323210559263", appId: "1:323210559263:web:b0605e6e409db00debba2a" };
-    const app = initializeApp(firebaseConfig); const auth = getAuth(app); const provider = new GoogleAuthProvider();
+    const app = initializeApp(firebaseConfig); const auth = getAuth(app);
 
     const authBtn = document.getElementById('authBtn');
     const mobileAuthBtn = document.getElementById('mobileAuthBtn');
 
+    // ВСЕГДА ведём на страницу входа, никакого автоматического Google
     function handleLogin(e) {
       if (e) e.preventDefault();
-      if (auth.currentUser) window.location.href = 'account.html';
-      else signInWithPopup(auth, provider).catch(console.error);
+      window.location.href = 'account.html';
     }
     authBtn.addEventListener('click', handleLogin);
     mobileAuthBtn.addEventListener('click', handleLogin);
 
     onAuthStateChanged(auth, (user) => { 
-      if (user) { authBtn.textContent = "Личный кабинет"; mobileAuthBtn.textContent = "Личный кабинет"; } 
-      else { authBtn.textContent = "Войти"; mobileAuthBtn.textContent = "Войти"; }
+      if (user) { 
+        authBtn.textContent = "Личный кабинет"; 
+        mobileAuthBtn.textContent = "Личный кабинет"; 
+      } 
+      else { 
+        authBtn.textContent = "Войти"; 
+        mobileAuthBtn.textContent = "Войти"; 
+      }
     });
   </script>
 
+  <!-- ЛОГИКА ОТЗЫВОВ -->
   <script>
     const names = ['Анна С.', 'Михаил', 'Екатерина В.', 'Ольга', 'Дмитрий', 'Светлана', 'Алексей', 'Мария', 'Иван', 'Наталья', 'Сергей', 'Юлия'];
     const tagsList = ['Постоянный гость', 'Работал за ноутбуком', 'Заказывал торт', 'Был с семьей', 'Пробовал десерты', 'Пил кофе с собой'];
