@@ -152,7 +152,7 @@
 <body>
   <div class="liquid-silver"></div>
 
-  <!-- ШАПКА (как на главной) -->
+  <!-- ШАПКА -->
   <header>
     <div class="nav-wrap">
       <a href="index.html" class="logo"><div class="logo-img-wrapper"><img src="logo.png.png" alt="ДОМ" class="logo-img"></div></a>
@@ -325,9 +325,10 @@
         Войти через Google
       </button>
 
-      <p class="text-center mt-20">
+      <!-- ИСПРАВЛЕНО: Ровная кнопка "Забыли пароль" -->
+      <div class="text-center mt-20" style="display: flex; justify-content: center; width: 100%;">
         <span class="link-text" onclick="openResetModal()">Забыли пароль?</span>
-      </p>
+      </div>
     </div>
   </div>
 
@@ -528,6 +529,7 @@
         else if (error.code === 'auth/too-many-requests') msg = 'Слишком много попыток. Подождите немного.';
         else msg += error.message;
         showError(msg);
+        // Окно входа остается открытым, модалка ошибки перекрывает его поверх
       } finally {
         setButtonLoading(btn, false);
       }
@@ -629,15 +631,12 @@
       if (user) {
         try {
           const userDoc = await db.collection('users').doc(user.uid).get();
-          
-          // Если документа нет ИЛИ в нём нет имени — значит, это "битый" аккаунт
           if (!userDoc.exists || !userDoc.data().name) {
             console.warn('Битый аккаунт, разлогиниваем...');
             await auth.signOut();
-            return; // Выходим, экран переключится на гостевой
+            return;
           }
 
-          // Если всё ок — показываем кабинет
           document.getElementById('guestView').classList.add('hidden');
           document.getElementById('authView').classList.remove('hidden');
 
