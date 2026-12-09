@@ -389,9 +389,225 @@
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    const burger = document.getElementById('burger'); const mobileMenu = document.getElementById('mobileMenu'); const overlay = document.getElementById('overlay');
-    burger.addEventListener('click', () => { const isOpen = mobileMenu.classList.contains('open'); burger.classList.toggle('active', !isOpen); mobileMenu.classList.toggle('open', !isOpen); overlay.classList.toggle('show', !isOpen); document.body.style.overflow = !isOpen ? 'hidden' : ''; });
-    overlay.addEventListener('click', () => { burger.classList.remove('active'); mobileMenu.classList.remove('open'); overlay.classList.remove('show'); document.body.style.overflow = ''; });
+     <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+    import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+    const firebaseConfig = { apiKey: "AIzaSyDcI0MxExksdIi6oz5BvDaHn5Exim-AgEI", authDomain: "dom-coffee.firebaseapp.com", projectId: "dom-coffee", storageBucket: "dom-coffee.firebasestorage.app", messagingSenderId: "323210559263", appId: "1:323210559263:web:b0605e6e409db00debba2a" };
+    const app = initializeApp(firebaseConfig); const auth = getAuth(app); const provider = new GoogleAuthProvider();
+
+    const authBtn = document.getElementById('authBtn');
+    authBtn.addEventListener('click', () => { if (auth.currentUser) window.location.href = 'account.html'; else signInWithPopup(auth, provider).catch(console.error); });
+    onAuthStateChanged(auth, (user) => { if (user) authBtn.textContent = "Личный кабинет"; else authBtn.textContent = "Войти"; });
+
+    const baristas = [
+      { name: 'Алексей', emoji: '👨‍🍳', desc: 'Более 5 лет опыта. Готовит лучший латте в Барнауле и знает всё о зёрнах.' },
+      { name: 'Мария', emoji: '👩‍🍳', desc: 'Наш главный кондитер. Создает торты, которые становятся центром любого праздника.' },
+      { name: 'Дмитрий', emoji: '🧑‍🍳', desc: 'Эксперт по авторским напиткам. Его бабл-ти и смузи покоряют с первого глотка.' },
+      { name: 'Елена', emoji: '👩‍🍳', desc: 'Знает всё о десертах. Подберет идеальную начинку для вашего бенто-торта.' }
+    ];
+    const now = new Date();
+    const start = new Date(now.getFullYear(), 0, 0);
+    const diff = now - start;
+    const oneDay = 1000 * 60 * 60 * 24;
+    const dayOfYear = Math.floor(diff / oneDay);
+    const todayBarista = baristas[dayOfYear % baristas.length];
+    
+    const baristaCard = document.getElementById('baristaCard');
+    if (baristaCard) {
+      baristaCard.innerHTML = `
+        <div class="barista-avatar">${todayBarista.emoji}</div>
+        <div class="barista-info">
+          <div class="barista-badge">★ Бариста дня</div>
+          <h3 class="barista-name">${todayBarista.name}</h3>
+          <p class="barista-desc">${todayBarista.desc}</p>
+        </div>
+      `;
+    }
+
+    // ===== ИСПРАВЛЕННЫЙ СТАТУС РАБОТЫ =====
+    function updateWorkStatus() {
+      const statusEl = document.getElementById('workStatus');
+      if (!statusEl) return;
+
+      // Получаем текущее время в UTC (всемирное)
+      const now = new Date();
+      const utcTime = now.getTime() + (now.getTimezoneOffset() * 60000);
+      
+      // Прибавляем 7 часов для Барнаула (UTC+7)
+      const barnaulTime = new Date(utcTime + (7 * 60 * 60 * 1000));
+      
+      const day = barnaulTime.getDay(); // 0 - Воскресенье, 6 - Суббота
+      const hour = barnaulTime.getHours();
+      const minute = barnaulTime.getMinutes();
+      const timeInMinutes = hour * 60 + minute;
+
+      let isOpen = false; 
+      let openTime, closeTime;
+
+      // Сб-Вс: с 09:00 до 21:00
+      if (day === 0 || day === 6) { 
+        openTime = 9 * 60; 
+        closeTime = 21 * 60; 
+      } 
+      // Пн-Пт: с 08:00 до 21:00
+      else { 
+        openTime = 8 * 60; 
+        closeTime = 21 * 60; 
+      }
+      
+      // Проверка: если время больше открытия и меньше закрытия
+      if (timeInMinutes >= openTime && timeInMinutes < closeTime) { 
+        isOpen = true; 
+      }
+
+      // Выводим красивый бейдж
+      if (isOpen) { 
+        statusEl.className = 'status-badge status-open'; 
+        statusEl.innerHTML = '<span class="status-dot"></span> Открыто сейчас'; 
+      } else { 
+        statusEl.className = 'status-badge status-closed'; 
+        statusEl.innerHTML = '<span class="status-dot"></span> Закрыто сейчас'; 
+      }
+
+      // Для удобства проверки выводим текущее время Барнаула в консоль
+      console.log(`Барнаул сейчас: ${barnaulTime.toLocaleString('ru-RU')} | Статус: ${isOpen ? 'ОТКРЫТО' : 'ЗАКРЫТО'}`);
+    }
+
+    // Запускаем сразу и обновляем каждую минуту
+    updateWorkStatus();
+    setInterval(updateWorkStatus, 60000);
+
+    document.querySelectorAll('.faq-question').forEach(item => {
+      item.addEventListener('click', () => { item.parentElement.classList.toggle('active'); });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+   <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+    import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+    const firebaseConfig = { apiKey: "AIzaSyDcI0MxExksdIi6oz5BvDaHn5Exim-AgEI", authDomain: "dom-coffee.firebaseapp.com", projectId: "dom-coffee", storageBucket: "dom-coffee.firebasestorage.app", messagingSenderId: "323210559263", appId: "1:323210559263:web:b0605e6e409db00debba2a" };
+    const app = initializeApp(firebaseConfig); const auth = getAuth(app); const provider = new GoogleAuthProvider();
+
+    const authBtn = document.getElementById('authBtn');
+    authBtn.addEventListener('click', () => { if (auth.currentUser) window.location.href = 'account.html'; else signInWithPopup(auth, provider).catch(console.error); });
+    onAuthStateChanged(auth, (user) => { if (user) authBtn.textContent = "Личный кабинет"; else authBtn.textContent = "Войти"; });
+
+    const baristas = [
+      { name: 'Алексей', emoji: '👨‍🍳', desc: 'Более 5 лет опыта. Готовит лучший латте в Барнауле и знает всё о зёрнах.' },
+      { name: 'Мария', emoji: '👩‍🍳', desc: 'Наш главный кондитер. Создает торты, которые становятся центром любого праздника.' },
+      { name: 'Дмитрий', emoji: '🧑‍🍳', desc: 'Эксперт по авторским напиткам. Его бабл-ти и смузи покоряют с первого глотка.' },
+      { name: 'Елена', emoji: '👩‍🍳', desc: 'Знает всё о десертах. Подберет идеальную начинку для вашего бенто-торта.' }
+    ];
+    const now = new Date();
+    const start = new Date(now.getFullYear(), 0, 0);
+    const diff = now - start;
+    const oneDay = 1000 * 60 * 60 * 24;
+    const dayOfYear = Math.floor(diff / oneDay);
+    const todayBarista = baristas[dayOfYear % baristas.length];
+    
+    const baristaCard = document.getElementById('baristaCard');
+    if (baristaCard) {
+      baristaCard.innerHTML = `
+        <div class="barista-avatar">${todayBarista.emoji}</div>
+        <div class="barista-info">
+          <div class="barista-badge">★ Бариста дня</div>
+          <h3 class="barista-name">${todayBarista.name}</h3>
+          <p class="barista-desc">${todayBarista.desc}</p>
+        </div>
+      `;
+    }
+
+    // ===== ИСПРАВЛЕННЫЙ СТАТУС РАБОТЫ (ПО БАРНАУЛУ) =====
+    function updateWorkStatus() {
+      const statusEl = document.getElementById('workStatus');
+      if (!statusEl) return;
+
+      // Получаем текущее время в UTC (всемирное)
+      const now = new Date();
+      const utcTime = now.getTime() + (now.getTimezoneOffset() * 60000);
+      
+      // Прибавляем 7 часов для Барнаула (UTC+7)
+      const barnaulTime = new Date(utcTime + (7 * 60 * 60 * 1000));
+      
+      const day = barnaulTime.getDay(); // 0 - Воскресенье, 6 - Суббота
+      const hour = barnaulTime.getHours();
+      const minute = barnaulTime.getMinutes();
+      const timeInMinutes = hour * 60 + minute;
+
+      let isOpen = false; 
+      let openTime, closeTime;
+
+      // Сб-Вс: с 09:00 до 21:00
+      if (day === 0 || day === 6) { 
+        openTime = 9 * 60; 
+        closeTime = 21 * 60; 
+      } 
+      // Пн-Пт: с 08:00 до 21:00
+      else { 
+        openTime = 8 * 60; 
+        closeTime = 21 * 60; 
+      }
+      
+      // Проверка: если время больше открытия и меньше закрытия
+      if (timeInMinutes >= openTime && timeInMinutes < closeTime) { 
+        isOpen = true; 
+      }
+
+      // Выводим красивый бейдж
+      if (isOpen) { 
+        statusEl.className = 'status-badge status-open'; 
+        statusEl.innerHTML = '<span class="status-dot"></span> Открыто сейчас'; 
+      } else { 
+        statusEl.className = 'status-badge status-closed'; 
+        statusEl.innerHTML = '<span class="status-dot"></span> Закрыто сейчас'; 
+      }
+
+      // Для удобства проверки выводим текущее время Барнаула в консоль
+      console.log(`Барнаул сейчас: ${barnaulTime.toLocaleString('ru-RU')} | Статус: ${isOpen ? 'ОТКРЫТО' : 'ЗАКРЫТО'}`);
+    }
+
+    // Запускаем сразу и обновляем каждую минуту
+    updateWorkStatus();
+    setInterval(updateWorkStatus, 60000);
+
+    // FAQ аккордеон
+    document.querySelectorAll('.faq-question').forEach(item => {
+      item.addEventListener('click', () => { item.parentElement.classList.toggle('active'); });
+    });
+
+    // Анимации появления
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Бургер-меню
+    const burger = document.getElementById('burger'); 
+    const mobileMenu = document.getElementById('mobileMenu'); 
+    const overlay = document.getElementById('overlay');
+    
+    if (burger) {
+      burger.addEventListener('click', () => { 
+        const isOpen = mobileMenu.classList.contains('open'); 
+        burger.classList.toggle('active', !isOpen); 
+        mobileMenu.classList.toggle('open', !isOpen); 
+        overlay.classList.toggle('show', !isOpen); 
+        document.body.style.overflow = !isOpen ? 'hidden' : ''; 
+      });
+    }
+    
+    if (overlay) {
+      overlay.addEventListener('click', () => { 
+        burger.classList.remove('active'); 
+        mobileMenu.classList.remove('open'); 
+        overlay.classList.remove('show'); 
+        document.body.style.overflow = ''; 
+      });
+    }
   </script>
 </body>
 </html>
