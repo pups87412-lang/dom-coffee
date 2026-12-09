@@ -287,8 +287,8 @@
     <div class="auth-prompt-box">
       <div class="auth-icon">🔒</div>
       <h2 class="auth-title">Требуется вход</h2>
-      <p class="auth-desc">Чтобы добавлять товары в корзину и оформлять заказы, пожалуйста, войдите через Google.</p>
-      <button class="auth-btn-primary" onclick="loginFromPrompt()">Войти через Google</button>
+      <p class="auth-desc">Чтобы добавлять товары в корзину и оформлять заказы, пожалуйста, войдите в аккаунт.</p>
+      <button class="auth-btn-primary" onclick="loginFromPrompt()">Перейти к входу</button>
       <button class="auth-btn-secondary" onclick="closeAuthPrompt()" style="margin-top: 10px;">Отмена</button>
     </div>
   </div>
@@ -310,17 +310,31 @@
   <!-- FIREBASE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-    import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
     const firebaseConfig = { apiKey: "AIzaSyDcI0MxExksdIi6oz5BvDaHn5Exim-AgEI", authDomain: "dom-coffee.firebaseapp.com", projectId: "dom-coffee", storageBucket: "dom-coffee.firebasestorage.app", messagingSenderId: "323210559263", appId: "1:323210559263:web:b0605e6e409db00debba2a" };
-    const app = initializeApp(firebaseConfig); const auth = getAuth(app); const provider = new GoogleAuthProvider();
+    const app = initializeApp(firebaseConfig); const auth = getAuth(app);
 
     const authBtn = document.getElementById('authBtn'); const mobileAuthBtn = document.getElementById('mobileAuthBtn');
-    function handleLogin(e) { if (e) e.preventDefault(); if (auth.currentUser) window.location.href = 'account.html'; else signInWithPopup(auth, provider).catch(console.error); }
-    authBtn.addEventListener('click', handleLogin); mobileAuthBtn.addEventListener('click', handleLogin);
+    
+    // ВСЕГДА ведём на страницу входа, никакого автоматического Google
+    function handleLogin(e) { 
+      if (e) e.preventDefault(); 
+      window.location.href = 'account.html'; 
+    }
+    authBtn.addEventListener('click', handleLogin); 
+    mobileAuthBtn.addEventListener('click', handleLogin);
 
     onAuthStateChanged(auth, (user) => { 
-      if (user) { authBtn.textContent = "Личный кабинет"; mobileAuthBtn.textContent = "Личный кабинет"; window.currentAuthUser = user; } 
-      else { authBtn.textContent = "Войти"; mobileAuthBtn.textContent = "Войти"; window.currentAuthUser = null; }
+      if (user) { 
+        authBtn.textContent = "Личный кабинет"; 
+        mobileAuthBtn.textContent = "Личный кабинет"; 
+        window.currentAuthUser = user; 
+      } 
+      else { 
+        authBtn.textContent = "Войти"; 
+        mobileAuthBtn.textContent = "Войти"; 
+        window.currentAuthUser = null; 
+      }
     });
   </script>
 
@@ -491,7 +505,12 @@
 
     window.showAuthPrompt = function() { document.getElementById('authPromptModal').classList.add('show'); }
     window.closeAuthPrompt = function() { document.getElementById('authPromptModal').classList.remove('show'); }
-    window.loginFromPrompt = function() { closeAuthPrompt(); signInWithPopup(auth, provider).catch(console.error); }
+    
+    // ИСПРАВЛЕНО: Теперь просто ведём на страницу аккаунта
+    window.loginFromPrompt = function() { 
+      closeAuthPrompt(); 
+      window.location.href = 'account.html'; 
+    }
 
     renderProducts(); updateCartUI();
 
