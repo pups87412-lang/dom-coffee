@@ -248,7 +248,7 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА ВХОДА (ТЕПЕРЬ С ДВУМЯ КНОПКАМИ) -->
+  <!-- МОДАЛКА ВХОДА / РЕГИСТРАЦИИ -->
   <div class="modal-overlay" id="authModal">
     <div class="modal-card">
       <button class="modal-close" onclick="closeModal('authModal')">×</button>
@@ -264,18 +264,15 @@
         <input type="password" id="passwordInput" placeholder="Минимум 6 символов" autocomplete="current-password">
       </div>
 
-      <!-- Поля для регистрации (скрыты) -->
+      <!-- Скрытые поля для регистрации (появляются только по кнопке) -->
       <div id="registerFields" class="hidden">
         <div class="field"><label>Имя</label><input type="text" id="regName" placeholder="Иван" autocomplete="given-name"></div>
         <div class="field"><label>Фамилия</label><input type="text" id="regSurname" placeholder="Иванов" autocomplete="family-name"></div>
         <div class="field"><label>Email для восстановления пароля</label><input type="email" id="regEmail" placeholder="example@mail.ru" autocomplete="email"></div>
       </div>
 
-      <!-- ДВЕ КНОПКИ: ВОЙТИ и ЗАРЕГИСТРИРОВАТЬСЯ -->
-      <div id="authActions">
-        <button class="btn-primary" onclick="handleAuth('login')">Войти</button>
-        <button class="btn-secondary" onclick="handleAuth('register')" style="margin-top: 12px;">Зарегистрироваться</button>
-      </div>
+      <button class="btn-primary" id="authSubmitBtn" onclick="handleAuthSubmit()">Войти</button>
+      <button class="btn-secondary" id="toggleModeBtn" onclick="toggleRegisterMode()">У меня ещё нет аккаунта</button>
 
       <div class="divider">или</div>
 
@@ -336,10 +333,8 @@
 
     let googleClickAllowed = false;
     function handleGoogleClick(event) {
-      event.preventDefault();
-      event.stopPropagation();
-      googleClickAllowed = true;
-      signInWithGoogle();
+      event.preventDefault(); event.stopPropagation();
+      googleClickAllowed = true; signInWithGoogle();
     }
 
     function phoneToEmail(phone) {
@@ -353,16 +348,9 @@
     function closeModal(id) { document.getElementById(id).classList.remove('active'); }
     function showError(text) { document.getElementById('errorText').textContent = text; openModal('errorModal'); }
     function showSuccess(text) { document.getElementById('successText').textContent = text; openModal('successModal'); }
-    
     function setButtonLoading(btn, loading) {
-      if (loading) {
-        btn.disabled = true;
-        btn.dataset.originalText = btn.innerHTML;
-        btn.innerHTML = '<span class="spinner"></span> Подождите...';
-      } else {
-        btn.disabled = false;
-        btn.innerHTML = btn.dataset.originalText || btn.innerHTML;
-      }
+      if (loading) { btn.disabled = true; btn.dataset.originalText = btn.innerHTML; btn.innerHTML = '<span class="spinner"></span> Подождите...'; }
+      else { btn.disabled = false; btn.innerHTML = btn.dataset.originalText || btn.innerHTML; }
     }
 
     function formatPhoneInput(input) {
@@ -389,17 +377,38 @@
     }
 
     function openAuthModal() {
-      document.getElementById('registerFields').classList.add('hidden');
-      document.getElementById('authModalTitle').textContent = 'Вход в аккаунт';
-      document.getElementById('authModalSubtitle').textContent = 'Войдите по номеру телефона или через Google.';
+      if (isRegisterMode) toggleRegisterMode();
       openModal('authModal');
     }
 
-    // ГЛАВНАЯ ФУНКЦИЯ (ВХОД ИЛИ РЕГИСТРАЦИЯ)
-    async function handleAuth(action) {
+    let isRegisterMode = false;
+    function toggleRegisterMode() {
+      isRegisterMode = !isRegisterMode;
+      const regFields = document.getElementById('registerFields');
+      const title = document.getElementById('authModalTitle');
+      const subtitle = document.getElementById('authModalSubtitle');
+      const submitBtn = document.getElementById('authSubmitBtn');
+      const toggleBtn = document.getElementById('toggleModeBtn');
+
+      if (isRegisterMode) {
+        regFields.classList.remove('hidden');
+        title.textContent = 'Регистрация по номеру';
+        subtitle.textContent = 'Создайте аккаунт, чтобы оформлять заказы.';
+        submitBtn.textContent = 'Зарегистрироваться';
+        toggleBtn.textContent = 'У меня уже есть аккаунт';
+      } else {
+        regFields.classList.add('hidden');
+        title.textContent = 'Вход в аккаунт';
+        subtitle.textContent = 'Войдите по номеру телефона или через Google.';
+        submitBtn.textContent = 'Войти';
+        toggleBtn.textContent = 'У меня ещё нет аккаунта';
+      }
+    }
+
+    async function handleAuthSubmit() {
       const phone = document.getElementById('phoneInput').value.trim();
       const password = document.getElementById('passwordInput').value;
-      const btn = action === 'login' ? document.querySelector('#authActions .btn-primary') : document.querySelector('#authActions .btn-secondary');
+      const btn = document.getElementById('authSubmitBtn');
 
       const digits = phone.replace(/\D/g, '');
       if (digits.length !== 11 || !digits.startsWith('7')) { showError('Введите корректный номер: +7 (999) 999-99-99'); return; }
@@ -414,7 +423,7 @@
       }, 10000);
 
       try {
-        if (action === 'register') {
+        if (isRegisterMode) {
           const name = document.getElementById('regName').value.trim();
           const surname = document.getElementById('regSurname').value.trim();
           const realEmail = document.getElementById('regEmail').value.trim();
@@ -439,7 +448,7 @@
         clearTimeout(timeoutId);
         console.error(error);
         let msg = 'Ошибка. ';
-        if (error.code === 'auth/user-not-found') msg = 'Аккаунт не найден. Нажмите «Зарегистрироваться».';
+        if (error.code === 'auth/user-not-found') msg = 'Аккаунт не найден. Нажмите «У меня ещё нет аккаунта».';
         else if (error.code === 'auth/wrong-password') msg = 'Неверный пароль.';
         else if (error.code === 'auth/invalid-credential') msg = 'Неверный номер или пароль.';
         else if (error.code === 'auth/email-already-in-use') msg = 'Этот номер уже зарегистрирован. Нажмите «Войти».';
@@ -454,20 +463,16 @@
     let resetTimerInterval = null;
     let resetCooldown = 0;
     function openResetModal() {
-      closeModal('authModal');
-      openModal('resetModal');
-      resetCooldown = 0;
-      clearInterval(resetTimerInterval);
+      closeModal('authModal'); openModal('resetModal');
+      resetCooldown = 0; clearInterval(resetTimerInterval);
       document.getElementById('resetTimerText').textContent = '';
       document.getElementById('resetTimerText').classList.remove('active');
       document.getElementById('resetSubmitBtn').disabled = false;
       document.getElementById('resetSubmitBtn').textContent = 'Отправить письмо';
     }
     function toggleHelpBox() {
-      const box = document.getElementById('helpBox');
-      const toggle = document.getElementById('helpToggle');
-      box.classList.toggle('open');
-      toggle.classList.toggle('open');
+      const box = document.getElementById('helpBox'); const toggle = document.getElementById('helpToggle');
+      box.classList.toggle('open'); toggle.classList.toggle('open');
     }
     async function handleResetPassword() {
       const email = document.getElementById('resetEmail').value.trim();
@@ -493,17 +498,14 @@
       resetCooldown = 60;
       const timerText = document.getElementById('resetTimerText');
       const submitBtn = document.getElementById('resetSubmitBtn');
-      timerText.classList.add('active');
-      submitBtn.disabled = true;
+      timerText.classList.add('active'); submitBtn.disabled = true;
       clearInterval(resetTimerInterval);
       resetTimerInterval = setInterval(() => {
         resetCooldown--;
         if (resetCooldown <= 0) {
           clearInterval(resetTimerInterval);
-          timerText.textContent = '';
-          timerText.classList.remove('active');
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Отправить повторно';
+          timerText.textContent = ''; timerText.classList.remove('active');
+          submitBtn.disabled = false; submitBtn.textContent = 'Отправить повторно';
         } else { timerText.textContent = 'Повторная отправка через ' + resetCooldown + ' сек.'; }
       }, 1000);
     }
@@ -543,8 +545,7 @@
           const userDoc = await db.collection('users').doc(user.uid).get();
           if (!userDoc.exists || !userDoc.data().name) {
             console.warn('Битый аккаунт, разлогиниваем...');
-            await auth.signOut();
-            return;
+            await auth.signOut(); return;
           }
           document.getElementById('guestView').classList.add('hidden');
           document.getElementById('authView').classList.remove('hidden');
@@ -555,10 +556,7 @@
           document.getElementById('profileSurname').textContent = data.surname || '—';
           document.getElementById('profilePhone').textContent = data.phone || '—';
           document.getElementById('profileEmail').textContent = data.realEmail || data.email || user.email || '—';
-        } catch (e) {
-          console.error(e);
-          await auth.signOut();
-        }
+        } catch (e) { console.error(e); await auth.signOut(); }
       } else {
         document.getElementById('guestView').classList.remove('hidden');
         document.getElementById('authView').classList.add('hidden');
