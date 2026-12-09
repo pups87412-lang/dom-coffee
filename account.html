@@ -59,8 +59,8 @@
 
     .main-content { flex: 1; position: relative; z-index: 1; display: flex; flex-direction: column; }
     .account-container { max-width: 1000px; margin: 0 auto; padding: 60px 24px 80px; width: 100%; }
-    .account-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; flex-wrap: wrap; gap: 20px; }
-    .account-header h1 { font-size: clamp(2rem, 4vw, 2.6rem); color: var(--espresso); }
+    .account-header { display: flex; align-items: center; justify-content: center; margin-bottom: 40px; flex-wrap: wrap; gap: 20px; }
+    .account-header h1 { font-size: clamp(2rem, 4vw, 2.6rem); color: var(--espresso); text-align: center; letter-spacing: 1px; }
 
     .modal-overlay { position: fixed; inset: 0; background: rgba(59, 47, 47, 0.35); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; z-index: 2000; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; padding: 20px; }
     .modal-overlay.active { opacity: 1; visibility: visible; }
@@ -134,7 +134,7 @@
     footer p { color: var(--text-soft); font-size: 0.9rem; margin-bottom: 6px; }
 
     @media (max-width: 1024px) { .nav-center { display: none; } .burger { display: flex; } .nav-right .auth-btn { display: none; } }
-    @media (max-width: 900px) { .account-container { padding: 40px 24px 60px; } .account-header { flex-direction: column; align-items: flex-start; } }
+    @media (max-width: 900px) { .account-container { padding: 40px 24px 60px; } .account-header { flex-direction: column; align-items: center; text-align: center; } }
     @media (max-width: 600px) { .modal-card { padding: 32px 24px; } .info-card { padding: 24px 20px; } .tabs { gap: 4px; } .tab-btn { padding: 12px 14px; font-size: 0.85rem; } }
   </style>
 </head>
@@ -150,10 +150,9 @@
         <a href="reviews.html">Отзывы</a>
         <a href="faq.html">FAQ</a>
         <a href="index.html#contacts">Контакты</a>
-        <a href="account.html" class="active">Личный кабинет</a>
       </nav>
       <div class="nav-right">
-        <button class="btn-nav auth-btn" id="authBtn" onclick="window.location.href='account.html'">Личный кабинет</button>
+        <button class="btn-nav auth-btn" onclick="window.location.href='account.html'">Личный кабинет</button>
         <button class="burger" id="burger"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -582,13 +581,12 @@
     async function signOut() {
       try { 
         await auth.signOut(); 
-        localStorage.removeItem('dom_cart'); // Очищаем корзину при выходе
+        localStorage.removeItem('dom_cart'); 
         showSuccess('Вы вышли из аккаунта.'); 
       }
       catch (error) { console.error(error); }
     }
 
-    // ЗАГРУЗКА ЗАКАЗОВ ИЗ БАЗЫ
     async function loadOrders(uid) {
       const ordersList = document.getElementById('ordersList');
       try {
